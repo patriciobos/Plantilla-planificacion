@@ -5,35 +5,39 @@
 
 
 % El títulos de la memoria, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \ttitle
-\titulo{Título del proyecto} 
+\titulo{Sistema de Navegación para Vehículos Mineros en Operaciones Subterráneas}
 
 % Nombre del posgrado, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \degreename
-\posgrado{Carrera de Especialización en Sistemas Embebidos} 
-%\posgrado{Carrera de Especialización en Internet de las Cosas} 
+\posgrado{Carrera de Especialización en Sistemas Embebidos}
+%\posgrado{Carrera de Especialización en Internet de las Cosas}
 %\posgrado{Carrera de Especialización en Inteligencia Artificial}
-%\posgrado{Maestría en Sistemas Embebidos} 
+%\posgrado{Maestría en Sistemas Embebidos}
 %\posgrado{Maestría en Internet de las cosas}
 
 % Tu nombre, se puede usar el cualquier lugar del documento con el comando \authorname
 % IMPORTANTE: no omitir titulaciones ni tildación en los nombres, también se recomienda escribir los nombres completos (tal cual los tienen en su documento)
-\autor{Título y Nombre del autor}
+\autor{Ing. Juan Esteban Alva Mejia}
 
 % El nombre del director y co-director, se puede usar el cualquier lugar del documento con el comando \supname y \cosupname y \pertesupname y \pertecosupname
-\director{Título y Nombre del director}
-\pertenenciaDirector{pertenencia} 
+\director{A designar}
+\pertenenciaDirector{-}
 \codirector{} % para que aparezca en la portada se debe descomentar la opción codirector en los parámetros de documentclass
 \pertenenciaCoDirector{FIUBA}
 
 % Nombre del cliente, quien va a aprobar los resultados del proyecto, se puede usar con el comando \clientename y \empclientename
-\cliente{Nombre del cliente}
-\empresaCliente{Empresa del cliente}
- 
-\fechaINICIO{30 de abril de 2023}		%Fecha de inicio de la cursada de GdP \fechaInicioName
-\fechaFINALPlan{18 de junio de 2023} 	%Fecha de final de cursada de GdP
-\fechaFINALTrabajo{15 de mayo de 2024}	%Fecha de defensa pública del trabajo final
+\cliente{Maykol Rey}
+\empresaCliente{MS4M}
 
+\fechaINICIO{4 de agosto de 2026}		%Fecha de inicio de la cursada de GdP \fechaInicioName
+\fechaFINALPlan{22 de septiembre de 2026} 	%Fecha de final de cursada de GdP
+\fechaFINALTrabajo{15 de diciembre de 2026}	%Fecha de defensa pública del trabajo final
+
+% Paquetes adicionales para el diagrama en bloques de la sección 1
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
 
 \begin{document}
+\shorthandoff{>} % evita que babel (español) interprete ">" como shorthand dentro de los diagramas TikZ
 
 \maketitle
 \thispagestyle{empty}
@@ -59,7 +63,7 @@
 \rowcolor[HTML]{C0C0C0} 
 Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios realizados} & Fecha      \\ \hline
 0      & Creación del documento                                 &\fechaInicioName \\ \hline
-%1      & Se completa hasta el punto 5 inclusive                & {día} de {mes} de 202X \\ \hline
+1      & Se completa hasta el punto 5 inclusive                & {4} de {agosto} de 2026 \\ \hline
 %2      & Se completa hasta el punto 9 inclusive
 %		  Se puede agregar algo más \newline
 %		  En distintas líneas \newline
@@ -85,7 +89,7 @@ Buenos Aires, \fechaInicioName
 
 \vspace{2cm}
 
-Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en \textcolor{red}{la implementación de un prototipo de un sistema de control de temperatura de una caldera industrial}. El trabajo tendrá un presupuesto preliminar estimado de \textcolor{red}{600} horas y un costo estimado de \textcolor{red}{\$ XXX}, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \fechaFinalName.
+Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 640 horas y un costo estimado de 250 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \fechaFinalName.
 
 Se adjunta a esta acta la planificación inicial.
 
@@ -106,144 +110,136 @@ Se adjunta a esta acta la planificación inicial.
 \section{1. Descripción técnica-conceptual del proyecto a realizar}
 \label{sec:descripcion}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-El objetivo es que el lector, en una o dos páginas, exponga de qué se trata el proyecto y cuáles son sus desafíos, cuál es la motivación para realizarlo y su importancia.
+El presente proyecto surge en el marco de una iniciativa de modernización de los sistemas de localización y navegación autónoma para vehículos utilizados en operaciones mineras subterráneas. Se enmarca dentro de una línea de innovación tecnológica orientada a mejorar la seguridad y la eficiencia operativa de la actividad minera, particularmente en frentes de trabajo donde no existe cobertura de sistemas de posicionamiento satelital (GNSS).
 
-Se debe introducir el contexto del proyecto, el estado del arte en la temática, describir la propuesta de valor, cuál es el problema que atiende y cuál es la solución que se propone. Se debe dar una descripción funcional de la solución que incluya un diagrama en bloques.
+El proyecto tiene un fuerte componente de aplicación industrial: forma parte de un desarrollo que el autor viene llevando a cabo en el marco de su actividad profesional en MS4M, empresa de tecnología minera, lo que permite validar el trabajo final con datos y ensayos de campo reales. Por razones de confidencialidad, en este documento se omiten los nombres del resto del personal involucrado y de las minas donde se realizan las pruebas de campo.
 
-Puede ser útil incluir en esta sección la respuesta a alguna de estas preguntas:
-
+En la actualidad existen diversas soluciones comerciales para la localización de vehículos en minería subterránea:
 \begin{itemize}
-	\item ¿Cuál es el contexto del proyecto, es un emprendimiento personal, un proyecto para una empresa, es parte del programa de vinculación con empresas del posgrado?
-	\item ¿Existen o aplican condiciones especiales al proyecto, financiamiento de algún programa público o privado, acuerdos de confidencialidad, acuerdos sobre la propiedad intelectual de los entregables u otros?
-	\item ¿Cómo se compara la solución propuesta con el estado del arte en el campo de aplicación? ¿En qué aspectos destaca?
-	\item ¿Ayuda a la explicación si se incluye un lienzo Canvas del Modelo de Negocio?
-	\item ¿En qué estado del ciclo de vida está la solución que se propone?
-	\item ¿Cuáles son las características del cliente (el adoptante de los entregables del proyecto) qué valora, qué necesita?
-	\item ¿Por dónde pasa la innovación?
+	\item Sistemas de posicionamiento basados en balizas UWB (\textit{Ultra-Wideband}) o \textit{Wi-Fi}, que requieren una infraestructura densa de anclas distribuidas a lo largo de todo el túnel para lograr una cobertura continua.
+	\item Sistemas de \textit{SLAM} (\textit{Simultaneous Localization and Mapping}) basados en LiDAR 3D, de alto costo y elevada demanda de cómputo, orientados principalmente a vehículos autónomos de alta gama.
+	\item Sistemas de navegación inercial (INS) puros, que si bien no requieren infraestructura externa, acumulan deriva de forma progresiva al no contar con una fuente de corrección periódica.
 \end{itemize}
 
-La descripción técnica-conceptual \textbf{debe incluir al menos un diagrama en bloques del sistema} y descripción funcional de la solución propuesta.
+Estas alternativas suelen requerir infraestructura costosa o de difícil despliegue en la totalidad de una mina, y no siempre resultan viables económicamente para flotas medianas de vehículos mineros (tipo \textit{Scoop}/LHD).
 
-Las figuras se deben mencionar en el texto ANTES de que aparezcan con una frase como la siguiente: ``En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema. Se observa que...''.  La regla es que las figuras nunca pueden ir antes de ser mencionadas en el texto, porque sino el lector no entiende por qué de pronto aparece una figura.
+La propuesta de este proyecto consiste en un sistema de navegación híbrido, basado en un Sistema de Navegación Inercial (INS) de tipo \textit{strapdown}, que integra las mediciones de una unidad de medición inercial con estimación de actitud (IMU/AHRS), fusionadas con la información de velocidad y marcha del vehículo obtenida del bus de telemetría, y corregidas periódicamente mediante balizas de posicionamiento (\textit{iBeacons}) ubicadas en puntos conocidos del túnel. De esta forma se evita depender de una infraestructura densa de anclas, ya que las balizas se emplean únicamente como corrección puntual y no como fuente principal de posicionamiento.
+
+El problema central identificado es la falta de sistemas de navegación robustos, económicos y de bajo requerimiento de infraestructura para la localización continua de vehículos mineros en túneles sin GNSS. La ausencia de una localización confiable incrementa el riesgo de colisiones, dificulta la trazabilidad de la operación y limita la eficiencia de la gestión de flota.
+
+La solución propuesta consiste en el diseño e implementación de un algoritmo embebido que, a partir de las mediciones inerciales del vehículo, estima de forma continua su desplazamiento relativo (posición, velocidad y orientación), corrigiendo la deriva acumulada mediante técnicas de \textit{Zero Velocity Update} (ZUPT) y restricciones no holonómicas (\textit{Non-Holonomic Constraints}, NHC), y referenciando periódicamente esa estimación relativa a una posición absoluta mediante balizas de posicionamiento.
+
+En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema propuesto. Se observa que las señales del bus de telemetría del vehículo y de la unidad de navegación inercial confluyen en una unidad central de fusión, la cual también recibe de forma puntual la referencia absoluta de las balizas de posicionamiento para corregir la posición estimada, entregando finalmente la orientación (\textit{roll}, \textit{pitch}, \textit{yaw}) y la posición absoluta del vehículo referida al mapa de la mina.
 
 \begin{figure}[htpb]
-\centering 
-\includegraphics[width=.65\textwidth]{./Figuras/diagBloques.png}
-\caption{Diagrama en bloques del sistema.}
+\centering
+\begin{tikzpicture}[
+  node distance=1.2cm and 1.6cm,
+  block/.style={rectangle, rounded corners, draw=black!60, thick, align=center,
+    minimum height=1.7cm, text width=3.6cm, font=\small, inner sep=6pt},
+  arrlabel/.style={font=\scriptsize, align=center},
+  >={Stealth}
+]
+\node[block, fill=blue!12]                       (tel) {Telemetría del vehículo\\(bus CAN)\\Velocidad y marcha};
+\node[block, fill=green!15, right=of tel]        (ins) {Navegación inercial\\INS / IMU-AHRS\\Cuaternión y aceleración};
+\node[block, fill=orange!15, right=of ins]       (bal) {Balizas de\\posicionamiento\\(referencia absoluta)};
+
+\node[block, fill=yellow!25, below=2.1cm of ins] (cb)  {Unidad central de fusión\\Integra deltas y corrige\\posición absoluta};
+
+\node[block, fill=yellow!12, below=1.4cm of cb]  (out) {Salida:\\\textit{roll}, \textit{pitch}, \textit{yaw}\\posición UTM / mapa-mina};
+
+\draw[->] (tel) -- (cb) node[midway, left, arrlabel]  {velocidad,\\marcha};
+\draw[->] (ins) -- (cb) node[midway, right, arrlabel] {cuaternión,\\$\Delta$desplazamiento};
+\draw[->] (bal) -- (cb) node[midway, right, arrlabel] {posición y \textit{yaw}\\de referencia};
+\draw[->] (cb)  -- (out);
+\end{tikzpicture}
+\caption{Diagrama en bloques del sistema de navegación propuesto.}
 \label{fig:diagBloques}
 \end{figure}
 
-\vspace{25px}
+El sistema se compone de tres bloques principales:
+\begin{itemize}
+	\item Navegación inercial (INS): a partir de las mediciones de la IMU/AHRS, calcula la orientación (mediante cuaterniones) y la aceleración del vehículo, y estima el desplazamiento relativo desde la última actualización.
+	\item Telemetría del vehículo: aporta la velocidad y la marcha (incluyendo reversa) del vehículo, información que se fusiona con la estimación inercial para aplicar las restricciones no holonómicas y reducir la deriva.
+	\item Unidad central de fusión: acumula el estado absoluto de posición y orientación a partir de los desplazamientos relativos entregados por el INS, y lo corrige de forma puntual cada vez que el vehículo pasa frente a una baliza de posicionamiento, sin alterar el estado interno de integración del INS.
+\end{itemize}
 
-El tamaño del texto en TODAS las figuras debe ser adecuado \textbf{para que NO pase lo que ocurre en la figura \ref{fig:diagBloques}}, donde el lector debe esforzarse para poder leer el texto. 
-
-Los colores usados en el diagrama deben ser adecuados, tal que ayuden a comprender mejor el diagrama. Se recomienda evitar colores primarios (como rojo, verde o cyan) y usar la gama de colores pastel.
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
+La principal propuesta de valor radica en un sistema de navegación de bajo costo relativo y bajo requerimiento de infraestructura, capaz de operar en ausencia total de cobertura GNSS, con una precisión suficiente para la localización de vehículos mineros dentro del mapa de la mina, y con potencial de integración futura a sistemas de gestión de flota u operación autónoma.
 
 \section{2. Identificación y análisis de los interesados}
 \label{sec:interesados}
-
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-\textbf{Nota importante:} borrar esto y todas las consignas en color rojo antes de entregar este documento). Esto se hace eliminando el par de comandos que forman el bloque consigna, \verb!\begin{consigna}{red}! y \verb!\end{consigna}{red}! del código. 
- 
-Es inusual que una misma persona esté en más de un rol, incluso en proyectos chicos. Si se considera que una persona cumple dos o más roles, entonces \textbf{solo dejarla en el rol más importante}. 
-
-Por ejemplo, si una persona es Cliente pero también colabora u orienta, dejarla solo como Cliente. Si una persona es el Responsable, \textbf{no debe ser colocado también como miembro del equipo}.
-
 
 \begin{table}[ht]
 %\caption{Identificación de los interesados}
 %\label{tab:interesados}
 \begin{tabularx}{\linewidth}{@{}|l|X|X|l|@{}}
 \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 Rol           & Nombre y Apellido & Organización 	& Puesto 	\\ \hline
-Auspiciante   &                   &              	&        	\\ \hline
-Cliente       & \clientename      &\empclientename	&        	\\ \hline
-Impulsor      &                   &              	&        	\\ \hline
+Cliente       & \clientename      &\empclientename	& Jefe de Ingeniería       	\\ \hline
 Responsable   & \authorname       & FIUBA        	& Alumno 	\\ \hline
-Colaboradores &                   &              	&        	\\ \hline
 Orientador    & \supname	      & \pertesupname 	& Director del Trabajo Final \\ \hline
-Equipo        & miembro1 \newline 
-				miembro2          &              	&        	\\ \hline
-Opositores    &                   &              	&        	\\ \hline
-Usuario final &                   &              	&        	\\ \hline
+Equipo        & Alexander Santos  & \empclientename 	& Ingeniero Desarrollador de Hardware Senior \\ \hline
+Usuario final & -                 & \empclientename        & Operador de vehículo minero \\ \hline
 \end{tabularx}
 \end{table}
 
-El Director suele ser uno de los orientadores.
-
-No dejar celdas vacías; si no hay nada que poner en una celda colocar un signo ``-''.
-
-No dejar filas vacías; si no hay nada que poner en una fila entonces eliminarla.
-
-Es deseable listar a continuación las principales características de cada interesado.
- 
-Por ejemplo:
 \begin{itemize}
-	\item Orientador: la Dra. Ing. María Gómez es experta en la temática y va a ayudar con la definición de los requerimientos y el desarrollo del firmware del embebido.
-	\item Auspiciante: es riguroso y exigente con la rendición de gastos. Tener mucho cuidado con esto.
-	\item Equipo: Juan Perez, suele pedir licencia porque tiene un familiar con una enfermedad. Planificar considerando esto.
+	\item Cliente: el Sr. Maykol Rey impulsa el desarrollo del sistema de navegación dentro de \empclientename, y será quien apruebe los resultados del proyecto y coordine el acceso a datos y ensayos de campo.
+	\item Orientador: a designar; se prevé que sea un profesional con experiencia en sistemas embebidos, procesamiento de señales o navegación inercial, quien ayudará en la definición de requerimientos y en la revisión de los algoritmos desarrollados.
+	\item Equipo: el Ing. Alexander Santos, Ingeniero Desarrollador de Hardware Senior en \empclientename, brindará soporte técnico en el desarrollo y las pruebas de campo del sistema de navegación.
+	\item Usuario final: el sistema está destinado a operar a bordo de vehículos mineros (tipo \textit{Scoop}/LHD) que circulan por túneles subterráneos, por lo que el operador de dicho vehículo es el usuario final indirecto del sistema.
 \end{itemize}
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
 
 
 \section{3. Propósito del proyecto}
 \label{sec:proposito}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-
-¿Por qué se hace el proyecto? ¿Qué se quiere lograr? 
-
-Se recomienda que sea solo un párrafo que continúe con la idea de la frase ``el propósito de este proyecto es...'' (omitir la frase, ya que está en el título de la sección).
-\end{consigna}
+El propósito de este proyecto es desarrollar un algoritmo de navegación inercial asistida, capaz de estimar de forma continua la posición, velocidad y orientación de vehículos mineros que operan en túneles subterráneos sin cobertura GNSS, mediante la integración de mediciones inerciales (IMU/AHRS), información de telemetría del vehículo y correcciones periódicas de posición absoluta provistas por balizas de posicionamiento. Se busca reducir la deriva acumulativa propia de los sistemas de navegación inercial mediante técnicas de \textit{Zero Velocity Update} (ZUPT) y restricciones no holonómicas (NHC), mejorar la trazabilidad y la seguridad de la operación minera, y sentar las bases para una futura integración con sistemas de gestión de flota u operación autónoma.
 
 \section{4. Alcance del proyecto}
 \label{sec:alcance}
 
-\begin{consigna}{red}
-¿Qué se incluye y que no se incluye en este proyecto?
-
-Se refiere al trabajo que se va a hacer para entregar el producto o resultado especificado. 
-
-Explicitar todo lo quede comprendido dentro del alcance del proyecto. Por ejemplo:
-
 El proyecto incluye:
 \begin{itemize}
-	\item Ítem 1.
-	\item Ítem 2.
+	\item El desarrollo de un algoritmo de navegación inercial de tipo \textit{strapdown}, que a partir de las mediciones de una IMU/AHRS estime orientación, velocidad y posición relativa del vehículo.
 		\begin{itemize}
-		\item Subítem 1.
-		\item Subítem 2.
-		\item ...
+		\item Estimación de la orientación inicial (\textit{roll} y \textit{pitch}) y calibración del \textit{bias} del giroscopio en cada arranque del sistema.
+		\item Promediado robusto de cuaterniones durante la fase de inicialización (método de Markley), con detección de baja calidad ante movimiento del sensor durante dicha fase.
+		\item Compensación de la gravedad e integración numérica (trapezoidal) para obtener velocidad y posición.
 		\end{itemize}
-	\item ...
-	
+	\item La implementación de técnicas de reducción de deriva:
+		\begin{itemize}
+		\item \textit{Zero Velocity Update} (ZUPT), mediante detección de reposo por umbrales de aceleración y velocidad angular.
+		\item Restricciones no holonómicas (\textit{Non-Holonomic Constraints}, NHC), asumiendo velocidad lateral y vertical nulas respecto al cuerpo del vehículo.
+		\end{itemize}
+	\item La fusión del desplazamiento relativo estimado por el INS con la velocidad y marcha del vehículo obtenidas de su bus de telemetría (CAN).
+	\item La corrección periódica del estado absoluto de posición y orientación mediante balizas de posicionamiento (\textit{iBeacons}), reemplazando la referencia absoluta sin alterar el estado interno de integración del INS.
+	\item La proyección del desplazamiento estimado a un sistema de coordenadas geográfico (UTM) referido al mapa de la mina.
+	\item La validación del algoritmo mediante datos de campo (registros reales capturados en operación), comparando la velocidad estimada contra la telemetría del vehículo como referencia externa.
+	\item La implementación del algoritmo en lenguaje C, con requisitos de tiempo real y aptitud para ejecución embebida: complejidad $O(1)$ por muestra, sin asignación dinámica de memoria y con comportamiento determinista.
 \end{itemize}
 
-Explicitar además todo lo que no quede incluido (``El presente proyecto no incluye...'')
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
+El presente proyecto no incluye:
+\begin{itemize}
+	\item El diseño ni la selección del hardware de adquisición (IMU/AHRS, módulo de telemetría CAN, balizas de posicionamiento); se utilizan módulos ya integrados en el vehículo de prueba.
+	\item El desarrollo de un sistema completo de gestión de flota, mapeo de la mina o control autónomo del vehículo. Se validará únicamente la estimación de posición y orientación.
+	\item La instalación definitiva ni la homologación del sistema en la totalidad de la flota minera; el alcance se limita a la validación en un vehículo y tramo de prueba.
+\end{itemize}
 
 
 \section{5. Supuestos del proyecto}
 \label{sec:supuestos}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-``Para el desarrollo del presente proyecto se supone que: ...''
+Para el desarrollo del presente proyecto se supone que:
 
 \begin{itemize}
-	\item Supuesto 1.
-	\item Supuesto 2.
-	\item ...
+	\item Se dispone de acceso a datos y registros de campo (reales o simulados) capturados en operaciones mineras, incluyendo mediciones de la IMU/AHRS, telemetría del vehículo (velocidad y marcha) y eventos de balizas de posicionamiento.
+	\item El hardware de adquisición (IMU/AHRS, módulo de telemetría CAN y balizas de posicionamiento) se encuentra disponible e integrado en el vehículo de prueba, quedando fuera del alcance su diseño o selección.
+	\item Se cuenta con el apoyo del equipo técnico de la empresa para la validación de resultados y, de ser necesario, la realización de ensayos de campo adicionales.
+	\item Las restricciones no holonómicas (velocidad lateral y vertical aproximadamente nulas) son válidas para el tipo de vehículo minero considerado, al tratarse de un vehículo terrestre sin capacidad de desplazamiento lateral.
+	\item El desarrollo y la validación del algoritmo podrán realizarse principalmente sobre datos ya registrados y mediante simulación en tiempo real, dado que no se garantiza disponibilidad de tiempo de mina para pruebas en vivo dentro del plazo del trabajo final.
 \end{itemize}
-
-Por ejemplo, se podrían incluir supuestos respecto a disponibilidad de tiempo y recursos humanos y materiales, sobre la factibilidad técnica de distintos aspectos del proyecto, sobre otras cuestiones que sean necesarias para el éxito del proyecto como condiciones macroeconómicas o reglamentarias.
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
 
 \section{6. Requerimientos}
 \label{sec:requerimientos}
