@@ -66,6 +66,7 @@ Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios 
 1      & Se completa hasta el punto 5 inclusive                & {4} de {agosto} de 2026 \\ \hline
 2      & Se completa hasta el punto 9 inclusive                & {4} de {agosto} de 2026 \\ \hline
 3      & Se completa hasta el punto 12 inclusive                & {4} de {agosto} de 2026 \\ \hline
+4      & Se completa el plan	                                 & {4} de {agosto} de 2026 \\ \hline
 %4      & Se completa el plan	                                 & {día} de {mes} de 202X \\ \hline
 
 % Si hay más correcciones pasada la versión 4 también se deben especificar acá
@@ -591,113 +592,209 @@ Impresión y encuadernación de la memoria del trabajo final &
 \section{13. Gestión de riesgos}
 \label{sec:riesgos}
 
-\begin{consigna}{red}
-a) Identificación de los riesgos (al menos cinco) y estimación de sus consecuencias:
- 
-Riesgo 1: detallar el riesgo (riesgo es algo que si ocurre altera los planes previstos de forma negativa)
-\begin{itemize}
-	\item Severidad (S): mientras más severo, más alto es el número (usar números del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O): mientras más probable, más alto es el número (usar del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de (O). 
-\end{itemize}   
+Para evaluar la severidad (S) y la probabilidad de ocurrencia (O) de los riesgos, se empleó una escala del 1 al 10, siendo 10 el valor más alto. Los niveles se agrupan en tres categorías: bajo (1 a 4), medio (5 a 7) y alto (8 a 10).
 
-Riesgo 2:
+a) Identificación de los riesgos y estimación de sus consecuencias:
+
+Riesgo 1: retraso o restricción en el acceso a tiempo de mina para realizar o completar las pruebas de campo.
 \begin{itemize}
-	\item Severidad (S): X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 8.\\
+	La validación del algoritmo con datos reales depende directamente de estas pruebas; sin ellas, no puede completarse la Sección 7 del WBS.
+	\item Ocurrencia (O): 5.\\
+	El acceso a la mina depende de la planificación operativa de la empresa, ajena al cronograma académico del proyecto.
 \end{itemize}
 
-Riesgo 3:
+Riesgo 2: inestabilidad del \textit{yaw} estimado por el INS en determinadas condiciones de operación.
 \begin{itemize}
-	\item Severidad (S):  X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 7.\\
+	Un \textit{yaw} inestable degrada directamente la precisión de la posición absoluta reportada por el sistema.
+	\item Ocurrencia (O): 6.\\
+	Se trata de un problema ya identificado en pruebas de campo previas al inicio de este trabajo final.
 \end{itemize}
 
+Riesgo 3: registros de campo insuficientes o de baja calidad (ruido excesivo, discontinuidades, tramos muy cortos).
+\begin{itemize}
+	\item Severidad (S): 6.\\
+	Una validación basada en datos deficientes puede llevar a conclusiones erróneas sobre el desempeño del algoritmo.
+	\item Ocurrencia (O): 4.\\
+	Se cuenta con experiencia previa en la captura de estos registros, lo que reduce parcialmente esta posibilidad.
+\end{itemize}
 
-b) Tabla de gestión de riesgos:      (El RPN se calcula como RPN=SxO)
+Riesgo 4: reducción de la disponibilidad horaria del autor por prioridades de su actividad laboral.
+\begin{itemize}
+	\item Severidad (S): 7.\\
+	Al ser un proyecto desarrollado en paralelo al trabajo, una reasignación de prioridades afectaría directamente el cronograma.
+	\item Ocurrencia (O): 5.\\
+	Es una situación habitual en entornos industriales, especialmente ante contingencias operativas de la mina.
+\end{itemize}
 
-\begin{table}[htpb]
+Riesgo 5: errores de calibración del \textit{bias} del IMU por la vibración excesiva propia de un vehículo minero.
+\begin{itemize}
+	\item Severidad (S): 5.\\
+	Un \textit{bias} mal calibrado incrementa la deriva de la estimación, aunque es parcialmente corregible en la fase de integración.
+	\item Ocurrencia (O): 4.\\
+	El algoritmo ya contempla recalibración en cada arranque, lo que reduce la probabilidad de un error sostenido.
+\end{itemize}
+
+Riesgo 6: excesos en el tiempo planificado para el desarrollo del algoritmo.
+\begin{itemize}
+	\item Severidad (S): 6.\\
+	Un retraso general afectaría el cumplimiento de la fecha de defensa pública del trabajo final.
+	\item Ocurrencia (O): 5.\\
+	Existen tareas de investigación e integración cuyo esfuerzo real puede diferir de lo estimado inicialmente.
+\end{itemize}
+
+Riesgo 7: cancelación o repriorización del proyecto de navegación dentro de la empresa por causas externas.
+\begin{itemize}
+	\item Severidad (S): 9.\\
+	La cancelación obligaría a redefinir el alcance del trabajo final o buscar una fuente alternativa de datos de validación.
+	\item Ocurrencia (O): 2.\\
+	El proyecto cuenta con respaldo técnico dentro de la empresa y forma parte de una iniciativa activa, lo que reduce este riesgo.
+\end{itemize}
+
+b) Tabla de gestión de riesgos: (El RPN se calcula como RPN=SxO)
+
+\begin{table}[H]
 \centering
 \begin{tabularx}{\linewidth}{@{}|X|c|c|c|c|c|c|@{}}
 \hline
-\rowcolor[HTML]{C0C0C0} 
-Riesgo & S & O & RPN & S* & O* & RPN* \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
+\rowcolor[HTML]{C0C0C0}
+Riesgo                                          & S  & O & RPN                    & S* & O* & RPN* \\ \hline
+Retraso en el acceso a tiempo de mina           & 8  & 5 & \textcolor{red}{40}    & 5  & 4  & 20   \\ \hline
+Inestabilidad del \textit{yaw} del INS          & 7  & 6 & \textcolor{red}{42}    & 5  & 4  & 20   \\ \hline
+Registros de campo insuficientes o de baja calidad & 6 & 4 & 24                   & -  & -  & -    \\ \hline
+Reducción de disponibilidad horaria del autor   & 7  & 5 & \textcolor{red}{35}    & 5  & 3  & 15   \\ \hline
+Errores de calibración de \textit{bias} por vibración & 5 & 4 & 20                & -  & -  & -    \\ \hline
+Exceso en el tiempo planificado                 & 6  & 5 & \textcolor{red}{30}    & 4  & 3  & 12   \\ \hline
+Cancelación o repriorización del proyecto       & 9  & 2 & 18                     & -  & -  & -    \\ \hline
 \end{tabularx}%
 \end{table}
 
-Criterio adoptado: 
-
-Se tomarán medidas de mitigación en los riesgos cuyos números de RPN sean mayores a...
-
-Nota: los valores marcados con (*) en la tabla corresponden luego de haber aplicado la mitigación.
+Se adoptará como criterio que aquellos riesgos con RPN mayor a 25 requerirán un plan de mitigación. Los valores marcados con (*) corresponden a la reevaluación luego de aplicada la mitigación.
 
 c) Plan de mitigación de los riesgos que originalmente excedían el RPN máximo establecido:
- 
-Riesgo 1: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
-  Nueva asignación de S y O, con su respectiva justificación:
-  \begin{itemize}
-	\item Severidad (S*): mientras más severo, más alto es el número (usar números del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O*): mientras más probable, más alto es el número (usar del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de (O).
-	\end{itemize}
 
-Riesgo 2: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
- 
-Riesgo 3: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
+Riesgo 1: coordinar con antelación con el equipo técnico un cronograma tentativo de acceso a mina, definiendo fechas alternativas, y preparar un conjunto de registros de campo ya capturados como respaldo para no depender exclusivamente de nuevas pruebas.
+\begin{itemize}
+	\item Severidad (S*): 5.\\
+	El impacto se reduce al contar con datos de respaldo para continuar con la validación.
+	\item Probabilidad (O*): 4.\\
+	Se mantiene cierta incertidumbre por depender de la planificación operativa de terceros.
+\end{itemize}
 
-\end{consigna}
+Riesgo 2: incorporar múltiples fuentes de corrección de \textit{yaw} (balizas y restricciones no holonómicas) en lugar de depender de una única referencia, tratando este problema conocido como parte explícita de las tareas 4.2 y 4.3 del WBS.
+\begin{itemize}
+	\item Severidad (S*): 5.\\
+	El impacto se reduce al no depender de una sola fuente de corrección.
+	\item Probabilidad (O*): 4.\\
+	Se mantiene, dado que el problema de fondo del sensor no se elimina por completo.
+\end{itemize}
+
+Riesgo 4: reservar bloques de tiempo fijos semanales dedicados exclusivamente al trabajo final, independientes de la carga laboral, e informar tempranamente al director ante cualquier ajuste necesario en el cronograma.
+\begin{itemize}
+	\item Severidad (S*): 5.\\
+	La planificación flexible con bloques reservados amortigua el impacto de una reasignación de prioridades.
+	\item Probabilidad (O*): 3.\\
+	Se reduce al establecer un compromiso de tiempo fijo, aunque no se elimina completamente.
+\end{itemize}
+
+Riesgo 6: llevar un registro semanal de horas dedicadas comparado contra el WBS, y realizar revisiones periódicas con el director para detectar desvíos tempranamente.
+\begin{itemize}
+	\item Severidad (S*): 4.\\
+	La detección temprana de desvíos permite reordenar tareas antes de que el impacto sea crítico.
+	\item Probabilidad (O*): 3.\\
+	Se reduce al contar con una supervisión más cercana y datos concretos de avance.
+\end{itemize}
 
 
 \section{14. Gestión de la calidad}
 \label{sec:calidad}
 
-\begin{consigna}{red}
-Elija al menos diez requerimientos que a su criterio sean los más importantes/críticos/que aportan más valor y para cada uno de ellos indique las acciones de verificación y validación que permitan asegurar su cumplimiento.
-
-\begin{itemize} 
-\item Req \#1: copiar acá el requerimiento con su correspondiente número.
+Los requerimientos asociados al cumplimiento del proyecto son:
 
 \begin{itemize}
-	\item Verificación para confirmar si se cumplió con lo requerido antes de mostrar el sistema al cliente. Detallar.
-	\item Validación con el cliente para confirmar que está de acuerdo en que se cumplió con lo requerido. Detallar. 
+	\item Req \#1: el sistema debe adquirir a 100 Hz los cuaterniones y la aceleración inercial provistos por la IMU/AHRS.
+
+	\begin{itemize}
+		\item Verificación: captura del bus CAN (\textit{candump}) durante una sesión de prueba y análisis de los intervalos entre muestras recibidas.
+		\item Validación: comparación de la frecuencia efectiva medida en registros de campo reales contra la especificada en la hoja de datos del sensor, con conformidad del equipo técnico.
+	\end{itemize}
+
+	\item Req \#2: el sistema debe estimar la orientación inicial y calibrar el \textit{bias} del giroscopio en cada arranque, descartando el resultado si la calidad es insuficiente.
+
+	\begin{itemize}
+		\item Verificación: pruebas unitarias que fuercen condiciones de movimiento durante la calibración y confirmen que el algoritmo descarta el resultado según el umbral establecido.
+		\item Validación: ejecución del procedimiento de arranque sobre registros de campo reales, confirmando con el director que el criterio de descarte es razonable.
+	\end{itemize}
+
+	\item Req \#3: el sistema debe aplicar \textit{Zero Velocity Update} (ZUPT) durante los períodos de reposo del vehículo.
+
+	\begin{itemize}
+		\item Verificación: pruebas unitarias con datos sintéticos de reposo, confirmando el reinicio de la velocidad estimada.
+		\item Validación: pruebas de campo con el vehículo detenido, verificando la reducción de la deriva respecto a la ejecución sin ZUPT.
+	\end{itemize}
+
+	\item Req \#4: el sistema debe aplicar restricciones no holonómicas (NHC) durante el movimiento del vehículo.
+
+	\begin{itemize}
+		\item Verificación: revisión analítica de la formulación matemática y pruebas unitarias con trayectorias simuladas.
+		\item Validación: comparación de la trayectoria estimada contra un recorrido de referencia conocido en las pruebas de campo.
+	\end{itemize}
+
+	\item Req \#5: el sistema debe fusionar el desplazamiento relativo del INS con la velocidad y marcha del bus de telemetría.
+
+	\begin{itemize}
+		\item Verificación: pruebas de integración con datos simulados de velocidad y marcha, incluyendo tramos de reversa.
+		\item Validación: prueba de campo con tramos de avance y retroceso, confirmando la consistencia de la fusión con el equipo técnico.
+	\end{itemize}
+
+	\item Req \#6: el sistema debe corregir la posición y orientación absolutas al detectar una baliza de posicionamiento.
+
+	\begin{itemize}
+		\item Verificación: pruebas unitarias con eventos de baliza simulados, confirmando que la corrección se aplica sin discontinuidades en el estado del INS.
+		\item Validación: pruebas de campo pasando por balizas reales, verificando la corrección de la posición estimada.
+	\end{itemize}
+
+	\item Req \#7: el procesamiento de cada muestra debe tener complejidad $O(1)$, tiempo determinista y sin asignación dinámica de memoria.
+
+	\begin{itemize}
+		\item Verificación: revisión de código (ausencia de \textit{malloc}/\textit{free}) y medición del tiempo de ejecución por muestra en el entorno embebido.
+		\item Validación: prueba de estrés de larga duración, confirmando ausencia de degradación de tiempos o fugas de memoria.
+	\end{itemize}
+
+	\item Req \#8: la precisión de la implementación en \textit{float} debe validarse contra una referencia en \textit{double}.
+
+	\begin{itemize}
+		\item Verificación: script de comparación numérica automatizada entre ambas implementaciones sobre el mismo conjunto de datos.
+		\item Validación: presentación del informe de error acumulado al director, confirmando que se encuentra dentro de un margen aceptable.
+	\end{itemize}
+
+	\item Req \#9: el algoritmo debe validarse con registros de campo reales, comparando contra la telemetría del vehículo como referencia externa.
+
+	\begin{itemize}
+		\item Verificación: script de comparación automatizada del error de velocidad y posición estimadas contra la telemetría de referencia.
+		\item Validación: revisión conjunta de los resultados con el equipo técnico de la empresa, confirmando que el error es aceptable para el caso de uso.
+	\end{itemize}
+
+	\item Req \#10: el código fuente debe estar comentado y alojado en un repositorio Git, con un informe técnico del algoritmo.
+
+	\begin{itemize}
+		\item Verificación: revisión de código (\textit{code review}) interna previa a cada entrega parcial.
+		\item Validación: entrega del repositorio y del informe técnico al director y al cliente, y aceptación formal de ambos documentos.
+	\end{itemize}
 \end{itemize}
 
-\end{itemize}
-
-Tener en cuenta que en este contexto se pueden mencionar simulaciones, cálculos, revisión de hojas de datos, consulta con expertos, mediciones, etc.  
-
-Las acciones de verificación suelen considerar al entregable como ``caja blanca'', es decir se conoce en profundidad su funcionamiento interno.  
-
-En cambio, las acciones de validación suelen considerar al entregable como ``caja negra'', es decir, que no se conocen los detalles de su funcionamiento interno.
-
-\end{consigna}
-
-\section{15. Procesos de cierre}    
+\section{15. Procesos de cierre}
 \label{sec:cierre}
 
-\begin{consigna}{red}
-Establecer las pautas de trabajo para realizar una reunión final de evaluación del proyecto, tal que contemple las siguientes actividades:
+Para el cierre del proyecto se contemplan las siguientes actividades:
 
 \begin{itemize}
-	\item Pautas de trabajo que se seguirán para analizar si se respetó el Plan de Proyecto original:\\
-	 - Indicar quién se ocupará de hacer esto y cuál será el procedimiento a aplicar. 
-	\item Identificación de las técnicas y procedimientos útiles e inútiles que se emplearon, los problemas que surgieron y cómo se solucionaron:\\
-	 - Indicar quién se ocupará de hacer esto y cuál será el procedimiento para dejar registro.
-	\item Indicar quién organizará el acto de agradecimiento a todos los interesados, y en especial al equipo de trabajo y colaboradores:\\
-	  - Indicar esto y quién financiará los gastos correspondientes.
+	\item El responsable y el director del trabajo final revisarán si se cumplió con lo planificado, comparando el cronograma, el WBS y los requerimientos iniciales contra los resultados obtenidos, en una reunión final de evaluación.
+	\item El responsable recopilará las técnicas y procedimientos que resultaron útiles (por ejemplo, la calibración de \textit{bias} en cada arranque o la fusión por deltas relativos del INS), los problemas que se presentaron durante el desarrollo y las pruebas de campo, y cómo se resolvieron. Esta información quedará registrada en el informe final del proyecto.
+	\item Los gastos del proyecto serán asumidos por el responsable, con excepción de la logística de acceso a mina para las pruebas de campo, coordinada junto con el equipo técnico de la empresa.
 \end{itemize}
 
-\end{consigna}
+Una vez finalizado el proyecto se comunicará y agradecerá al director, al cliente y al equipo técnico que brindó soporte durante el desarrollo y las pruebas de campo. Se incluirá el agradecimiento correspondiente en la memoria del trabajo final.
 
 \end{document}
