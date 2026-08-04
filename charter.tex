@@ -64,11 +64,8 @@
 Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios realizados} & Fecha      \\ \hline
 0      & Creación del documento                                 &\fechaInicioName \\ \hline
 1      & Se completa hasta el punto 5 inclusive                & {4} de {agosto} de 2026 \\ \hline
-%2      & Se completa hasta el punto 9 inclusive
-%		  Se puede agregar algo más \newline
-%		  En distintas líneas \newline
-%		  Así                                                    & {día} de {mes} de 202X \\ \hline
-%3      & Se completa hasta el punto 12 inclusive                & {día} de {mes} de 202X \\ \hline
+2      & Se completa hasta el punto 9 inclusive                & {4} de {agosto} de 2026 \\ \hline
+3      & Se completa hasta el punto 12 inclusive                & {4} de {agosto} de 2026 \\ \hline
 %4      & Se completa el plan	                                 & {día} de {mes} de 202X \\ \hline
 
 % Si hay más correcciones pasada la versión 4 también se deben especificar acá
@@ -89,7 +86,7 @@ Buenos Aires, \fechaInicioName
 
 \vspace{2cm}
 
-Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 640 horas y un costo estimado de 250 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \fechaFinalName.
+Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 640 horas y un costo estimado de 7365 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \fechaFinalName.
 
 Se adjunta a esta acta la planificación inicial.
 
@@ -244,292 +241,349 @@ Para el desarrollo del presente proyecto se supone que:
 \section{6. Requerimientos}
 \label{sec:requerimientos}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-Los requerimientos deben enumerarse y de ser posible estar agrupados por afinidad, por ejemplo:
-
 \begin{enumerate}
 	\item Requerimientos funcionales:
 		\begin{enumerate}
-			\item El sistema debe...
-			\item Tal componente debe...
-			\item El usuario debe poder...
+			\item El sistema debe adquirir a 100 Hz los cuaterniones y la aceleración inercial provistos por la IMU/AHRS.
+			\item El sistema debe estimar la orientación inicial (\textit{roll} y \textit{pitch}) y calibrar el \textit{bias} del giroscopio en cada arranque, descartando el resultado si la calidad del promedio de cuaterniones es insuficiente.
+			\item El algoritmo debe integrar la aceleración compensada por gravedad para obtener velocidad y posición relativas del vehículo.
+			\item El sistema debe aplicar \textit{Zero Velocity Update} (ZUPT) cuando detecte reposo del vehículo, y restricciones no holonómicas (NHC) durante el movimiento, para reducir la deriva acumulada.
+			\item El sistema debe fusionar el desplazamiento relativo del INS con la velocidad y marcha (incluyendo reversa) obtenidas del bus de telemetría del vehículo.
+			\item El sistema debe corregir la posición y orientación absolutas cada vez que se detecte una baliza de posicionamiento, sin reiniciar el estado interno de integración del INS.
+			\item El sistema debe entregar como salida \textit{roll}, \textit{pitch}, \textit{yaw} y la posición absoluta del vehículo en coordenadas UTM referidas al mapa de la mina.
+		\end{enumerate}
+	\item Requerimientos de interfaz y comunicaciones:
+		\begin{enumerate}
+			\item El algoritmo debe operar sobre los datos disponibles en el bus CAN del vehículo (telemetría, INS y balizas de posicionamiento).
+			\item Debe ser posible habilitar o deshabilitar de forma selectiva los flujos de datos del sensor inercial, para gestionar el ancho de banda disponible en zonas subterráneas sin GNSS.
+		\end{enumerate}
+	\item Requerimientos de desempeño y tiempo real:
+		\begin{enumerate}
+			\item El procesamiento de cada muestra debe tener complejidad $O(1)$ y tiempo de ejecución determinista, sin utilizar asignación dinámica de memoria.
+			\item El algoritmo debe poder ejecutarse a la tasa de muestreo nativa del sensor sin descartar muestras (10 Hz de fusión, 100 Hz de adquisición inercial).
+		\end{enumerate}
+	\item Requerimientos de precisión y calidad de la estimación:
+		\begin{enumerate}
+			\item El promedio de cuaterniones durante la calibración debe descartarse si el autovalor dominante normalizado es menor a 0,95, indicando movimiento del sensor durante la inicialización.
+			\item La precisión de la implementación en punto flotante (\textit{float}) debe validarse contra una referencia en punto flotante de doble precisión (\textit{double}), documentando el error introducido.
+		\end{enumerate}
+	\item Requerimiento de costo:
+		\begin{enumerate}
+			\item El desarrollo debe realizarse utilizando el hardware de adquisición ya disponible (IMU/AHRS, módulo de telemetría CAN, balizas de posicionamiento), sin incurrir en costos adicionales de sensores.
+		\end{enumerate}
+	\item Requerimientos de testing:
+		\begin{enumerate}
+			\item El algoritmo debe validarse con registros de campo reales, comparando la velocidad y posición estimadas contra la telemetría del vehículo como referencia externa.
+			\item Debe evaluarse el comportamiento del algoritmo durante al menos un recorrido completo con tramos de detención, avance y reversa.
 		\end{enumerate}
 	\item Requerimientos de documentación:
 		\begin{enumerate}
-			\item Requerimiento 1.
-			\item Requerimiento 2 (prioridad menor)
+			\item El código fuente debe estar debidamente comentado y alojado en un repositorio Git.
+			\item Se debe entregar un informe técnico que describa el algoritmo, sus parámetros de configuración y los resultados de validación obtenidos.
 		\end{enumerate}
-	\item Requerimiento de testing...
-	\item Requerimientos de la interfaz...
-	\item Requerimientos interoperabilidad...
-	\item etc...
 \end{enumerate}
-
-Leyendo los requerimientos se debe poder interpretar cómo será el proyecto y su funcionalidad.
-
-Indicar claramente cuál es la prioridad entre los distintos requerimientos y si hay requerimientos opcionales. 
-
-\textbf{¡¡¡No olvidarse de que los requerimientos incluyen a las regulaciones y normas vigentes!!!}
-
-Y al escribirlos seguir las siguientes reglas:
-\begin{itemize}
-	\item Ser breve y conciso (nadie lee cosas largas). 
-	\item Ser específico: no dejar lugar a confusiones.
-	\item Expresar los requerimientos en términos que sean cuantificables y medibles.
-\end{itemize}
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
 
 \section{7. Historias de usuarios (\textit{Product backlog})}
 \label{sec:backlog}
 
-\begin{consigna}{red}
-Descripción: en esta sección se deben incluir las historias de usuarios y su ponderación (\textit{history points}). Recordar que las historias de usuarios son descripciones cortas y simples de una característica contada desde la perspectiva de la persona que desea la nueva capacidad, generalmente un usuario o cliente del sistema. La ponderación es un número entero que representa el tamaño de la historia comparada con otras historias de similar tipo.
+Los \textit{story points} de cada historia se calculan como la suma de tres factores, cada uno puntuado del 1 al 5: complejidad (cantidad de componentes o módulos involucrados), dificultad (nivel de conocimiento técnico requerido) e incertidumbre (grado de indefinición de la solución al momento de estimarla).
 
-Se debe indicar explícitamente el criterio para calcular los \textit{story points} de cada historia.
+Épica 1 - Localización en tiempo real del vehículo.
 
-El formato propuesto es: 
-\begin{enumerate}
-\item ``Como [rol] quiero [tal cosa] para [tal otra cosa]."
+\begin{itemize}
+    \item ``Como operador de vehículo minero quiero que el sistema conozca en todo momento la posición y orientación del vehículo dentro del túnel para poder coordinar de forma segura la circulación en la mina."
 
-\textit{Story points}: 8 (complejidad: 3, dificultad: 2, incertidumbre: 3)
-\end{enumerate}
-\end{consigna}
+    \textit{Story points}: 13 (complejidad: 4, dificultad: 5, incertidumbre: 4)
+
+    \item ``Como supervisor de mina quiero que la posición estimada del vehículo se corrija automáticamente al pasar frente a una baliza de posicionamiento para evitar que la deriva del sensor inercial degrade la localización durante recorridos largos."
+
+    \textit{Story points}: 13 (complejidad: 4, dificultad: 4, incertidumbre: 3)
+\end{itemize}
+
+Épica 2 - Reducción de deriva y confiabilidad de la estimación.
+
+\begin{itemize}
+    \item ``Como ingeniero de desarrollo quiero que el sistema detecte automáticamente cuándo el vehículo está detenido para reiniciar la velocidad estimada y reducir la deriva acumulada durante las paradas."
+
+    \textit{Story points}: 8 (complejidad: 3, dificultad: 3, incertidumbre: 2)
+
+    \item ``Como ingeniero de desarrollo quiero que el algoritmo aplique restricciones no holonómicas durante el movimiento del vehículo para evitar que se acumulen velocidades laterales o verticales espurias en la estimación."
+
+    \textit{Story points}: 13 (complejidad: 4, dificultad: 5, incertidumbre: 3)
+\end{itemize}
+
+Épica 3 - Trazabilidad y datos históricos.
+
+\begin{itemize}
+    \item ``Como supervisor de mina quiero acceder a los registros históricos de posición y orientación de los vehículos para analizar recorridos y detectar zonas con mayor error de localización."
+
+    \textit{Story points}: 8 (complejidad: 3, dificultad: 2, incertidumbre: 3)
+
+    \item ``Como ingeniero de desarrollo quiero poder exportar a un formato estándar (CSV) los datos decodificados del bus CAN para facilitar el análisis posterior de los resultados."
+
+    \textit{Story points}: 5 (complejidad: 2, dificultad: 2, incertidumbre: 1)
+\end{itemize}
+
+Épica 4 - Validación y comparación con datos de referencia.
+
+\begin{itemize}
+    \item ``Como ingeniero de desarrollo quiero comparar la velocidad estimada por el algoritmo con la velocidad reportada por la telemetría del vehículo para cuantificar el error de la estimación inercial."
+
+    \textit{Story points}: 8 (complejidad: 3, dificultad: 3, incertidumbre: 2)
+
+    \item ``Como ingeniero de desarrollo quiero validar la implementación en C embebido contra una referencia de doble precisión para asegurar que la pérdida de precisión numérica sea aceptable."
+
+    \textit{Story points}: 5 (complejidad: 2, dificultad: 3, incertidumbre: 2)
+\end{itemize}
 
 \section{8. Entregables principales del proyecto}
 \label{sec:entregables}
 
-\begin{consigna}{red}
-Los entregables del proyecto son (ejemplo):
+Los entregables del proyecto son:
 
 \begin{itemize}
-	\item Manual de usuario.
-	\item Diagrama de circuitos esquemáticos.
-	\item Código fuente del firmware.
-	\item Diagrama de instalación.
+	\item Código fuente del algoritmo de navegación inercial, implementado en C embebido.
+	\item Informe técnico del algoritmo: descripción del diseño, parámetros de configuración y justificación de las técnicas empleadas (Markley, ZUPT, NHC).
+	\item Registro y resultados de la validación con datos de campo (comparación contra telemetría de referencia).
+	\item Manual técnico de integración del algoritmo con el sistema embebido existente.
 	\item Memoria del trabajo final.
-	\item etc...
 \end{itemize}
-\end{consigna}
 
 \section{9. Desglose del trabajo en tareas}
 \label{sec:wbs}
 
-\begin{consigna}{red}
-El WBS debe tener relación directa o indirecta con los requerimientos.  Son todas las actividades que se harán en el proyecto para dar cumplimiento a los requerimientos. Se recomienda mostrar el WBS mediante una lista indexada:
-
 \begin{enumerate}
-\item Grupo de tareas 1 (suma h)
+\item Planificación (40 h)
 	\begin{enumerate}
-	\item Tarea 1 (tantas h)
-	\item Tarea 2 (tantas h)
-	\item Tarea 3 (tantas h)
+	\item Planificación de tiempos, recursos y alcance. (16 h)
+	\item Documentación del plan de trabajo. (14 h)
+	\item Revisión y validación con el director y el cliente. (10 h)
 	\end{enumerate}
-\item Grupo de tareas 2 (suma h)
+\item Investigación y estudio del estado del arte (60 h)
 	\begin{enumerate}
-	\item Tarea 1 (tantas h)
-	\item Tarea 2 (tantas h)
-	\item Tarea 3 (tantas h)
+	\item Revisión bibliográfica de sistemas de navegación inercial (\textit{Strapdown} INS, ZUPT, NHC). (20 h)
+	\item Estudio del SDK del sensor IMU/AHRS y del protocolo de comunicación CAN. (16 h)
+	\item Análisis de los registros de campo disponibles. (14 h)
+	\item Documentación de los resultados del estudio del estado del arte. (10 h)
 	\end{enumerate}
-\item Grupo de tareas 3 (suma h)
+\item Desarrollo del algoritmo de navegación inercial (140 h)
 	\begin{enumerate}
-	\item Tarea 1 (tantas h)
-	\item Tarea 2 (tantas h)
-	\item Tarea 3 (tantas h)
-	\item Tarea 4 (tantas h)
-	\item Tarea 5 (tantas h)
+	\item Diseño de la máquina de estados de calibración e integración. (16 h)
+	\item Implementación de la estimación de orientación inicial y calibración de \textit{bias}. (24 h)
+	\item Implementación del promedio robusto de cuaterniones (método de Markley). (28 h)
+	\item Implementación de la integración \textit{strapdown} (compensación de gravedad, integración trapezoidal). (32 h)
+	\item Pruebas unitarias del algoritmo con datos simulados. (24 h)
+	\item Ajustes y corrección de errores. (16 h)
+	\end{enumerate}
+\item Implementación de técnicas de reducción de deriva (100 h)
+	\begin{enumerate}
+	\item Implementación de la detección y corrección \textit{Zero Velocity Update} (ZUPT). (28 h)
+	\item Implementación de restricciones no holonómicas (NHC). (28 h)
+	\item Ajuste de umbrales y parámetros de detección. (24 h)
+	\item Evaluación comparativa de la deriva con y sin correcciones. (20 h)
+	\end{enumerate}
+\item Fusión con telemetría del vehículo y corrección por balizas (90 h)
+	\begin{enumerate}
+	\item Implementación de la fusión con la velocidad y marcha del bus de telemetría. (24 h)
+	\item Implementación de la corrección de posición absoluta mediante balizas de posicionamiento. (28 h)
+	\item Proyección del desplazamiento a coordenadas UTM / mapa de la mina. (22 h)
+	\item Pruebas de integración de la fusión completa. (16 h)
+	\end{enumerate}
+\item Port a C embebido y optimización (80 h)
+	\begin{enumerate}
+	\item Refactor del algoritmo a C apto para ejecución embebida (sin \textit{heap}, $O(1)$). (30 h)
+	\item Optimización de estructuras de datos y cómputo (matriz simétrica compacta, iteración de potencias). (24 h)
+	\item Pruebas de rendimiento y determinismo en tiempo de ejecución. (16 h)
+	\item Validación de precisión \textit{float} vs \textit{double} contra referencia. (10 h)
+	\end{enumerate}
+\item Validación y pruebas con datos de campo (90 h)
+	\begin{enumerate}
+	\item Preparación y limpieza de registros de campo (CSV/logs CAN). (16 h)
+	\item Ejecución del algoritmo sobre datos de campo reales. (20 h)
+	\item Comparación de la velocidad y posición estimadas contra la telemetría de referencia. (24 h)
+	\item Ajuste de parámetros a partir de los resultados obtenidos. (18 h)
+	\item Segunda ronda de validación. (12 h)
+	\end{enumerate}
+\item Documentación y presentación final (40 h)
+	\begin{enumerate}
+	\item Redacción del informe técnico del algoritmo. (14 h)
+	\item Documentación del código fuente y manual técnico. (10 h)
+	\item Elaboración de la memoria del trabajo final. (10 h)
+	\item Preparación y defensa de la presentación final. (6 h)
 	\end{enumerate}
 \end{enumerate}
 
-Cantidad total de horas: tantas.
-
-\textbf{¡Importante!:} la unidad de horas es h y va separada por espacio del número. Es incorrecto escribir ``23hs".
-
-\textbf{Se recomienda que no haya ninguna tarea que lleve más de 40 h.} De ser así se recomienda dividirla en tareas de menor duración.
-
-\end{consigna}
+Cantidad total de horas: 640.
 
 \section{10. Diagrama de Activity On Node}
 \label{sec:AoN}
 
-\begin{consigna}{red}
-Armar el AoN a partir del WBS definido en la etapa anterior.
-
-Una herramienta simple para desarrollar los diagramas es el Draw.io (\url{https://app.diagrams.net/}).
-\href{https://app.diagrams.net}{Draw.io}
-
+A continuación se presenta el diagrama de \textit{Activity On Node} construido a partir de las 34 tareas del WBS de la sección anterior. Los tiempos de cada tarea están expresados en horas y se indican entre paréntesis. Las tareas se agrupan por color según su naturaleza (documentación, investigación, software, validación o implementación), y dado que el proyecto es desarrollado por un único responsable, se ejecutan de forma estrictamente secuencial: no existen caminos alternativos ni tareas en paralelo, por lo que la totalidad de la cadena constituye el camino crítico, representado con flechas rojas.
 
 \begin{figure}[htpb]
-\centering 
-\includegraphics[width=.8\textwidth]{./Figuras/AoN.png}
-\caption{Diagrama de \textit{Activity on Node}.}
+\centering
+\includegraphics[width=1.0\textwidth]{./Figuras/AoN.png}
+\caption{Diagrama de \textit{Activity on Node}. El camino crítico (único) se muestra en rojo.}
 \label{fig:AoN}
 \end{figure}
 
-Indicar claramente en qué unidades están expresados los tiempos.
-De ser necesario indicar los caminos semi críticos y analizar sus tiempos mediante un cuadro.
-Es recomendable usar colores y un cuadro indicativo describiendo qué representa cada color.
+Al tratarse de una cadena puramente secuencial, la duración total del camino crítico coincide con la suma de las 640 h del WBS, lo cual es consistente con el período disponible entre el inicio de la cursada (\fechaInicioName) y la fecha de defensa pública (\fechaFinalName).
 
-\end{consigna}
+El diagrama fue generado de forma programática a partir del código fuente disponible en \texttt{Figuras/diagramaAoN.mmd} (formato \textit{Mermaid}), lo que permite regenerarlo o editarlo fácilmente ante cambios en el WBS utilizando el editor \href{https://mermaid.live}{mermaid.live} o cualquier herramienta compatible con dicho formato.
 
 \section{11. Diagrama de Gantt}
 \label{sec:gantt}
 
-\begin{consigna}{red}
-Existen muchos programas y recursos \textit{online} para hacer diagramas de Gantt, entre los cuales destacamos:
+En la tabla \ref{tab:gantt} se detalla el cronograma de tareas del proyecto, calculado a partir del WBS de la sección anterior a razón de aproximadamente 4,8 h de dedicación por día, lo que permite completar las 640 h entre el \fechaInicioName\hspace{1px} y el \fechaFinalName. En la figura \ref{fig:diagGantt} se muestra el diagrama de Gantt a nivel de los ocho grupos de tareas del WBS.
 
-\begin{itemize}
-\item Planner
-\item GanttProject
-\item Trello + \textit{plugins}. En el siguiente link hay un tutorial oficial: \\ \url{https://blog.trello.com/es/diagrama-de-gantt-de-un-proyecto}
-\item Creately, herramienta online colaborativa. \\\url{https://creately.com/diagram/example/ieb3p3ml/LaTeX}
-\item Se puede hacer en latex con el paquete \textit{pgfgantt}\\ \url{http://ctan.dcc.uchile.cl/graphics/pgf/contrib/pgfgantt/pgfgantt.pdf}
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Cronograma de tareas del proyecto.}
+\label{tab:gantt}
+\begin{tabularx}{\linewidth}{@{}|X|l|l|l|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Tarea & Horas & Inicio & Fin \\ \hline
+1.1. Planificación de tiempos, recursos y alcance        & 16 h & 04/08/26 & 07/08/26 \\ \hline
+1.2. Documentación del plan de trabajo                   & 14 h & 07/08/26 & 10/08/26 \\ \hline
+1.3. Revisión y validación con el director y el cliente  & 10 h & 10/08/26 & 12/08/26 \\ \hline
+2.1. Revisión bibliográfica de INS, ZUPT y NHC           & 20 h & 12/08/26 & 16/08/26 \\ \hline
+2.2. Estudio del SDK de la IMU/AHRS y del bus CAN        & 16 h & 16/08/26 & 19/08/26 \\ \hline
+2.3. Análisis de los registros de campo disponibles      & 14 h & 19/08/26 & 22/08/26 \\ \hline
+2.4. Documentación del estado del arte                   & 10 h & 22/08/26 & 25/08/26 \\ \hline
+3.1. Diseño de la máquina de estados de calibración      & 16 h & 25/08/26 & 28/08/26 \\ \hline
+3.2. Estimación de orientación inicial y bias            & 24 h & 28/08/26 & 02/09/26 \\ \hline
+3.3. Promedio robusto de cuaterniones (Markley)          & 28 h & 02/09/26 & 08/09/26 \\ \hline
+3.4. Integración \textit{strapdown}                      & 32 h & 08/09/26 & 15/09/26 \\ \hline
+3.5. Pruebas unitarias con datos simulados               & 24 h & 15/09/26 & 20/09/26 \\ \hline
+3.6. Ajustes y corrección de errores                     & 16 h & 20/09/26 & 23/09/26 \\ \hline
+4.1. Detección y corrección ZUPT                         & 28 h & 23/09/26 & 29/09/26 \\ \hline
+4.2. Restricciones no holonómicas (NHC)                  & 28 h & 29/09/26 & 05/10/26 \\ \hline
+4.3. Ajuste de umbrales y parámetros                     & 24 h & 05/10/26 & 10/10/26 \\ \hline
+4.4. Evaluación comparativa de la deriva                 & 20 h & 10/10/26 & 14/10/26 \\ \hline
+5.1. Fusión con velocidad y marcha (telemetría)          & 24 h & 14/10/26 & 19/10/26 \\ \hline
+5.2. Corrección de posición absoluta por balizas         & 28 h & 19/10/26 & 25/10/26 \\ \hline
+5.3. Proyección a coordenadas UTM / mapa-mina            & 22 h & 25/10/26 & 30/10/26 \\ \hline
+5.4. Pruebas de integración de la fusión completa        & 16 h & 30/10/26 & 02/11/26 \\ \hline
+6.1. Refactor a C embebido (sin \textit{heap}, $O(1)$)   & 30 h & 02/11/26 & 08/11/26 \\ \hline
+6.2. Optimización de estructuras y cómputo               & 24 h & 08/11/26 & 13/11/26 \\ \hline
+6.3. Pruebas de rendimiento y determinismo               & 16 h & 13/11/26 & 16/11/26 \\ \hline
+6.4. Validación \textit{float} vs \textit{double}        & 10 h & 16/11/26 & 18/11/26 \\ \hline
+7.1. Preparación y limpieza de registros de campo        & 16 h & 18/11/26 & 21/11/26 \\ \hline
+7.2. Ejecución del algoritmo sobre datos reales          & 20 h & 21/11/26 & 25/11/26 \\ \hline
+7.3. Comparación contra telemetría de referencia         & 24 h & 25/11/26 & 30/11/26 \\ \hline
+7.4. Ajuste de parámetros según resultados               & 18 h & 30/11/26 & 04/12/26 \\ \hline
+7.5. Segunda ronda de validación                         & 12 h & 04/12/26 & 07/12/26 \\ \hline
+8.1. Redacción del informe técnico del algoritmo         & 14 h & 07/12/26 & 10/12/26 \\ \hline
+8.2. Documentación del código y manual técnico           & 10 h & 10/12/26 & 12/12/26 \\ \hline
+8.3. Elaboración de la memoria del trabajo final         & 10 h & 12/12/26 & 14/12/26 \\ \hline
+8.4. Preparación y defensa de la presentación final      & 6 h  & 14/12/26 & 15/12/26 \\ \hline
+\end{tabularx}
+\end{table}
 
-Pegar acá una captura de pantalla del diagrama de Gantt, cuidando que la letra sea suficientemente grande como para ser legible. 
-Si el diagrama queda demasiado ancho, se puede pegar primero la ``tabla'' del Gantt y luego pegar la parte del diagrama de barras del diagrama de Gantt.
-
-Configurar el software para que en la parte de la tabla muestre los códigos del EDT (WBS).\\
-Configurar el software para que al lado de cada barra muestre el nombre de cada tarea.\\
-Revisar que la fecha de finalización coincida con lo indicado en el Acta Constitutiva.
-
-En la figura \ref{fig:gantt}, se muestra un ejemplo de diagrama de gantt realizado con el paquete de \textit{pgfgantt}. 
-En la plantilla pueden ver el código que lo genera y usarlo de base para construir el propio.
-
-Las fechas pueden ser calculadas utilizando alguna de las herramientas antes citadas. Sin embargo, el siguiente ejemplo
-fue elaborado utilizando 
-\href{https://docs.google.com/spreadsheets/d/1fBz8NhSpc4tkkhz3KjJCbh1nR_ltDkfEcZi4tZXduqs}{esta hoja de cálculo}.
-
-Es importante destacar que el ancho del diagrama estará dado por la longitud del texto utilizado para las tareas 
-(Ejemplo: tarea 1, tarea 2, etcétera) y el valor \textit{x unit}. Para mejorar la apariencia del diagrama, es necesario
-ajustar este valor y, quizás, acortar los nombres de las tareas.
-
+\begin{landscape}
 \begin{figure}[htpb]
   \begin{center}
     \begin{ganttchart}[
       time slot unit=day,
       time slot format=isodate,
-      x unit=0.038cm,
+      x unit=0.11cm,
       y unit title=0.7cm,
       y unit chart=0.6cm,
       milestone/.append style={xscale=4}
-      ]{2021-03-05}{2021-12-16}
-      \gantttitlecalendar*{2021-03-05}{2021-12-16}{year} \\
-      \gantttitlecalendar*{2021-03-05}{2021-12-16}{month} \\
-      \ganttgroup{Duración Total}{2021-03-05}{2021-12-16} \\
-      %%%%%%%%%%%%%%%%%Organización
-      \ganttgroup{Organización}{2021-03-05}{2021-04-16} \\
-      \ganttbar{Planificación del proyecto}{2021-03-05}{2021-04-15} \\
-      %%%%%%%%%%%%%%%%%Ejecución
-      \ganttgroup{Ejecución}{2021-04-16}{2021-10-21} \\
-      \ganttbar{Tarea 1}{2021-04-16}{2021-04-29} \\
-      \ganttbar{Tarea 2}{2021-04-30}{2021-05-13} \\
-      \ganttbar{Tarea 3}{2021-05-14}{2021-05-27} \\
-      \ganttbar{Tarea 4}{2021-05-28}{2021-07-12} \\
-      \ganttbar{Tarea 5}{2021-07-13}{2021-08-09} \\
-      \ganttbar{Tarea 6}{2021-08-10}{2021-09-23} \\
-      \ganttbar{Tarea 7}{2021-09-24}{2021-09-30} \\
-      \ganttbar{Tarea 8}{2021-10-01}{2021-10-14} \\
-      \ganttbar{Tarea 9}{2021-10-15}{2021-10-21} \\
-      % %%%%%%%%%%%%%%%%%Finalización
-      \ganttgroup{Finalización}{2021-10-22}{2021-12-16} \\
-      \ganttbar{Memoria v1}{2021-10-22}{2021-11-04} \\
-      \ganttbar{Memoria v2}{2021-11-05}{2021-11-18} \\
-      \ganttbar{Memoria final}{2021-11-19}{2021-12-02} \\
-      % La fecha del siguiente milestone es la fecha en que terminamos la memoria
-      \ganttmilestone{Enviar memoria al director}{2021-12-02} \\
-      \ganttbar{Elaborar la presentación}{2021-12-03}{2021-12-16} \\
-      \ganttmilestone{Ensayo de la presentación}{2021-12-16} \\
-      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      ]{2026-08-04}{2026-12-15}
+      \gantttitlecalendar*{2026-08-04}{2026-12-15}{year} \\
+      \gantttitlecalendar*{2026-08-04}{2026-12-15}{month} \\
+      \ganttgroup{Duración total}{2026-08-04}{2026-12-15} \\
+      \ganttbar{1. Planificación}{2026-08-04}{2026-08-12} \\
+      \ganttbar{2. Investigación y estado del arte}{2026-08-12}{2026-08-25} \\
+      \ganttbar{3. Desarrollo del algoritmo INS}{2026-08-25}{2026-09-23} \\
+      \ganttbar{4. Reducción de deriva (ZUPT/NHC)}{2026-09-23}{2026-10-14} \\
+      \ganttbar{5. Fusión telemetría y balizas}{2026-10-14}{2026-11-02} \\
+      \ganttbar{6. Port a C embebido}{2026-11-02}{2026-11-18} \\
+      \ganttbar{7. Validación con datos de campo}{2026-11-18}{2026-12-07} \\
+      \ganttbar{8. Documentación y presentación}{2026-12-07}{2026-12-15} \\
+      \ganttmilestone{Defensa del Trabajo Final}{2026-12-15} \\
     \end{ganttchart}
   \end{center}
-  \caption{Diagrama de gantt de ejemplo}
-  \label{fig:gantt}
+  \caption{Diagrama de Gantt del proyecto (grupos de tareas del WBS).}
+  \label{fig:diagGantt}
 \end{figure}
-
-
-\begin{landscape}
-\begin{figure}[htpb]
-\centering 
-\includegraphics[height=.85\textheight]{./Figuras/Gantt-2.png}
-\caption{Ejemplo de diagrama de Gantt (apaisado).} %Modificar este título acorde.
-\label{fig:diagGantt}
-\end{figure}
-
 \end{landscape}
-
-\end{consigna}
 
 
 \section{12. Presupuesto detallado del proyecto}
 \label{sec:presupuesto}
 
-\begin{consigna}{red}
-Si el proyecto es complejo entonces separarlo en partes:
-\begin{itemize}
-	\item Un total global, indicando el subtotal acumulado por cada una de las áreas.
-	\item El desglose detallado del subtotal de cada una de las áreas.
-\end{itemize}
-
-IMPORTANTE: No olvidarse de considerar los COSTOS INDIRECTOS.
-
-Incluir la aclaración de si se emplea como moneda el peso argentino (ARS) o si se usa moneda extranjera (USD, EUR, etc). Si es en moneda extranjera se debe indicar la tasa de conversión respecto a la moneda local en una fecha dada.
-
-\end{consigna}
+Seguidamente se detallan todos los costos vinculados al proyecto, expresados en dólares estadounidenses (USD). No se requiere una tasa de conversión a moneda local, dado que el desarrollo se realiza en un contexto internacional (Perú/Argentina) donde el USD se utiliza como referencia común entre el autor, el director y el cliente. El proyecto no requiere la adquisición de nuevo hardware de adquisición, dado que utiliza sensores y módulos ya disponibles e integrados en el vehículo de prueba (ver alcance, Sección \ref{sec:alcance}); por este motivo el principal costo directo corresponde a las horas-hombre de desarrollo, y los costos indirectos se asocian a la logística de las pruebas de campo.
 
 \begin{table}[htpb]
 \centering
 \begin{tabularx}{\linewidth}{@{}|X|c|r|r|@{}}
 \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 \multicolumn{4}{|c|}{\cellcolor[HTML]{C0C0C0}COSTOS DIRECTOS} \\ \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 Descripción &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Cantidad} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor unitario} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor total} \\ \hline
- &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} \\ \hline
- &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
+
+Horas-hombre &
+  \multicolumn{1}{c|}{640} &
+  \multicolumn{1}{c|}{10} &
+  \multicolumn{1}{c|}{6400} \\ \hline
+
+Coordinación y acceso a tiempo de mina para pruebas de campo &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{200} &
+  \multicolumn{1}{c|}{200} \\ \hline
+
+Cómputo en la nube para pruebas de validación &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{30} &
+  \multicolumn{1}{c|}{30} \\ \hline
+
+Almacenamiento y respaldo de registros de campo &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{20} &
+  \multicolumn{1}{c|}{20} \\ \hline
+
+Conectividad de datos para transmisión de \textit{logs} desde la mina &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{25} &
+  \multicolumn{1}{c|}{25} \\ \hline
+
 \multicolumn{3}{|c|}{SUBTOTAL} &
-  \multicolumn{1}{c|}{} \\ \hline
-\rowcolor[HTML]{C0C0C0} 
+  \multicolumn{1}{c|}{6675} \\ \hline
+\rowcolor[HTML]{C0C0C0}
 \multicolumn{4}{|c|}{\cellcolor[HTML]{C0C0C0}COSTOS INDIRECTOS} \\ \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 Descripción &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Cantidad} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor unitario} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor total} \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
+
+Computadora de desarrollo &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{600} &
+  \multicolumn{1}{c|}{600} \\ \hline
+
+Conectividad y reuniones remotas con el equipo técnico &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{50} &
+  \multicolumn{1}{c|}{50} \\ \hline
+
+Impresión y encuadernación de la memoria del trabajo final &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{40} &
+  \multicolumn{1}{c|}{40} \\ \hline
+
 \multicolumn{3}{|c|}{SUBTOTAL} &
-  \multicolumn{1}{c|}{} \\ \hline
+  \multicolumn{1}{c|}{690} \\ \hline
 \rowcolor[HTML]{C0C0C0}
 \multicolumn{3}{|c|}{TOTAL} &
-   \\ \hline
+  \multicolumn{1}{c|}{7365} \\ \hline
 \end{tabularx}%
 \end{table}
 
