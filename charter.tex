@@ -5,7 +5,7 @@
 
 
 % El títulos de la memoria, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \ttitle
-\titulo{Sistema de Navegación para Vehículos Mineros en Operaciones Subterráneas}
+\titulo{Sistema de navegación para vehículos mineros en operaciones subterráneas}
 
 % Nombre del posgrado, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \degreename
 \posgrado{Carrera de Especialización en Sistemas Embebidos}
@@ -25,12 +25,12 @@
 \pertenenciaCoDirector{FIUBA}
 
 % Nombre del cliente, quien va a aprobar los resultados del proyecto, se puede usar con el comando \clientename y \empclientename
-\cliente{Cliente Técnico}
+\cliente{Cliente técnico}
 \empresaCliente{Empresa de tecnología minera}
 
-\fechaINICIO{4 de agosto de 2026}		%Fecha de inicio de la cursada de GdP \fechaInicioName
-\fechaFINALPlan{22 de septiembre de 2026} 	%Fecha de final de cursada de GdP
-\fechaFINALTrabajo{15 de diciembre de 2026}	%Fecha de defensa pública del trabajo final
+\fechaINICIO{23 de junio de 2026}		%Fecha de inicio de la cursada de GdP \fechaInicioName
+\fechaFINALPlan{18 de agosto de 2026} 	%Fecha de final de cursada de GdP
+\fechaFINALTrabajo{abril de 2027}	%Fecha de defensa pública del trabajo final (a confirmar, ver Sección 10)
 
 % Paquetes adicionales para el diagrama en bloques de la sección 1
 \usepackage{tikz}
@@ -87,7 +87,7 @@ Buenos Aires, \fechaInicioName
 
 \vspace{2cm}
 
-Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 640 horas y un costo estimado de 7365 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \fechaFinalName.
+Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 684 horas y un costo estimado de 7605 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública en \fechaFinalName.
 
 Se adjunta a esta acta la planificación inicial.
 
@@ -98,7 +98,7 @@ Se adjunta a esta acta la planificación inicial.
 \centering
 \begin{tabular}{ccc}
 \begin{tabular}[c]{@{}c@{}}Dr. Ing. Ariel Lutenberg \\ Director posgrado FIUBA\end{tabular} & \hspace{2cm} & \begin{tabular}[c]{@{}c@{}}\clientename \\ \empclientename \end{tabular} \vspace{2.5cm} \\ 
-\multicolumn{3}{c}{\begin{tabular}[c]{@{}c@{}} \supname \\ Director del Trabajo Final\end{tabular}} \vspace{2.5cm} \\
+\multicolumn{3}{c}{\begin{tabular}[c]{@{}c@{}} \supname \\ Director del trabajo final\end{tabular}} \vspace{2.5cm} \\
 \end{tabular}
 \end{table}
 
@@ -110,12 +110,12 @@ Se adjunta a esta acta la planificación inicial.
 
 El presente proyecto surge en el marco de una iniciativa de modernización de los sistemas de localización y navegación autónoma para vehículos utilizados en operaciones mineras subterráneas. Se enmarca dentro de una línea de innovación tecnológica orientada a mejorar la seguridad y la eficiencia operativa de la actividad minera, particularmente en frentes de trabajo donde no existe cobertura de sistemas de posicionamiento satelital (GNSS).
 
-El proyecto tiene un fuerte componente de aplicación industrial: forma parte de un desarrollo que el autor viene llevando a cabo en el marco de su actividad profesional dentro de una empresa de tecnología minera, lo que permite validar el trabajo final con datos y ensayos de campo reales. Por razones de confidencialidad, en este documento se omiten los nombres propios de la organización, del personal involucrado y de las minas donde se realizan las pruebas de campo.
+El proyecto tiene un fuerte componente de aplicación industrial: forma parte de un desarrollo realizado por el autor en el marco de su actividad profesional dentro de una empresa de tecnología minera, lo que permite validar el trabajo final con datos y ensayos de campo reales. Por razones de confidencialidad, en este documento se omiten los nombres propios de la organización, del personal involucrado y de las minas donde se realizan las pruebas de campo.
 
 En la actualidad existen diversas soluciones comerciales para la localización de vehículos en minería subterránea:
 \begin{itemize}
-	\item Sistemas de posicionamiento basados en balizas UWB (\textit{Ultra-Wideband}) o \textit{Wi-Fi}, que requieren una infraestructura densa de anclas distribuidas a lo largo de todo el túnel para lograr una cobertura continua.
-	\item Sistemas de \textit{SLAM} (\textit{Simultaneous Localization and Mapping}) basados en LiDAR 3D, de alto costo y elevada demanda de cómputo, orientados principalmente a vehículos autónomos de alta gama.
+	\item Sistemas de posicionamiento basados en balizas UWB (\textit{Ultra-Wideband}) o WiFi, que requieren una infraestructura densa de anclas distribuidas a lo largo de todo el túnel para lograr una cobertura continua.
+	\item Sistemas de SLAM (\textit{Simultaneous Localization and Mapping}) basados en LiDAR 3D, de alto costo y elevada demanda de cómputo, orientados principalmente a vehículos autónomos de alta gama.
 	\item Sistemas de navegación inercial (INS) puros, que si bien no requieren infraestructura externa, acumulan deriva de forma progresiva al no contar con una fuente de corrección periódica.
 \end{itemize}
 
@@ -125,9 +125,9 @@ La propuesta de este proyecto consiste en un sistema de navegación híbrido, ba
 
 El problema central identificado es la falta de sistemas de navegación robustos, económicos y de bajo requerimiento de infraestructura para la localización continua de vehículos mineros en túneles sin GNSS. La ausencia de una localización confiable incrementa el riesgo de colisiones, dificulta la trazabilidad de la operación y limita la eficiencia de la gestión de flota.
 
-La solución propuesta consiste en el diseño e implementación de un algoritmo embebido que, a partir de las mediciones inerciales del vehículo, estima de forma continua su desplazamiento relativo (posición, velocidad y orientación), corrigiendo la deriva acumulada mediante técnicas de \textit{Zero Velocity Update} (ZUPT) y restricciones no holonómicas (\textit{Non-Holonomic Constraints}, NHC), y referenciando periódicamente esa estimación relativa a una posición absoluta mediante balizas de posicionamiento.
+La solución propuesta consiste en el diseño e implementación de un algoritmo embebido que, a partir de las mediciones inerciales del vehículo, estima de forma continua su desplazamiento relativo (posición, velocidad y orientación), corrige la deriva acumulada mediante técnicas de \textit{Zero Velocity Update} (ZUPT) y restricciones no holonómicas (\textit{Non-Holonomic Constraints}, NHC), y referencia periódicamente esa estimación relativa a una posición absoluta mediante balizas de posicionamiento.
 
-En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema propuesto. Se observa que las señales del bus de telemetría del vehículo y de la unidad de navegación inercial confluyen en una unidad central de fusión, la cual también recibe de forma puntual la referencia absoluta de las balizas de posicionamiento para corregir la posición estimada, entregando finalmente la orientación (\textit{roll}, \textit{pitch}, \textit{yaw}) y la posición absoluta del vehículo referida al mapa de la mina.
+En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema propuesto. Se observa que las señales del bus de telemetría del vehículo y de la unidad de navegación inercial confluyen en una unidad central de fusión, que también recibe de forma puntual la referencia absoluta de las balizas de posicionamiento para corregir la posición estimada, y entrega finalmente la orientación (\textit{roll}, \textit{pitch}, \textit{yaw}) y la posición absoluta del vehículo referida al mapa de la mina.
 
 \begin{figure}[htpb]
 \centering
@@ -138,17 +138,17 @@ En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistem
   arrlabel/.style={font=\scriptsize, align=center},
   >={Stealth}
 ]
-\node[block, fill=blue!12]                       (tel) {Telemetría del vehículo\\(bus CAN)\\Velocidad y marcha};
-\node[block, fill=green!15, right=of tel]        (ins) {Navegación inercial\\INS / IMU-AHRS\\Cuaternión y aceleración};
+\node[block, fill=blue!12]                       (tel) {Telemetría del vehículo\\(bus CAN)\\velocidad y marcha};
+\node[block, fill=green!15, right=of tel]        (ins) {Navegación inercial\\INS / IMU-AHRS\\cuaternión y aceleración};
 \node[block, fill=orange!15, right=of ins]       (bal) {Balizas de\\posicionamiento\\(referencia absoluta)};
 
-\node[block, fill=yellow!25, below=2.1cm of ins] (cb)  {Unidad central de fusión\\Integra deltas y corrige\\posición absoluta};
+\node[block, fill=yellow!25, below=3.2cm of ins] (cb)  {Unidad central de fusión\\Integra deltas y corrige\\posición absoluta.};
 
 \node[block, fill=yellow!12, below=1.4cm of cb]  (out) {Salida:\\\textit{roll}, \textit{pitch}, \textit{yaw}\\posición UTM / mapa-mina};
 
-\draw[->] (tel) -- (cb) node[midway, left, arrlabel]  {velocidad,\\marcha};
-\draw[->] (ins) -- (cb) node[midway, right, arrlabel] {cuaternión,\\$\Delta$desplazamiento};
-\draw[->] (bal) -- (cb) node[midway, right, arrlabel] {posición y \textit{yaw}\\de referencia};
+\draw[->] (tel) -- (cb) node[pos=0.22, left, arrlabel]  {velocidad,\\marcha};
+\draw[->] (ins) -- (cb) node[pos=0.5, right, arrlabel] {cuaternión,\\$\Delta$desplazamiento};
+\draw[->] (bal) -- (cb) node[pos=0.22, right, arrlabel] {posición y \textit{yaw}\\de referencia};
 \draw[->] (cb)  -- (out);
 \end{tikzpicture}
 \caption{Diagrama en bloques del sistema de navegación propuesto.}
@@ -174,9 +174,9 @@ La principal propuesta de valor radica en un sistema de navegación de bajo cost
 \hline
 \rowcolor[HTML]{C0C0C0}
 Rol           & Nombre y Apellido & Organización 	& Puesto 	\\ \hline
-Cliente       & \clientename      &\empclientename	& Jefe de Ingeniería       	\\ \hline
+Cliente       & \clientename      &\empclientename	& Jefe de ingeniería       	\\ \hline
 Responsable   & \authorname       & FIUBA        	& Alumno 	\\ \hline
-Orientador    & \supname	      & \pertesupname 	& Director del Trabajo Final \\ \hline
+Orientador    & \supname	      & \pertesupname 	& Director del trabajo final \\ \hline
 Equipo        & -                 & \empclientename 	& Soporte técnico (confidencial) \\ \hline
 Usuario final & -                 & \empclientename        & Operador de vehículo minero \\ \hline
 \end{tabularx}
@@ -185,7 +185,7 @@ Usuario final & -                 & \empclientename        & Operador de vehícu
 \begin{itemize}
 	\item Cliente: representa al área técnica de la empresa que impulsa el desarrollo del sistema de navegación, y será quien apruebe los resultados del proyecto y coordine el acceso a datos y ensayos de campo.
 	\item Orientador: a designar; se prevé que sea un profesional con experiencia en sistemas embebidos, procesamiento de señales o navegación inercial, quien ayudará en la definición de requerimientos y en la revisión de los algoritmos desarrollados.
-	\item Equipo: personal técnico de la empresa involucrado en el desarrollo y las pruebas de campo del sistema de navegación, que brindará soporte para la validación del algoritmo con datos reales, preservando la confidencialidad de su identidad en este documento.
+	\item Equipo: personal técnico de la empresa involucrado en el desarrollo y las pruebas de campo del sistema de navegación, que brindará soporte para la validación del algoritmo con datos reales; se preserva la confidencialidad de su identidad en este documento.
 	\item Usuario final: el sistema está destinado a operar a bordo de vehículos mineros (tipo \textit{Scoop}/LHD) que circulan por túneles subterráneos, por lo que el operador de dicho vehículo es el usuario final indirecto del sistema.
 \end{itemize}
 
@@ -193,7 +193,7 @@ Usuario final & -                 & \empclientename        & Operador de vehícu
 \section{3. Propósito del proyecto}
 \label{sec:proposito}
 
-El propósito de este proyecto es desarrollar un algoritmo de navegación inercial asistida, capaz de estimar de forma continua la posición, velocidad y orientación de vehículos mineros que operan en túneles subterráneos sin cobertura GNSS, mediante la integración de mediciones inerciales (IMU/AHRS), información de telemetría del vehículo y correcciones periódicas de posición absoluta provistas por balizas de posicionamiento. Se busca reducir la deriva acumulativa propia de los sistemas de navegación inercial mediante técnicas de \textit{Zero Velocity Update} (ZUPT) y restricciones no holonómicas (NHC), mejorar la trazabilidad y la seguridad de la operación minera, y sentar las bases para una futura integración con sistemas de gestión de flota u operación autónoma.
+El propósito de este proyecto es desarrollar un algoritmo de navegación inercial asistida, capaz de estimar de forma continua la posición, velocidad y orientación de vehículos mineros que operan en túneles subterráneos sin cobertura GNSS, mediante la integración de mediciones inerciales (IMU/AHRS), información de telemetría del vehículo y correcciones periódicas de posición absoluta provistas por balizas de posicionamiento. Se busca reducir la deriva acumulativa propia de los sistemas de navegación inercial mediante técnicas de ZUPT y NHC, mejorar la trazabilidad y la seguridad de la operación minera, y sentar las bases para una futura integración con sistemas de gestión de flota u operación autónoma.
 
 \section{4. Alcance del proyecto}
 \label{sec:alcance}
@@ -208,8 +208,8 @@ El proyecto incluye:
 		\end{itemize}
 	\item La implementación de técnicas de reducción de deriva:
 		\begin{itemize}
-		\item \textit{Zero Velocity Update} (ZUPT), mediante detección de reposo por umbrales de aceleración y velocidad angular.
-		\item Restricciones no holonómicas (\textit{Non-Holonomic Constraints}, NHC), asumiendo velocidad lateral y vertical nulas respecto al cuerpo del vehículo.
+		\item ZUPT, mediante detección de reposo por umbrales de aceleración y velocidad angular.
+		\item NHC, que asume velocidad lateral y vertical nulas respecto al cuerpo del vehículo.
 		\end{itemize}
 	\item La fusión del desplazamiento relativo estimado por el INS con la velocidad y marcha del vehículo obtenidas de su bus de telemetría (CAN).
 	\item La corrección periódica del estado absoluto de posición y orientación mediante balizas de posicionamiento (\textit{iBeacons}), reemplazando la referencia absoluta sin alterar el estado interno de integración del INS.
@@ -220,9 +220,9 @@ El proyecto incluye:
 
 El presente proyecto no incluye:
 \begin{itemize}
-	\item El diseño ni la selección del hardware de adquisición (IMU/AHRS, módulo de telemetría CAN, balizas de posicionamiento); se utilizan módulos ya integrados en el vehículo de prueba.
+	\item El diseño ni la selección del hardware de adquisición (IMU/AHRS, módulo de telemetría CAN, balizas de posicionamiento). Se utilizan módulos ya integrados en el vehículo de prueba.
 	\item El desarrollo de un sistema completo de gestión de flota, mapeo de la mina o control autónomo del vehículo. Se validará únicamente la estimación de posición y orientación.
-	\item La instalación definitiva ni la homologación del sistema en la totalidad de la flota minera; el alcance se limita a la validación en un vehículo y tramo de prueba.
+	\item La instalación definitiva ni la homologación del sistema en la totalidad de la flota minera. El alcance se limita a la validación en un vehículo y tramo de prueba.
 \end{itemize}
 
 
@@ -233,7 +233,7 @@ Para el desarrollo del presente proyecto se supone que:
 
 \begin{itemize}
 	\item Se dispone de acceso a datos y registros de campo (reales o simulados) capturados en operaciones mineras, incluyendo mediciones de la IMU/AHRS, telemetría del vehículo (velocidad y marcha) y eventos de balizas de posicionamiento.
-	\item El hardware de adquisición (IMU/AHRS, módulo de telemetría CAN y balizas de posicionamiento) se encuentra disponible e integrado en el vehículo de prueba, quedando fuera del alcance su diseño o selección.
+	\item El hardware de adquisición (IMU/AHRS, módulo de telemetría CAN y balizas de posicionamiento) se encuentra disponible e integrado en el vehículo de prueba, por lo que su diseño o selección queda fuera del alcance.
 	\item Se cuenta con el apoyo del equipo técnico de la empresa para la validación de resultados y, de ser necesario, la realización de ensayos de campo adicionales.
 	\item Las restricciones no holonómicas (velocidad lateral y vertical aproximadamente nulas) son válidas para el tipo de vehículo minero considerado, al tratarse de un vehículo terrestre sin capacidad de desplazamiento lateral.
 	\item El desarrollo y la validación del algoritmo podrán realizarse principalmente sobre datos ya registrados y mediante simulación en tiempo real, dado que no se garantiza disponibilidad de tiempo de mina para pruebas en vivo dentro del plazo del trabajo final.
@@ -246,9 +246,9 @@ Para el desarrollo del presente proyecto se supone que:
 	\item Requerimientos funcionales:
 		\begin{enumerate}
 			\item El sistema debe adquirir a 100 Hz los cuaterniones y la aceleración inercial provistos por la IMU/AHRS.
-			\item El sistema debe estimar la orientación inicial (\textit{roll} y \textit{pitch}) y calibrar el \textit{bias} del giroscopio en cada arranque, descartando el resultado si la calidad del promedio de cuaterniones es insuficiente.
+			\item El sistema debe estimar la orientación inicial (\textit{roll} y \textit{pitch}) y calibrar el \textit{bias} del giroscopio en cada arranque, y descarta el resultado si la calidad del promedio de cuaterniones es insuficiente.
 			\item El algoritmo debe integrar la aceleración compensada por gravedad para obtener velocidad y posición relativas del vehículo.
-			\item El sistema debe aplicar \textit{Zero Velocity Update} (ZUPT) cuando detecte reposo del vehículo, y restricciones no holonómicas (NHC) durante el movimiento, para reducir la deriva acumulada.
+			\item El sistema debe aplicar ZUPT cuando detecte reposo del vehículo, y NHC durante el movimiento, para reducir la deriva acumulada.
 			\item El sistema debe fusionar el desplazamiento relativo del INS con la velocidad y marcha (incluyendo reversa) obtenidas del bus de telemetría del vehículo.
 			\item El sistema debe corregir la posición y orientación absolutas cada vez que se detecte una baliza de posicionamiento, sin reiniciar el estado interno de integración del INS.
 			\item El sistema debe entregar como salida \textit{roll}, \textit{pitch}, \textit{yaw} y la posición absoluta del vehículo en coordenadas UTM referidas al mapa de la mina.
@@ -378,8 +378,8 @@ Los entregables del proyecto son:
 	\end{enumerate}
 \item Implementación de técnicas de reducción de deriva (100 h)
 	\begin{enumerate}
-	\item Implementación de la detección y corrección \textit{Zero Velocity Update} (ZUPT). (28 h)
-	\item Implementación de restricciones no holonómicas (NHC). (28 h)
+	\item Implementación de la detección y corrección ZUPT. (28 h)
+	\item Implementación de NHC. (28 h)
 	\item Ajuste de umbrales y parámetros de detección. (24 h)
 	\item Evaluación comparativa de la deriva con y sin correcciones. (20 h)
 	\end{enumerate}
@@ -419,23 +419,99 @@ Cantidad total de horas: 640.
 \section{10. Diagrama de Activity On Node}
 \label{sec:AoN}
 
-A continuación se presenta el diagrama de \textit{Activity On Node} construido a partir de las 34 tareas del WBS de la sección anterior. Los tiempos de cada tarea están expresados en horas y se indican entre paréntesis. Las tareas se agrupan por color según su naturaleza (documentación, investigación, software, validación o implementación), y dado que el proyecto es desarrollado por un único responsable, se ejecutan de forma estrictamente secuencial: no existen caminos alternativos ni tareas en paralelo, por lo que la totalidad de la cadena constituye el camino crítico, representado con flechas rojas.
+A continuación se presenta el diagrama de \textit{Activity On Node} construido a partir de las 34 tareas del WBS de la sección anterior. Los tiempos de cada tarea están expresados en horas y se indican entre paréntesis. Las tareas se agrupan por color según su naturaleza (documentación, investigación, software o validación). Dado que el proyecto es desarrollado por un único responsable, se planifica de forma conservadora asumiendo ejecución estrictamente secuencial, sin caminos alternativos ni tareas en paralelo; por lo tanto la totalidad de la cadena constituye el camino crítico, representado con flechas rojas.
 
+\begin{landscape}
 \begin{figure}[htpb]
 \centering
-\includegraphics[width=1.0\textwidth]{./Figuras/AoN.png}
+\begin{tikzpicture}[
+  every node/.style={rectangle, draw=black!50, rounded corners, thick,
+    align=center, font=\tiny, text width=2.20cm, minimum height=1.40cm, inner sep=2pt},
+  >={Stealth}]
+\node[fill={[HTML]F5F5F5}, draw={[HTML]666666}] (n0) at (0.00,0.00) {\textbf{Inicio}\\23/06/26};
+\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n1) at (2.50,0.00) {\textbf{1.1} Planificación de tiempos,\\recursos y alcance (16 h)};
+\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n2) at (5.00,0.00) {\textbf{1.2} Documentación del\\plan de trabajo (14 h)};
+\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n3) at (7.50,0.00) {\textbf{1.3} Revisión y validación\\con director y cliente (10 h)};
+\node[fill={[HTML]FFE6CC}, draw={[HTML]D79B00}] (n4) at (10.00,0.00) {\textbf{2.1} Revisión bibliográfica\\INS, ZUPT, NHC (20 h)};
+\node[fill={[HTML]FFE6CC}, draw={[HTML]D79B00}] (n5) at (12.50,0.00) {\textbf{2.2} Estudio del SDK\\IMU/AHRS y bus CAN (16 h)};
+\node[fill={[HTML]FFE6CC}, draw={[HTML]D79B00}] (n6) at (12.50,-1.70) {\textbf{2.3} Análisis de registros\\de campo (14 h)};
+\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n7) at (10.00,-1.70) {\textbf{2.4} Documentación del\\estado del arte (10 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n8) at (7.50,-1.70) {\textbf{3.1} Diseño de máquina de\\estados de calibración (16 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n9) at (5.00,-1.70) {\textbf{3.2} Estimación de orientación\\inicial y bias (24 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n10) at (2.50,-1.70) {\textbf{3.3} Promedio robusto de\\cuaterniones (Markley) (28 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n11) at (0.00,-1.70) {\textbf{3.4} Integración\\strapdown (32 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n12) at (0.00,-3.40) {\textbf{3.5} Pruebas unitarias con\\datos simulados (24 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n13) at (2.50,-3.40) {\textbf{3.6} Ajustes y corrección\\de errores (16 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n14) at (5.00,-3.40) {\textbf{4.1} Detección y corrección\\ZUPT (28 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n15) at (7.50,-3.40) {\textbf{4.2} Restricciones no\\holonómicas NHC (28 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n16) at (10.00,-3.40) {\textbf{4.3} Ajuste de umbrales\\y parámetros (24 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n17) at (12.50,-3.40) {\textbf{4.4} Evaluación comparativa\\de la deriva (20 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n18) at (12.50,-5.10) {\textbf{5.1} Fusión con velocidad\\y marcha (CAN) (24 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n19) at (10.00,-5.10) {\textbf{5.2} Corrección de posición\\absoluta por balizas (28 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n20) at (7.50,-5.10) {\textbf{5.3} Proyección a coordenadas\\UTM / mapa-mina (22 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n21) at (5.00,-5.10) {\textbf{5.4} Pruebas de integración\\de la fusión (16 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n22) at (2.50,-5.10) {\textbf{6.1} Refactor a C embebido\\(sin heap, $O(1)$) (30 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n23) at (0.00,-5.10) {\textbf{6.2} Optimización de\\estructuras y cómputo (24 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n24) at (0.00,-6.80) {\textbf{6.3} Pruebas de rendimiento\\y determinismo (16 h)};
+\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n25) at (2.50,-6.80) {\textbf{6.4} Validación\\float vs.\ double (10 h)};
+\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n26) at (5.00,-6.80) {\textbf{7.1} Preparación y limpieza\\de registros de campo (16 h)};
+\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n27) at (7.50,-6.80) {\textbf{7.2} Ejecución del algoritmo\\sobre datos reales (20 h)};
+\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n28) at (10.00,-6.80) {\textbf{7.3} Comparación contra\\telemetría de referencia (24 h)};
+\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n29) at (12.50,-6.80) {\textbf{7.4} Ajuste de parámetros\\según resultados (18 h)};
+\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n30) at (12.50,-8.50) {\textbf{7.5} Segunda ronda de\\validación (12 h)};
+\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n31) at (10.00,-8.50) {\textbf{8.1} Redacción del informe\\técnico (14 h)};
+\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n32) at (7.50,-8.50) {\textbf{8.2} Documentación del código\\y manual técnico (10 h)};
+\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n33) at (5.00,-8.50) {\textbf{8.3} Elaboración de la memoria\\del trabajo final (40 h)};
+\node[fill={[HTML]E1D5E7}, draw={[HTML]9673A6}] (n34) at (2.50,-8.50) {\textbf{8.4} Preparación de la\\presentación final (20 h)};
+\node[fill={[HTML]F5F5F5}, draw={[HTML]666666}] (n35) at (0.00,-8.50) {\textbf{Fin}\\12/11/26};
+
+\draw[->, red, thick] (n0) -- (n1);
+\draw[->, red, thick] (n1) -- (n2);
+\draw[->, red, thick] (n2) -- (n3);
+\draw[->, red, thick] (n3) -- (n4);
+\draw[->, red, thick] (n4) -- (n5);
+\draw[->, red, thick] (n5) -- (n6);
+\draw[->, red, thick] (n6) -- (n7);
+\draw[->, red, thick] (n7) -- (n8);
+\draw[->, red, thick] (n8) -- (n9);
+\draw[->, red, thick] (n9) -- (n10);
+\draw[->, red, thick] (n10) -- (n11);
+\draw[->, red, thick] (n11) -- (n12);
+\draw[->, red, thick] (n12) -- (n13);
+\draw[->, red, thick] (n13) -- (n14);
+\draw[->, red, thick] (n14) -- (n15);
+\draw[->, red, thick] (n15) -- (n16);
+\draw[->, red, thick] (n16) -- (n17);
+\draw[->, red, thick] (n17) -- (n18);
+\draw[->, red, thick] (n18) -- (n19);
+\draw[->, red, thick] (n19) -- (n20);
+\draw[->, red, thick] (n20) -- (n21);
+\draw[->, red, thick] (n21) -- (n22);
+\draw[->, red, thick] (n22) -- (n23);
+\draw[->, red, thick] (n23) -- (n24);
+\draw[->, red, thick] (n24) -- (n25);
+\draw[->, red, thick] (n25) -- (n26);
+\draw[->, red, thick] (n26) -- (n27);
+\draw[->, red, thick] (n27) -- (n28);
+\draw[->, red, thick] (n28) -- (n29);
+\draw[->, red, thick] (n29) -- (n30);
+\draw[->, red, thick] (n30) -- (n31);
+\draw[->, red, thick] (n31) -- (n32);
+\draw[->, red, thick] (n32) -- (n33);
+\draw[->, red, thick] (n33) -- (n34);
+\draw[->, red, thick] (n34) -- (n35);
+\end{tikzpicture}
 \caption{Diagrama de \textit{Activity on Node}. El camino crítico (único) se muestra en rojo.}
 \label{fig:AoN}
 \end{figure}
+\end{landscape}
 
-Al tratarse de una cadena puramente secuencial, la duración total del camino crítico coincide con la suma de las 640 h del WBS, lo cual es consistente con el período disponible entre el inicio de la cursada (\fechaInicioName) y la fecha de defensa pública (\fechaFinalName).
-
-El diagrama fue generado de forma programática a partir del código fuente disponible en \texttt{Figuras/diagramaAoN.mmd} (formato \textit{Mermaid}), lo que permite regenerarlo o editarlo fácilmente ante cambios en el WBS utilizando el editor \href{https://mermaid.live}{mermaid.live} o cualquier herramienta compatible con dicho formato.
+Al tratarse de una cadena puramente secuencial, la duración total del camino crítico coincide con la suma de las 684 h del WBS. Partiendo del inicio de la cursada (\fechaInicioName) a razón de 4,8 h de dedicación por día, el trabajo técnico se completaría el 12 de noviembre de 2026. La fecha de defensa pública queda sujeta al calendario institucional de la carrera: dado que debe transcurrir al menos un bimestre entre el fin de la cursada de Gestión de Proyectos y la defensa del Trabajo Final, no es posible defender en diciembre de 2026; se estima que la defensa se realizará en \fechaFinalName, aunque la fecha exacta solo se confirma unos 10 días antes del acto.
 
 \section{11. Diagrama de Gantt}
 \label{sec:gantt}
 
-En la tabla \ref{tab:gantt} se detalla el cronograma de tareas del proyecto, calculado a partir del WBS de la sección anterior a razón de aproximadamente 4,8 h de dedicación por día, lo que permite completar las 640 h entre el \fechaInicioName\hspace{1px} y el \fechaFinalName. En la figura \ref{fig:diagGantt} se muestra el diagrama de Gantt a nivel de los ocho grupos de tareas del WBS.
+En la tabla \ref{tab:gantt} se detalla el cronograma de tareas del proyecto, calculado a partir del WBS de la sección anterior a razón de aproximadamente 4,8 h de dedicación por día, a partir del \fechaInicioName. En la figura \ref{fig:diagGantt} se muestra el diagrama de Gantt a nivel de los ocho grupos de tareas del WBS.
 
 \begin{table}[H]
 \centering
@@ -445,40 +521,40 @@ En la tabla \ref{tab:gantt} se detalla el cronograma de tareas del proyecto, cal
 \hline
 \rowcolor[HTML]{C0C0C0}
 Tarea & Horas & Inicio & Fin \\ \hline
-1.1. Planificación de tiempos, recursos y alcance        & 16 h & 04/08/26 & 07/08/26 \\ \hline
-1.2. Documentación del plan de trabajo                   & 14 h & 07/08/26 & 10/08/26 \\ \hline
-1.3. Revisión y validación con el director y el cliente  & 10 h & 10/08/26 & 12/08/26 \\ \hline
-2.1. Revisión bibliográfica de INS, ZUPT y NHC           & 20 h & 12/08/26 & 16/08/26 \\ \hline
-2.2. Estudio del SDK de la IMU/AHRS y del bus CAN        & 16 h & 16/08/26 & 19/08/26 \\ \hline
-2.3. Análisis de los registros de campo disponibles      & 14 h & 19/08/26 & 22/08/26 \\ \hline
-2.4. Documentación del estado del arte                   & 10 h & 22/08/26 & 25/08/26 \\ \hline
-3.1. Diseño de la máquina de estados de calibración      & 16 h & 25/08/26 & 28/08/26 \\ \hline
-3.2. Estimación de orientación inicial y bias            & 24 h & 28/08/26 & 02/09/26 \\ \hline
-3.3. Promedio robusto de cuaterniones (Markley)          & 28 h & 02/09/26 & 08/09/26 \\ \hline
-3.4. Integración \textit{strapdown}                      & 32 h & 08/09/26 & 15/09/26 \\ \hline
-3.5. Pruebas unitarias con datos simulados               & 24 h & 15/09/26 & 20/09/26 \\ \hline
-3.6. Ajustes y corrección de errores                     & 16 h & 20/09/26 & 23/09/26 \\ \hline
-4.1. Detección y corrección ZUPT                         & 28 h & 23/09/26 & 29/09/26 \\ \hline
-4.2. Restricciones no holonómicas (NHC)                  & 28 h & 29/09/26 & 05/10/26 \\ \hline
-4.3. Ajuste de umbrales y parámetros                     & 24 h & 05/10/26 & 10/10/26 \\ \hline
-4.4. Evaluación comparativa de la deriva                 & 20 h & 10/10/26 & 14/10/26 \\ \hline
-5.1. Fusión con velocidad y marcha (telemetría)          & 24 h & 14/10/26 & 19/10/26 \\ \hline
-5.2. Corrección de posición absoluta por balizas         & 28 h & 19/10/26 & 25/10/26 \\ \hline
-5.3. Proyección a coordenadas UTM / mapa-mina            & 22 h & 25/10/26 & 30/10/26 \\ \hline
-5.4. Pruebas de integración de la fusión completa        & 16 h & 30/10/26 & 02/11/26 \\ \hline
-6.1. Refactor a C embebido (sin \textit{heap}, $O(1)$)   & 30 h & 02/11/26 & 08/11/26 \\ \hline
-6.2. Optimización de estructuras y cómputo               & 24 h & 08/11/26 & 13/11/26 \\ \hline
-6.3. Pruebas de rendimiento y determinismo               & 16 h & 13/11/26 & 16/11/26 \\ \hline
-6.4. Validación \textit{float} vs \textit{double}        & 10 h & 16/11/26 & 18/11/26 \\ \hline
-7.1. Preparación y limpieza de registros de campo        & 16 h & 18/11/26 & 21/11/26 \\ \hline
-7.2. Ejecución del algoritmo sobre datos reales          & 20 h & 21/11/26 & 25/11/26 \\ \hline
-7.3. Comparación contra telemetría de referencia         & 24 h & 25/11/26 & 30/11/26 \\ \hline
-7.4. Ajuste de parámetros según resultados               & 18 h & 30/11/26 & 04/12/26 \\ \hline
-7.5. Segunda ronda de validación                         & 12 h & 04/12/26 & 07/12/26 \\ \hline
-8.1. Redacción del informe técnico del algoritmo         & 14 h & 07/12/26 & 10/12/26 \\ \hline
-8.2. Documentación del código y manual técnico           & 10 h & 10/12/26 & 12/12/26 \\ \hline
-8.3. Elaboración de la memoria del trabajo final         & 10 h & 12/12/26 & 14/12/26 \\ \hline
-8.4. Preparación y defensa de la presentación final      & 6 h  & 14/12/26 & 15/12/26 \\ \hline
+1.1. Planificación de tiempos, recursos y alcance         & 16 h & 23/06/26 & 26/06/26 \\ \hline
+1.2. Documentación del plan de trabajo                    & 14 h & 26/06/26 & 29/06/26 \\ \hline
+1.3. Revisión y validación con el director y el cliente   & 10 h & 29/06/26 & 01/07/26 \\ \hline
+2.1. Revisión bibliográfica de INS, ZUPT y NHC            & 20 h & 01/07/26 & 05/07/26 \\ \hline
+2.2. Estudio del SDK de la IMU/AHRS y del bus CAN         & 16 h & 05/07/26 & 08/07/26 \\ \hline
+2.3. Análisis de los registros de campo disponibles       & 14 h & 08/07/26 & 11/07/26 \\ \hline
+2.4. Documentación del estado del arte                    & 10 h & 11/07/26 & 13/07/26 \\ \hline
+3.1. Diseño de la máquina de estados de calibración       & 16 h & 13/07/26 & 17/07/26 \\ \hline
+3.2. Estimación de orientación inicial y bias             & 24 h & 17/07/26 & 22/07/26 \\ \hline
+3.3. Promedio robusto de cuaterniones (Markley)           & 28 h & 22/07/26 & 28/07/26 \\ \hline
+3.4. Integración \textit{strapdown}                       & 32 h & 28/07/26 & 03/08/26 \\ \hline
+3.5. Pruebas unitarias con datos simulados                & 24 h & 03/08/26 & 08/08/26 \\ \hline
+3.6. Ajustes y corrección de errores                      & 16 h & 08/08/26 & 12/08/26 \\ \hline
+4.1. Detección y corrección ZUPT                          & 28 h & 12/08/26 & 17/08/26 \\ \hline
+4.2. Restricciones no holonómicas (NHC)                   & 28 h & 17/08/26 & 23/08/26 \\ \hline
+4.3. Ajuste de umbrales y parámetros                      & 24 h & 23/08/26 & 28/08/26 \\ \hline
+4.4. Evaluación comparativa de la deriva                  & 20 h & 28/08/26 & 01/09/26 \\ \hline
+5.1. Fusión con velocidad y marcha (telemetría)           & 24 h & 01/09/26 & 06/09/26 \\ \hline
+5.2. Corrección de posición absoluta por balizas          & 28 h & 06/09/26 & 12/09/26 \\ \hline
+5.3. Proyección a coordenadas UTM / mapa-mina             & 22 h & 12/09/26 & 17/09/26 \\ \hline
+5.4. Pruebas de integración de la fusión completa         & 16 h & 17/09/26 & 20/09/26 \\ \hline
+6.1. Refactor a C embebido (sin \textit{heap}, $O(1)$)    & 30 h & 20/09/26 & 26/09/26 \\ \hline
+6.2. Optimización de estructuras y cómputo                & 24 h & 26/09/26 & 01/10/26 \\ \hline
+6.3. Pruebas de rendimiento y determinismo                & 16 h & 01/10/26 & 05/10/26 \\ \hline
+6.4. Validación \textit{float} vs.\ \textit{double}       & 10 h & 05/10/26 & 07/10/26 \\ \hline
+7.1. Preparación y limpieza de registros de campo         & 16 h & 07/10/26 & 10/10/26 \\ \hline
+7.2. Ejecución del algoritmo sobre datos reales           & 20 h & 10/10/26 & 14/10/26 \\ \hline
+7.3. Comparación contra telemetría de referencia          & 24 h & 14/10/26 & 19/10/26 \\ \hline
+7.4. Ajuste de parámetros según resultados                & 18 h & 19/10/26 & 23/10/26 \\ \hline
+7.5. Segunda ronda de validación                          & 12 h & 23/10/26 & 26/10/26 \\ \hline
+8.1. Redacción del informe técnico del algoritmo          & 14 h & 26/10/26 & 28/10/26 \\ \hline
+8.2. Documentación del código y manual técnico            & 10 h & 28/10/26 & 31/10/26 \\ \hline
+8.3. Elaboración de la memoria del trabajo final          & 40 h & 31/10/26 & 08/11/26 \\ \hline
+8.4. Preparación de la presentación final                 & 20 h & 08/11/26 & 12/11/26 \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -492,22 +568,22 @@ Tarea & Horas & Inicio & Fin \\ \hline
       y unit title=0.7cm,
       y unit chart=0.6cm,
       milestone/.append style={xscale=4}
-      ]{2026-08-04}{2026-12-15}
-      \gantttitlecalendar*{2026-08-04}{2026-12-15}{year} \\
-      \gantttitlecalendar*{2026-08-04}{2026-12-15}{month} \\
-      \ganttgroup{Duración total}{2026-08-04}{2026-12-15} \\
-      \ganttbar{1. Planificación}{2026-08-04}{2026-08-12} \\
-      \ganttbar{2. Investigación y estado del arte}{2026-08-12}{2026-08-25} \\
-      \ganttbar{3. Desarrollo del algoritmo INS}{2026-08-25}{2026-09-23} \\
-      \ganttbar{4. Reducción de deriva (ZUPT/NHC)}{2026-09-23}{2026-10-14} \\
-      \ganttbar{5. Fusión telemetría y balizas}{2026-10-14}{2026-11-02} \\
-      \ganttbar{6. Port a C embebido}{2026-11-02}{2026-11-18} \\
-      \ganttbar{7. Validación con datos de campo}{2026-11-18}{2026-12-07} \\
-      \ganttbar{8. Documentación y presentación}{2026-12-07}{2026-12-15} \\
-      \ganttmilestone{Defensa del Trabajo Final}{2026-12-15} \\
+      ]{2026-06-23}{2026-11-12}
+      \gantttitlecalendar*{2026-06-23}{2026-11-12}{year} \\
+      \gantttitlecalendar*{2026-06-23}{2026-11-12}{month} \\
+      \ganttgroup{Duración total}{2026-06-23}{2026-11-12} \\
+      \ganttbar{1. Planificación}{2026-06-23}{2026-07-01} \\
+      \ganttbar{2. Investigación y estado del arte}{2026-07-01}{2026-07-13} \\
+      \ganttbar{3. Desarrollo del algoritmo INS}{2026-07-13}{2026-08-12} \\
+      \ganttbar{4. Reducción de deriva (ZUPT/NHC)}{2026-08-12}{2026-09-01} \\
+      \ganttbar{5. Fusión telemetría y balizas}{2026-09-01}{2026-09-20} \\
+      \ganttbar{6. Port a C embebido}{2026-09-20}{2026-10-07} \\
+      \ganttbar{7. Validación con datos de campo}{2026-10-07}{2026-10-26} \\
+      \ganttbar{8. Documentación y presentación}{2026-10-26}{2026-11-12} \\
+      \ganttmilestone{Fin de la etapa técnica}{2026-11-12} \\
     \end{ganttchart}
   \end{center}
-  \caption{Diagrama de Gantt del proyecto (grupos de tareas del WBS).}
+  \caption{Diagrama de Gantt del proyecto (grupos de tareas del WBS). La defensa pública se realiza más adelante, en \fechaFinalName, conforme al calendario institucional.}
   \label{fig:diagGantt}
 \end{figure}
 \end{landscape}
@@ -720,21 +796,21 @@ Los requerimientos asociados al cumplimiento del proyecto son:
 		\item Validación: comparación de la frecuencia efectiva medida en registros de campo reales contra la especificada en la hoja de datos del sensor, con conformidad del equipo técnico.
 	\end{itemize}
 
-	\item Req \#2: el sistema debe estimar la orientación inicial y calibrar el \textit{bias} del giroscopio en cada arranque, descartando el resultado si la calidad es insuficiente.
+	\item Req \#2: el sistema debe estimar la orientación inicial y calibrar el \textit{bias} del giroscopio en cada arranque, y descartar el resultado si la calidad es insuficiente.
 
 	\begin{itemize}
 		\item Verificación: pruebas unitarias que fuercen condiciones de movimiento durante la calibración y confirmen que el algoritmo descarta el resultado según el umbral establecido.
 		\item Validación: ejecución del procedimiento de arranque sobre registros de campo reales, confirmando con el director que el criterio de descarte es razonable.
 	\end{itemize}
 
-	\item Req \#3: el sistema debe aplicar \textit{Zero Velocity Update} (ZUPT) durante los períodos de reposo del vehículo.
+	\item Req \#3: el sistema debe aplicar ZUPT durante los períodos de reposo del vehículo.
 
 	\begin{itemize}
-		\item Verificación: pruebas unitarias con datos sintéticos de reposo, confirmando el reinicio de la velocidad estimada.
-		\item Validación: pruebas de campo con el vehículo detenido, verificando la reducción de la deriva respecto a la ejecución sin ZUPT.
+		\item Verificación: pruebas unitarias con datos sintéticos de reposo que confirman el reinicio de la velocidad estimada.
+		\item Validación: pruebas de campo con el vehículo detenido, que comprueban la reducción de la deriva respecto a la ejecución sin ZUPT.
 	\end{itemize}
 
-	\item Req \#4: el sistema debe aplicar restricciones no holonómicas (NHC) durante el movimiento del vehículo.
+	\item Req \#4: el sistema debe aplicar NHC durante el movimiento del vehículo.
 
 	\begin{itemize}
 		\item Verificación: revisión analítica de la formulación matemática y pruebas unitarias con trayectorias simuladas.
