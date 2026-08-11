@@ -36,6 +36,20 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning}
 
+% Colores del diagrama de Activity on Node (sección 10)
+\definecolor{aonHitoFill}{HTML}{F5F5F5}
+\definecolor{aonHitoDraw}{HTML}{666666}
+\definecolor{aonDocFill}{HTML}{FFF2CC}
+\definecolor{aonDocDraw}{HTML}{D6B656}
+\definecolor{aonInvFill}{HTML}{FFE6CC}
+\definecolor{aonInvDraw}{HTML}{D79B00}
+\definecolor{aonSwFill}{HTML}{F8CECC}
+\definecolor{aonSwDraw}{HTML}{B85450}
+\definecolor{aonValFill}{HTML}{D5E8D4}
+\definecolor{aonValDraw}{HTML}{82B366}
+\definecolor{aonPresFill}{HTML}{E1D5E7}
+\definecolor{aonPresDraw}{HTML}{9673A6}
+
 \begin{document}
 \shorthandoff{>} % evita que babel (español) interprete ">" como shorthand dentro de los diagramas TikZ
 
@@ -67,7 +81,7 @@ Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios 
 2      & Se completa hasta el punto 9 inclusive                & {4} de {agosto} de 2026 \\ \hline
 3      & Se completa hasta el punto 12 inclusive                & {4} de {agosto} de 2026 \\ \hline
 4      & Se completa el plan	                                 & {4} de {agosto} de 2026 \\ \hline
-%4      & Se completa el plan	                                 & {día} de {mes} de 202X \\ \hline
+5      & Se aplican las correcciones indicadas por el corrector sobre la versión 4 & {11} de {agosto} de 2026 \\ \hline
 
 % Si hay más correcciones pasada la versión 4 también se deben especificar acá
 
@@ -87,7 +101,7 @@ Buenos Aires, \fechaInicioName
 
 \vspace{2cm}
 
-Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 684 horas y un costo estimado de 7605 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública en \fechaFinalName.
+Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 684 horas y un costo estimado de 7805 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública en \fechaFinalName.
 
 Se adjunta a esta acta la planificación inicial.
 
@@ -212,9 +226,9 @@ El proyecto incluye:
 		\item NHC, que asume velocidad lateral y vertical nulas respecto al cuerpo del vehículo.
 		\end{itemize}
 	\item La fusión del desplazamiento relativo estimado por el INS con la velocidad y marcha del vehículo obtenidas de su bus de telemetría (CAN).
-	\item La corrección periódica del estado absoluto de posición y orientación mediante balizas de posicionamiento (\textit{iBeacons}), reemplazando la referencia absoluta sin alterar el estado interno de integración del INS.
+	\item La corrección periódica del estado absoluto de posición y orientación mediante balizas de posicionamiento (\textit{iBeacons}), que reemplazan la referencia absoluta sin alterar el estado interno de integración del INS.
 	\item La proyección del desplazamiento estimado a un sistema de coordenadas geográfico (UTM) referido al mapa de la mina.
-	\item La validación del algoritmo mediante datos de campo (registros reales capturados en operación), comparando la velocidad estimada contra la telemetría del vehículo como referencia externa.
+	\item La validación del algoritmo mediante datos de campo (registros reales capturados en operación), con la comparación de la velocidad estimada contra la telemetría del vehículo como referencia externa.
 	\item La implementación del algoritmo en lenguaje C, con requisitos de tiempo real y aptitud para ejecución embebida: complejidad $O(1)$ por muestra, sin asignación dinámica de memoria y con comportamiento determinista.
 \end{itemize}
 
@@ -246,7 +260,7 @@ Para el desarrollo del presente proyecto se supone que:
 	\item Requerimientos funcionales:
 		\begin{enumerate}
 			\item El sistema debe adquirir a 100 Hz los cuaterniones y la aceleración inercial provistos por la IMU/AHRS.
-			\item El sistema debe estimar la orientación inicial (\textit{roll} y \textit{pitch}) y calibrar el \textit{bias} del giroscopio en cada arranque, y descarta el resultado si la calidad del promedio de cuaterniones es insuficiente.
+			\item El sistema debe estimar la orientación inicial (\textit{roll} y \textit{pitch}) y calibrar el \textit{bias} del giroscopio en cada arranque, y descartar el resultado si la calidad del promedio de cuaterniones es insuficiente.
 			\item El algoritmo debe integrar la aceleración compensada por gravedad para obtener velocidad y posición relativas del vehículo.
 			\item El sistema debe aplicar ZUPT cuando detecte reposo del vehículo, y NHC durante el movimiento, para reducir la deriva acumulada.
 			\item El sistema debe fusionar el desplazamiento relativo del INS con la velocidad y marcha (incluyendo reversa) obtenidas del bus de telemetría del vehículo.
@@ -265,8 +279,8 @@ Para el desarrollo del presente proyecto se supone que:
 		\end{enumerate}
 	\item Requerimientos de precisión y calidad de la estimación:
 		\begin{enumerate}
-			\item El promedio de cuaterniones durante la calibración debe descartarse si el autovalor dominante normalizado es menor a 0,95, indicando movimiento del sensor durante la inicialización.
-			\item La precisión de la implementación en punto flotante (\textit{float}) debe validarse contra una referencia en punto flotante de doble precisión (\textit{double}), documentando el error introducido.
+			\item El promedio de cuaterniones durante la calibración debe descartarse si el autovalor dominante normalizado es menor a 0,95, valor que evidencia movimiento del sensor durante la inicialización.
+			\item La precisión de la implementación en punto flotante (\textit{float}) debe validarse contra una referencia en punto flotante de doble precisión (\textit{double}), y se debe documentar el error introducido.
 		\end{enumerate}
 	\item Requerimiento de costo:
 		\begin{enumerate}
@@ -274,7 +288,7 @@ Para el desarrollo del presente proyecto se supone que:
 		\end{enumerate}
 	\item Requerimientos de testing:
 		\begin{enumerate}
-			\item El algoritmo debe validarse con registros de campo reales, comparando la velocidad y posición estimadas contra la telemetría del vehículo como referencia externa.
+			\item El algoritmo debe validarse con registros de campo reales, mediante la comparación de la velocidad y posición estimadas contra la telemetría del vehículo como referencia externa.
 			\item Debe evaluarse el comportamiento del algoritmo durante al menos un recorrido completo con tramos de detención, avance y reversa.
 		\end{enumerate}
 	\item Requerimientos de documentación:
@@ -405,21 +419,31 @@ Los entregables del proyecto son:
 	\item Ajuste de parámetros a partir de los resultados obtenidos. (18 h)
 	\item Segunda ronda de validación. (12 h)
 	\end{enumerate}
-\item Documentación y presentación final (40 h)
+\item Documentación y presentación final (84 h)
 	\begin{enumerate}
 	\item Redacción del informe técnico del algoritmo. (14 h)
 	\item Documentación del código fuente y manual técnico. (10 h)
-	\item Elaboración de la memoria del trabajo final. (10 h)
-	\item Preparación y defensa de la presentación final. (6 h)
+	\item Elaboración de la memoria del trabajo final. (40 h)
+	\item Preparación de la presentación final. (20 h)
 	\end{enumerate}
 \end{enumerate}
 
-Cantidad total de horas: 640.
+Cantidad total de horas: 684.
 
 \section{10. Diagrama de Activity On Node}
 \label{sec:AoN}
 
-A continuación se presenta el diagrama de \textit{Activity On Node} construido a partir de las 34 tareas del WBS de la sección anterior. Los tiempos de cada tarea están expresados en horas y se indican entre paréntesis. Las tareas se agrupan por color según su naturaleza (documentación, investigación, software o validación). Dado que el proyecto es desarrollado por un único responsable, se planifica de forma conservadora asumiendo ejecución estrictamente secuencial, sin caminos alternativos ni tareas en paralelo; por lo tanto la totalidad de la cadena constituye el camino crítico, representado con flechas rojas.
+A continuación se presenta el diagrama de \textit{Activity On Node} construido a partir de las 34 tareas del WBS de la sección anterior. Los tiempos de cada tarea están expresados en horas y se indican entre paréntesis. Las tareas se agrupan por color según su naturaleza: planificación y documentación (amarillo), investigación (naranja), desarrollo de software (rojo), validación con datos de campo (verde) y presentación final (violeta).
+
+El diagrama contempla tres tramos con tareas que pueden ejecutarse en paralelo, dado que no existe dependencia técnica entre ellas:
+
+\begin{itemize}
+	\item el estudio del SDK de la IMU/AHRS y del bus CAN (2.2) y el análisis de los registros de campo disponibles (2.3);
+	\item la evaluación comparativa de la deriva con y sin correcciones (4.4) y la fusión con la velocidad y marcha del bus de telemetría (5.1);
+	\item la redacción del informe técnico del algoritmo (8.1) y la documentación del código fuente y el manual técnico (8.2).
+\end{itemize}
+
+Las tareas restantes conservan una dependencia estricta de precedencia. El camino crítico se representa con flechas rojas y las tareas y vínculos que no lo integran, en gris.
 
 \begin{landscape}
 \begin{figure}[htpb]
@@ -428,50 +452,52 @@ A continuación se presenta el diagrama de \textit{Activity On Node} construido 
   every node/.style={rectangle, draw=black!50, rounded corners, thick,
     align=center, font=\tiny, text width=2.20cm, minimum height=1.40cm, inner sep=2pt},
   >={Stealth}]
-\node[fill={[HTML]F5F5F5}, draw={[HTML]666666}] (n0) at (0.00,0.00) {\textbf{Inicio}\\23/06/26};
-\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n1) at (2.50,0.00) {\textbf{1.1} Planificación de tiempos,\\recursos y alcance (16 h)};
-\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n2) at (5.00,0.00) {\textbf{1.2} Documentación del\\plan de trabajo (14 h)};
-\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n3) at (7.50,0.00) {\textbf{1.3} Revisión y validación\\con director y cliente (10 h)};
-\node[fill={[HTML]FFE6CC}, draw={[HTML]D79B00}] (n4) at (10.00,0.00) {\textbf{2.1} Revisión bibliográfica\\INS, ZUPT, NHC (20 h)};
-\node[fill={[HTML]FFE6CC}, draw={[HTML]D79B00}] (n5) at (12.50,0.00) {\textbf{2.2} Estudio del SDK\\IMU/AHRS y bus CAN (16 h)};
-\node[fill={[HTML]FFE6CC}, draw={[HTML]D79B00}] (n6) at (12.50,-1.70) {\textbf{2.3} Análisis de registros\\de campo (14 h)};
-\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n7) at (10.00,-1.70) {\textbf{2.4} Documentación del\\estado del arte (10 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n8) at (7.50,-1.70) {\textbf{3.1} Diseño de máquina de\\estados de calibración (16 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n9) at (5.00,-1.70) {\textbf{3.2} Estimación de orientación\\inicial y bias (24 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n10) at (2.50,-1.70) {\textbf{3.3} Promedio robusto de\\cuaterniones (Markley) (28 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n11) at (0.00,-1.70) {\textbf{3.4} Integración\\strapdown (32 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n12) at (0.00,-3.40) {\textbf{3.5} Pruebas unitarias con\\datos simulados (24 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n13) at (2.50,-3.40) {\textbf{3.6} Ajustes y corrección\\de errores (16 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n14) at (5.00,-3.40) {\textbf{4.1} Detección y corrección\\ZUPT (28 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n15) at (7.50,-3.40) {\textbf{4.2} Restricciones no\\holonómicas NHC (28 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n16) at (10.00,-3.40) {\textbf{4.3} Ajuste de umbrales\\y parámetros (24 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n17) at (12.50,-3.40) {\textbf{4.4} Evaluación comparativa\\de la deriva (20 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n18) at (12.50,-5.10) {\textbf{5.1} Fusión con velocidad\\y marcha (CAN) (24 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n19) at (10.00,-5.10) {\textbf{5.2} Corrección de posición\\absoluta por balizas (28 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n20) at (7.50,-5.10) {\textbf{5.3} Proyección a coordenadas\\UTM / mapa-mina (22 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n21) at (5.00,-5.10) {\textbf{5.4} Pruebas de integración\\de la fusión (16 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n22) at (2.50,-5.10) {\textbf{6.1} Refactor a C embebido\\(sin heap, $O(1)$) (30 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n23) at (0.00,-5.10) {\textbf{6.2} Optimización de\\estructuras y cómputo (24 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n24) at (0.00,-6.80) {\textbf{6.3} Pruebas de rendimiento\\y determinismo (16 h)};
-\node[fill={[HTML]F8CECC}, draw={[HTML]B85450}] (n25) at (2.50,-6.80) {\textbf{6.4} Validación\\float vs.\ double (10 h)};
-\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n26) at (5.00,-6.80) {\textbf{7.1} Preparación y limpieza\\de registros de campo (16 h)};
-\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n27) at (7.50,-6.80) {\textbf{7.2} Ejecución del algoritmo\\sobre datos reales (20 h)};
-\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n28) at (10.00,-6.80) {\textbf{7.3} Comparación contra\\telemetría de referencia (24 h)};
-\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n29) at (12.50,-6.80) {\textbf{7.4} Ajuste de parámetros\\según resultados (18 h)};
-\node[fill={[HTML]D5E8D4}, draw={[HTML]82B366}] (n30) at (12.50,-8.50) {\textbf{7.5} Segunda ronda de\\validación (12 h)};
-\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n31) at (10.00,-8.50) {\textbf{8.1} Redacción del informe\\técnico (14 h)};
-\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n32) at (7.50,-8.50) {\textbf{8.2} Documentación del código\\y manual técnico (10 h)};
-\node[fill={[HTML]FFF2CC}, draw={[HTML]D6B656}] (n33) at (5.00,-8.50) {\textbf{8.3} Elaboración de la memoria\\del trabajo final (40 h)};
-\node[fill={[HTML]E1D5E7}, draw={[HTML]9673A6}] (n34) at (2.50,-8.50) {\textbf{8.4} Preparación de la\\presentación final (20 h)};
-\node[fill={[HTML]F5F5F5}, draw={[HTML]666666}] (n35) at (0.00,-8.50) {\textbf{Fin}\\12/11/26};
+\node[fill=aonHitoFill, draw=aonHitoDraw] (n0) at (0.00,0.00) {\textbf{Inicio}\\23/06/26};
+\node[fill=aonDocFill, draw=aonDocDraw] (n1) at (2.50,0.00) {\textbf{1.1} Planificación de tiempos,\\recursos y alcance (16 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n2) at (5.00,0.00) {\textbf{1.2} Documentación del\\plan de trabajo (14 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n3) at (7.50,0.00) {\textbf{1.3} Revisión y validación\\con director y cliente (10 h)};
+\node[fill=aonInvFill, draw=aonInvDraw] (n4) at (10.00,0.00) {\textbf{2.1} Revisión bibliográfica\\INS, ZUPT, NHC (20 h)};
+\node[fill=aonInvFill, draw=aonInvDraw] (n5) at (12.50,0.00) {\textbf{2.2} Estudio del SDK\\IMU/AHRS y bus CAN (16 h)};
+\node[fill=aonInvFill, draw=aonInvDraw] (n6) at (12.50,-1.70) {\textbf{2.3} Análisis de registros\\de campo (14 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n7) at (10.00,-1.70) {\textbf{2.4} Documentación del\\estado del arte (10 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n8) at (7.50,-1.70) {\textbf{3.1} Diseño de máquina de\\estados de calibración (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n9) at (5.00,-1.70) {\textbf{3.2} Estimación de orientación\\inicial y bias (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n10) at (2.50,-1.70) {\textbf{3.3} Promedio robusto de\\cuaterniones (Markley) (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n11) at (0.00,-1.70) {\textbf{3.4} Integración\\strapdown (32 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n12) at (0.00,-3.40) {\textbf{3.5} Pruebas unitarias con\\datos simulados (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n13) at (2.50,-3.40) {\textbf{3.6} Ajustes y corrección\\de errores (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n14) at (5.00,-3.40) {\textbf{4.1} Detección y corrección\\ZUPT (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n15) at (7.50,-3.40) {\textbf{4.2} Restricciones no\\holonómicas NHC (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n16) at (10.00,-3.40) {\textbf{4.3} Ajuste de umbrales\\y parámetros (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n17) at (12.50,-3.40) {\textbf{4.4} Evaluación comparativa\\de la deriva (20 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n18) at (12.50,-5.10) {\textbf{5.1} Fusión con velocidad\\y marcha (CAN) (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n19) at (10.00,-5.10) {\textbf{5.2} Corrección de posición\\absoluta por balizas (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n20) at (7.50,-5.10) {\textbf{5.3} Proyección a coordenadas\\UTM / mapa-mina (22 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n21) at (5.00,-5.10) {\textbf{5.4} Pruebas de integración\\de la fusión (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n22) at (2.50,-5.10) {\textbf{6.1} Refactor a C embebido\\(sin heap, $O(1)$) (30 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n23) at (0.00,-5.10) {\textbf{6.2} Optimización de\\estructuras y cómputo (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n24) at (0.00,-6.80) {\textbf{6.3} Pruebas de rendimiento\\y determinismo (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n25) at (2.50,-6.80) {\textbf{6.4} Validación\\float vs.\ double (10 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n26) at (5.00,-6.80) {\textbf{7.1} Preparación y limpieza\\de registros de campo (16 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n27) at (7.50,-6.80) {\textbf{7.2} Ejecución del algoritmo\\sobre datos reales (20 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n28) at (10.00,-6.80) {\textbf{7.3} Comparación contra\\telemetría de referencia (24 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n29) at (12.50,-6.80) {\textbf{7.4} Ajuste de parámetros\\según resultados (18 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n30) at (12.50,-8.50) {\textbf{7.5} Segunda ronda de\\validación (12 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n31) at (10.00,-8.50) {\textbf{8.1} Redacción del informe\\técnico (14 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n32) at (10.00,-10.20) {\textbf{8.2} Documentación del código\\y manual técnico (10 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n33) at (7.50,-8.50) {\textbf{8.3} Elaboración de la memoria\\del trabajo final (40 h)};
+\node[fill=aonPresFill, draw=aonPresDraw] (n34) at (5.00,-8.50) {\textbf{8.4} Preparación de la\\presentación final (20 h)};
+\node[fill=aonHitoFill, draw=aonHitoDraw] (n35) at (2.50,-8.50) {\textbf{Fin}\\12/11/26};
 
 \draw[->, red, thick] (n0) -- (n1);
 \draw[->, red, thick] (n1) -- (n2);
 \draw[->, red, thick] (n2) -- (n3);
 \draw[->, red, thick] (n3) -- (n4);
+% Tramo paralelo: 2.2 (crítica) y 2.3 (no crítica)
 \draw[->, red, thick] (n4) -- (n5);
-\draw[->, red, thick] (n5) -- (n6);
-\draw[->, red, thick] (n6) -- (n7);
+\draw[->, black!55, thick] (n4) -- (n6);
+\draw[->, red, thick] (n5) -- (n7);
+\draw[->, black!55, thick] (n6) -- (n7);
 \draw[->, red, thick] (n7) -- (n8);
 \draw[->, red, thick] (n8) -- (n9);
 \draw[->, red, thick] (n9) -- (n10);
@@ -481,8 +507,10 @@ A continuación se presenta el diagrama de \textit{Activity On Node} construido 
 \draw[->, red, thick] (n13) -- (n14);
 \draw[->, red, thick] (n14) -- (n15);
 \draw[->, red, thick] (n15) -- (n16);
-\draw[->, red, thick] (n16) -- (n17);
-\draw[->, red, thick] (n17) -- (n18);
+% Tramo paralelo: 5.1 (crítica) y 4.4 (no crítica)
+\draw[->, black!55, thick] (n16) -- (n17);
+\draw[->, red, thick] (n16) -- (n18);
+\draw[->, black!55, thick] (n17) -- (n19);
 \draw[->, red, thick] (n18) -- (n19);
 \draw[->, red, thick] (n19) -- (n20);
 \draw[->, red, thick] (n20) -- (n21);
@@ -495,23 +523,25 @@ A continuación se presenta el diagrama de \textit{Activity On Node} construido 
 \draw[->, red, thick] (n27) -- (n28);
 \draw[->, red, thick] (n28) -- (n29);
 \draw[->, red, thick] (n29) -- (n30);
+% Tramo paralelo: 8.1 (crítica) y 8.2 (no crítica)
 \draw[->, red, thick] (n30) -- (n31);
-\draw[->, red, thick] (n31) -- (n32);
-\draw[->, red, thick] (n32) -- (n33);
+\draw[->, black!55, thick] (n30) -- (n32);
+\draw[->, red, thick] (n31) -- (n33);
+\draw[->, black!55, thick] (n32) -- (n33);
 \draw[->, red, thick] (n33) -- (n34);
 \draw[->, red, thick] (n34) -- (n35);
 \end{tikzpicture}
-\caption{Diagrama de \textit{Activity on Node}. El camino crítico (único) se muestra en rojo.}
+\caption{Diagrama de \textit{Activity on Node}. El camino crítico (640 h) se muestra en rojo y las tareas que pueden solaparse con él, en gris.}
 \label{fig:AoN}
 \end{figure}
 \end{landscape}
 
-Al tratarse de una cadena puramente secuencial, la duración total del camino crítico coincide con la suma de las 684 h del WBS. Partiendo del inicio de la cursada (\fechaInicioName) a razón de 4,8 h de dedicación por día, el trabajo técnico se completaría el 12 de noviembre de 2026. La fecha de defensa pública queda sujeta al calendario institucional de la carrera: dado que debe transcurrir al menos un bimestre entre el fin de la cursada de Gestión de Proyectos y la defensa del Trabajo Final, no es posible defender en diciembre de 2026; se estima que la defensa se realizará en \fechaFinalName, aunque la fecha exacta solo se confirma unos 10 días antes del acto.
+El camino crítico suma 640 h, mientras que el esfuerzo total del WBS es de 684 h; la diferencia de 44 h corresponde a las tareas 2.3, 4.4 y 8.2, que admiten solapamiento. Como el proyecto cuenta con un único responsable, el cronograma de la sección \ref{sec:gantt} se nivela sobre ese único recurso y las 684 h se ejecutan de forma consecutiva: a razón de 4,8 h de dedicación por día desde el inicio de la cursada (\fechaInicioName), el trabajo técnico finaliza el 12 de noviembre de 2026. La fecha de defensa pública queda sujeta al calendario institucional de la carrera: dado que debe transcurrir al menos un bimestre entre el fin de la cursada de gestión de proyectos y la defensa del trabajo final, no es posible defender en diciembre de 2026; se estima que la defensa se realizará en \fechaFinalName, aunque la fecha exacta solo se confirma unos 10 días antes del acto.
 
 \section{11. Diagrama de Gantt}
 \label{sec:gantt}
 
-En la tabla \ref{tab:gantt} se detalla el cronograma de tareas del proyecto, calculado a partir del WBS de la sección anterior a razón de aproximadamente 4,8 h de dedicación por día, a partir del \fechaInicioName. En la figura \ref{fig:diagGantt} se muestra el diagrama de Gantt a nivel de los ocho grupos de tareas del WBS.
+En la tabla \ref{tab:gantt} se detalla el cronograma de tareas del proyecto, calculado a partir del WBS de la sección anterior a razón de aproximadamente 4,8 h de dedicación por día, a partir del \fechaInicioName. Al contar con un único responsable, las 684 h se programan de forma consecutiva, incluso en los tres tramos que el diagrama de \textit{Activity on Node} habilita a solapar. En la figura \ref{fig:diagGantt} se muestra el diagrama de Gantt a nivel de los ocho grupos de tareas del WBS.
 
 \begin{table}[H]
 \centering
@@ -592,7 +622,7 @@ Tarea & Horas & Inicio & Fin \\ \hline
 \section{12. Presupuesto detallado del proyecto}
 \label{sec:presupuesto}
 
-Seguidamente se detallan todos los costos vinculados al proyecto, expresados en dólares estadounidenses (USD). No se requiere una tasa de conversión a moneda local, dado que el desarrollo se realiza en un contexto internacional (Perú/Argentina) donde el USD se utiliza como referencia común entre el autor, el director y el cliente. El proyecto no requiere la adquisición de nuevo hardware de adquisición, dado que utiliza sensores y módulos ya disponibles e integrados en el vehículo de prueba (ver alcance, Sección \ref{sec:alcance}); por este motivo el principal costo directo corresponde a las horas-hombre de desarrollo, y los costos indirectos se asocian a la logística de las pruebas de campo.
+Seguidamente se detallan todos los costos vinculados al proyecto, expresados en dólares estadounidenses (USD). No se requiere una tasa de conversión a moneda local, dado que el desarrollo se realiza en un contexto internacional (Perú/Argentina) en que el USD se utiliza como referencia común entre el autor, el director y el cliente. El proyecto no requiere la adquisición de nuevo hardware de adquisición, dado que utiliza sensores y módulos ya disponibles e integrados en el vehículo de prueba (ver alcance, sección \ref{sec:alcance}). Por este motivo, el principal costo directo corresponde a las horas-hombre de desarrollo, y los costos indirectos se asocian a la logística de las pruebas de campo.
 
 \begin{table}[htpb]
 \centering
@@ -607,9 +637,9 @@ Descripción &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor total} \\ \hline
 
 Horas-hombre &
-  \multicolumn{1}{c|}{640} &
+  \multicolumn{1}{c|}{684} &
   \multicolumn{1}{c|}{10} &
-  \multicolumn{1}{c|}{6400} \\ \hline
+  \multicolumn{1}{c|}{6840} \\ \hline
 
 Coordinación y acceso a tiempo de mina para pruebas de campo &
   \multicolumn{1}{c|}{1} &
@@ -632,7 +662,7 @@ Conectividad de datos para transmisión de \textit{logs} desde la mina &
   \multicolumn{1}{c|}{25} \\ \hline
 
 \multicolumn{3}{|c|}{SUBTOTAL} &
-  \multicolumn{1}{c|}{6675} \\ \hline
+  \multicolumn{1}{c|}{7115} \\ \hline
 \rowcolor[HTML]{C0C0C0}
 \multicolumn{4}{|c|}{\cellcolor[HTML]{C0C0C0}COSTOS INDIRECTOS} \\ \hline
 \rowcolor[HTML]{C0C0C0}
@@ -660,7 +690,7 @@ Impresión y encuadernación de la memoria del trabajo final &
   \multicolumn{1}{c|}{690} \\ \hline
 \rowcolor[HTML]{C0C0C0}
 \multicolumn{3}{|c|}{TOTAL} &
-  \multicolumn{1}{c|}{7365} \\ \hline
+  \multicolumn{1}{c|}{7805} \\ \hline
 \end{tabularx}%
 \end{table}
 
@@ -675,7 +705,7 @@ a) Identificación de los riesgos y estimación de sus consecuencias:
 Riesgo 1: retraso o restricción en el acceso a tiempo de mina para realizar o completar las pruebas de campo.
 \begin{itemize}
 	\item Severidad (S): 8.\\
-	La validación del algoritmo con datos reales depende directamente de estas pruebas; sin ellas, no puede completarse la Sección 7 del WBS.
+	La validación del algoritmo con datos reales depende directamente de estas pruebas. Sin ellas, no puede completarse la sección 7 del WBS.
 	\item Ocurrencia (O): 5.\\
 	El acceso a la mina depende de la planificación operativa de la empresa, ajena al cronograma académico del proyecto.
 \end{itemize}
@@ -736,12 +766,12 @@ b) Tabla de gestión de riesgos: (El RPN se calcula como RPN=SxO)
 \hline
 \rowcolor[HTML]{C0C0C0}
 Riesgo                                          & S  & O & RPN                    & S* & O* & RPN* \\ \hline
-Retraso en el acceso a tiempo de mina           & 8  & 5 & \textcolor{red}{40}    & 5  & 4  & 20   \\ \hline
-Inestabilidad del \textit{yaw} del INS          & 7  & 6 & \textcolor{red}{42}    & 5  & 4  & 20   \\ \hline
+Retraso en el acceso a tiempo de mina           & 8  & 5 & 40                     & 5  & 4  & 20   \\ \hline
+Inestabilidad del \textit{yaw} del INS          & 7  & 6 & 42                     & 5  & 4  & 20   \\ \hline
 Registros de campo insuficientes o de baja calidad & 6 & 4 & 24                   & -  & -  & -    \\ \hline
-Reducción de disponibilidad horaria del autor   & 7  & 5 & \textcolor{red}{35}    & 5  & 3  & 15   \\ \hline
+Reducción de disponibilidad horaria del autor   & 7  & 5 & 35                     & 5  & 3  & 15   \\ \hline
 Errores de calibración de \textit{bias} por vibración & 5 & 4 & 20                & -  & -  & -    \\ \hline
-Exceso en el tiempo planificado                 & 6  & 5 & \textcolor{red}{30}    & 4  & 3  & 12   \\ \hline
+Exceso en el tiempo planificado                 & 6  & 5 & 30                     & 4  & 3  & 12   \\ \hline
 Cancelación o repriorización del proyecto       & 9  & 2 & 18                     & -  & -  & -    \\ \hline
 \end{tabularx}%
 \end{table}
@@ -750,7 +780,7 @@ Se adoptará como criterio que aquellos riesgos con RPN mayor a 25 requerirán u
 
 c) Plan de mitigación de los riesgos que originalmente excedían el RPN máximo establecido:
 
-Riesgo 1: coordinar con antelación con el equipo técnico un cronograma tentativo de acceso a mina, definiendo fechas alternativas, y preparar un conjunto de registros de campo ya capturados como respaldo para no depender exclusivamente de nuevas pruebas.
+Riesgo 1: coordinar con antelación con el equipo técnico un cronograma tentativo de acceso a mina, con fechas alternativas, y preparar un conjunto de registros de campo ya capturados como respaldo para no depender exclusivamente de nuevas pruebas.
 \begin{itemize}
 	\item Severidad (S*): 5.\\
 	El impacto se reduce al contar con datos de respaldo para continuar con la validación.
@@ -758,7 +788,7 @@ Riesgo 1: coordinar con antelación con el equipo técnico un cronograma tentati
 	Se mantiene cierta incertidumbre por depender de la planificación operativa de terceros.
 \end{itemize}
 
-Riesgo 2: incorporar múltiples fuentes de corrección de \textit{yaw} (balizas y restricciones no holonómicas) en lugar de depender de una única referencia, tratando este problema conocido como parte explícita de las tareas 4.2 y 4.3 del WBS.
+Riesgo 2: incorporar múltiples fuentes de corrección de \textit{yaw} (balizas y restricciones no holonómicas) en lugar de depender de una única referencia, y abordar este problema conocido como parte explícita de las tareas 4.2 y 4.3 del WBS.
 \begin{itemize}
 	\item Severidad (S*): 5.\\
 	El impacto se reduce al no depender de una sola fuente de corrección.
@@ -800,7 +830,7 @@ Los requerimientos asociados al cumplimiento del proyecto son:
 
 	\begin{itemize}
 		\item Verificación: pruebas unitarias que fuercen condiciones de movimiento durante la calibración y confirmen que el algoritmo descarta el resultado según el umbral establecido.
-		\item Validación: ejecución del procedimiento de arranque sobre registros de campo reales, confirmando con el director que el criterio de descarte es razonable.
+		\item Validación: ejecución del procedimiento de arranque sobre registros de campo reales, con validación del director sobre el criterio de descarte aplicado.
 	\end{itemize}
 
 	\item Req \#3: el sistema debe aplicar ZUPT durante los períodos de reposo del vehículo.
@@ -821,35 +851,35 @@ Los requerimientos asociados al cumplimiento del proyecto son:
 
 	\begin{itemize}
 		\item Verificación: pruebas de integración con datos simulados de velocidad y marcha, incluyendo tramos de reversa.
-		\item Validación: prueba de campo con tramos de avance y retroceso, confirmando la consistencia de la fusión con el equipo técnico.
+		\item Validación: prueba de campo con tramos de avance y retroceso, en la que el equipo técnico confirma la consistencia de la fusión.
 	\end{itemize}
 
 	\item Req \#6: el sistema debe corregir la posición y orientación absolutas al detectar una baliza de posicionamiento.
 
 	\begin{itemize}
-		\item Verificación: pruebas unitarias con eventos de baliza simulados, confirmando que la corrección se aplica sin discontinuidades en el estado del INS.
-		\item Validación: pruebas de campo pasando por balizas reales, verificando la corrección de la posición estimada.
+		\item Verificación: pruebas unitarias con eventos de baliza simulados, que confirman que la corrección se aplica sin discontinuidades en el estado del INS.
+		\item Validación: pruebas de campo con paso por balizas reales, que evidencian la corrección de la posición estimada.
 	\end{itemize}
 
 	\item Req \#7: el procesamiento de cada muestra debe tener complejidad $O(1)$, tiempo determinista y sin asignación dinámica de memoria.
 
 	\begin{itemize}
 		\item Verificación: revisión de código (ausencia de \textit{malloc}/\textit{free}) y medición del tiempo de ejecución por muestra en el entorno embebido.
-		\item Validación: prueba de estrés de larga duración, confirmando ausencia de degradación de tiempos o fugas de memoria.
+		\item Validación: prueba de estrés de larga duración, sin degradación de tiempos ni fugas de memoria.
 	\end{itemize}
 
 	\item Req \#8: la precisión de la implementación en \textit{float} debe validarse contra una referencia en \textit{double}.
 
 	\begin{itemize}
 		\item Verificación: script de comparación numérica automatizada entre ambas implementaciones sobre el mismo conjunto de datos.
-		\item Validación: presentación del informe de error acumulado al director, confirmando que se encuentra dentro de un margen aceptable.
+		\item Validación: presentación del informe de error acumulado al director, quien confirma que el error se encuentra dentro de un margen aceptable.
 	\end{itemize}
 
-	\item Req \#9: el algoritmo debe validarse con registros de campo reales, comparando contra la telemetría del vehículo como referencia externa.
+	\item Req \#9: el algoritmo debe validarse con registros de campo reales, mediante la comparación contra la telemetría del vehículo como referencia externa.
 
 	\begin{itemize}
 		\item Verificación: script de comparación automatizada del error de velocidad y posición estimadas contra la telemetría de referencia.
-		\item Validación: revisión conjunta de los resultados con el equipo técnico de la empresa, confirmando que el error es aceptable para el caso de uso.
+		\item Validación: revisión conjunta de los resultados con el equipo técnico de la empresa, que confirma que el error es aceptable para el caso de uso.
 	\end{itemize}
 
 	\item Req \#10: el código fuente debe estar comentado y alojado en un repositorio Git, con un informe técnico del algoritmo.
@@ -866,7 +896,7 @@ Los requerimientos asociados al cumplimiento del proyecto son:
 Para el cierre del proyecto se contemplan las siguientes actividades:
 
 \begin{itemize}
-	\item El responsable y el director del trabajo final revisarán si se cumplió con lo planificado, comparando el cronograma, el WBS y los requerimientos iniciales contra los resultados obtenidos, en una reunión final de evaluación.
+	\item El responsable y el director del trabajo final revisarán si se cumplió con lo planificado, mediante la comparación del cronograma, el WBS y los requerimientos iniciales contra los resultados obtenidos, en una reunión final de evaluación.
 	\item El responsable recopilará las técnicas y procedimientos que resultaron útiles (por ejemplo, la calibración de \textit{bias} en cada arranque o la fusión por deltas relativos del INS), los problemas que se presentaron durante el desarrollo y las pruebas de campo, y cómo se resolvieron. Esta información quedará registrada en el informe final del proyecto.
 	\item Los gastos del proyecto serán asumidos por el responsable, con excepción de la logística de acceso a mina para las pruebas de campo, coordinada junto con el equipo técnico de la empresa.
 \end{itemize}
