@@ -1,0 +1,47 @@
+%% Diagrama Activity On Node - Sistema de Navegación para Vehículos Mineros
+%% Generar imagen con https://mermaid.live (pegar este código y exportar PNG/SVG)
+flowchart TB
+    classDef doc fill:#FFF2CC,stroke:#D6B656,color:#333,font-size:12px;
+    classDef inv fill:#FFE6CC,stroke:#D79B00,color:#333,font-size:12px;
+    classDef sw fill:#F8CECC,stroke:#B85450,color:#333,font-size:12px;
+    classDef val fill:#D5E8D4,stroke:#82B366,color:#333,font-size:12px;
+    classDef imp fill:#E1D5E7,stroke:#9673A6,color:#333,font-size:12px;
+    classDef term fill:#F5F5F5,stroke:#666666,color:#333,font-size:12px;
+
+    Inicio["Inicio<br/>04/08/26"]:::term --> T11["1.1 Planificación de tiempos,<br/>recursos y alcance (16 h)"]:::doc
+    T11 --> T12["1.2 Documentación del<br/>plan de trabajo (14 h)"]:::doc
+    T12 --> T13["1.3 Revisión y validación<br/>con director y cliente (10 h)"]:::doc
+    T13 --> T21["2.1 Revisión bibliográfica<br/>INS, ZUPT, NHC (20 h)"]:::inv
+    T21 --> T22["2.2 Estudio del SDK<br/>IMU/AHRS y bus CAN (16 h)"]:::inv
+    T22 --> T23["2.3 Análisis de registros<br/>de campo (14 h)"]:::inv
+    T23 --> T24["2.4 Documentación del<br/>estado del arte (10 h)"]:::inv
+    T24 --> T31["3.1 Diseño de máquina de<br/>estados de calibración (16 h)"]:::sw
+    T31 --> T32["3.2 Estimación de orientación<br/>inicial y bias (24 h)"]:::sw
+    T32 --> T33["3.3 Promedio robusto de<br/>cuaterniones (Markley) (28 h)"]:::sw
+    T33 --> T34["3.4 Integración<br/>strapdown (32 h)"]:::sw
+    T34 --> T35["3.5 Pruebas unitarias con<br/>datos simulados (24 h)"]:::sw
+    T35 --> T36["3.6 Ajustes y corrección<br/>de errores (16 h)"]:::sw
+    T36 --> T41["4.1 Detección y corrección<br/>ZUPT (28 h)"]:::sw
+    T41 --> T42["4.2 Restricciones no<br/>holonómicas NHC (28 h)"]:::sw
+    T42 --> T43["4.3 Ajuste de umbrales<br/>y parámetros (24 h)"]:::sw
+    T43 --> T44["4.4 Evaluación comparativa<br/>de la deriva (20 h)"]:::sw
+    T44 --> T51["5.1 Fusión con velocidad<br/>y marcha (CAN) (24 h)"]:::sw
+    T51 --> T52["5.2 Corrección de posición<br/>absoluta por balizas (28 h)"]:::sw
+    T52 --> T53["5.3 Proyección a coordenadas<br/>UTM / mapa-mina (22 h)"]:::sw
+    T53 --> T54["5.4 Pruebas de integración<br/>de la fusión (16 h)"]:::sw
+    T54 --> T61["6.1 Refactor a C embebido<br/>(sin heap, O(1)) (30 h)"]:::sw
+    T61 --> T62["6.2 Optimización de<br/>estructuras y cómputo (24 h)"]:::sw
+    T62 --> T63["6.3 Pruebas de rendimiento<br/>y determinismo (16 h)"]:::sw
+    T63 --> T64["6.4 Validación float<br/>vs double (10 h)"]:::sw
+    T64 --> T71["7.1 Preparación y limpieza<br/>de registros de campo (16 h)"]:::val
+    T71 --> T72["7.2 Ejecución del algoritmo<br/>sobre datos reales (20 h)"]:::val
+    T72 --> T73["7.3 Comparación contra<br/>telemetría de referencia (24 h)"]:::val
+    T73 --> T74["7.4 Ajuste de parámetros<br/>según resultados (18 h)"]:::val
+    T74 --> T75["7.5 Segunda ronda de<br/>validación (12 h)"]:::val
+    T75 --> T81["8.1 Redacción del informe<br/>técnico (14 h)"]:::doc
+    T81 --> T82["8.2 Documentación del código<br/>y manual técnico (10 h)"]:::doc
+    T82 --> T83["8.3 Elaboración de la memoria<br/>del trabajo final (10 h)"]:::doc
+    T83 --> T84["8.4 Preparación y defensa<br/>de la presentación (6 h)"]:::imp
+    T84 --> Fin["Fin<br/>15/12/26"]:::term
+
+    linkStyle default stroke:#CC0000,stroke-width:2px;

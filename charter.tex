@@ -5,35 +5,53 @@
 
 
 % El títulos de la memoria, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \ttitle
-\titulo{Título del proyecto} 
+\titulo{Sistema de navegación para vehículos mineros en operaciones subterráneas}
 
 % Nombre del posgrado, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \degreename
-\posgrado{Carrera de Especialización en Sistemas Embebidos} 
-%\posgrado{Carrera de Especialización en Internet de las Cosas} 
+\posgrado{Carrera de Especialización en Sistemas Embebidos}
+%\posgrado{Carrera de Especialización en Internet de las Cosas}
 %\posgrado{Carrera de Especialización en Inteligencia Artificial}
-%\posgrado{Maestría en Sistemas Embebidos} 
+%\posgrado{Maestría en Sistemas Embebidos}
 %\posgrado{Maestría en Internet de las cosas}
 
 % Tu nombre, se puede usar el cualquier lugar del documento con el comando \authorname
 % IMPORTANTE: no omitir titulaciones ni tildación en los nombres, también se recomienda escribir los nombres completos (tal cual los tienen en su documento)
-\autor{Título y Nombre del autor}
+\autor{Ing. Juan Esteban Alva Mejia}
 
 % El nombre del director y co-director, se puede usar el cualquier lugar del documento con el comando \supname y \cosupname y \pertesupname y \pertecosupname
-\director{Título y Nombre del director}
-\pertenenciaDirector{pertenencia} 
+\director{A designar}
+\pertenenciaDirector{-}
 \codirector{} % para que aparezca en la portada se debe descomentar la opción codirector en los parámetros de documentclass
 \pertenenciaCoDirector{FIUBA}
 
 % Nombre del cliente, quien va a aprobar los resultados del proyecto, se puede usar con el comando \clientename y \empclientename
-\cliente{Nombre del cliente}
-\empresaCliente{Empresa del cliente}
- 
-\fechaINICIO{30 de abril de 2023}		%Fecha de inicio de la cursada de GdP \fechaInicioName
-\fechaFINALPlan{18 de junio de 2023} 	%Fecha de final de cursada de GdP
-\fechaFINALTrabajo{15 de mayo de 2024}	%Fecha de defensa pública del trabajo final
+\cliente{Cliente técnico}
+\empresaCliente{Empresa de tecnología minera}
 
+\fechaINICIO{23 de junio de 2026}		%Fecha de inicio de la cursada de GdP \fechaInicioName
+\fechaFINALPlan{18 de agosto de 2026} 	%Fecha de final de cursada de GdP
+\fechaFINALTrabajo{abril de 2027}	%Fecha de defensa pública del trabajo final (a confirmar, ver Sección 10)
+
+% Paquetes adicionales para el diagrama en bloques de la sección 1
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+% Colores del diagrama de Activity on Node (sección 10)
+\definecolor{aonHitoFill}{HTML}{F5F5F5}
+\definecolor{aonHitoDraw}{HTML}{666666}
+\definecolor{aonDocFill}{HTML}{FFF2CC}
+\definecolor{aonDocDraw}{HTML}{D6B656}
+\definecolor{aonInvFill}{HTML}{FFE6CC}
+\definecolor{aonInvDraw}{HTML}{D79B00}
+\definecolor{aonSwFill}{HTML}{F8CECC}
+\definecolor{aonSwDraw}{HTML}{B85450}
+\definecolor{aonValFill}{HTML}{D5E8D4}
+\definecolor{aonValDraw}{HTML}{82B366}
+\definecolor{aonPresFill}{HTML}{E1D5E7}
+\definecolor{aonPresDraw}{HTML}{9673A6}
 
 \begin{document}
+\shorthandoff{>} % evita que babel (español) interprete ">" como shorthand dentro de los diagramas TikZ
 
 \maketitle
 \thispagestyle{empty}
@@ -59,13 +77,11 @@
 \rowcolor[HTML]{C0C0C0} 
 Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios realizados} & Fecha      \\ \hline
 0      & Creación del documento                                 &\fechaInicioName \\ \hline
-%1      & Se completa hasta el punto 5 inclusive                & {día} de {mes} de 202X \\ \hline
-%2      & Se completa hasta el punto 9 inclusive
-%		  Se puede agregar algo más \newline
-%		  En distintas líneas \newline
-%		  Así                                                    & {día} de {mes} de 202X \\ \hline
-%3      & Se completa hasta el punto 12 inclusive                & {día} de {mes} de 202X \\ \hline
-%4      & Se completa el plan	                                 & {día} de {mes} de 202X \\ \hline
+1      & Se completa hasta el punto 5 inclusive                & {4} de {agosto} de 2026 \\ \hline
+2      & Se completa hasta el punto 9 inclusive                & {4} de {agosto} de 2026 \\ \hline
+3      & Se completa hasta el punto 12 inclusive                & {4} de {agosto} de 2026 \\ \hline
+4      & Se completa el plan	                                 & {4} de {agosto} de 2026 \\ \hline
+5      & Se aplican las correcciones indicadas por el corrector sobre la versión 4 & {11} de {agosto} de 2026 \\ \hline
 
 % Si hay más correcciones pasada la versión 4 también se deben especificar acá
 
@@ -85,7 +101,7 @@ Buenos Aires, \fechaInicioName
 
 \vspace{2cm}
 
-Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en \textcolor{red}{la implementación de un prototipo de un sistema de control de temperatura de una caldera industrial}. El trabajo tendrá un presupuesto preliminar estimado de \textcolor{red}{600} horas y un costo estimado de \textcolor{red}{\$ XXX}, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \fechaFinalName.
+Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en el diseño, implementación y validación de un algoritmo de navegación inercial asistida (INS) para la estimación de posición y orientación de vehículos mineros en operaciones subterráneas sin cobertura GNSS. El trabajo tendrá un presupuesto preliminar estimado de 684 horas y un costo estimado de 7805 USD, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública en \fechaFinalName.
 
 Se adjunta a esta acta la planificación inicial.
 
@@ -96,7 +112,7 @@ Se adjunta a esta acta la planificación inicial.
 \centering
 \begin{tabular}{ccc}
 \begin{tabular}[c]{@{}c@{}}Dr. Ing. Ariel Lutenberg \\ Director posgrado FIUBA\end{tabular} & \hspace{2cm} & \begin{tabular}[c]{@{}c@{}}\clientename \\ \empclientename \end{tabular} \vspace{2.5cm} \\ 
-\multicolumn{3}{c}{\begin{tabular}[c]{@{}c@{}} \supname \\ Director del Trabajo Final\end{tabular}} \vspace{2.5cm} \\
+\multicolumn{3}{c}{\begin{tabular}[c]{@{}c@{}} \supname \\ Director del trabajo final\end{tabular}} \vspace{2.5cm} \\
 \end{tabular}
 \end{table}
 
@@ -106,434 +122,575 @@ Se adjunta a esta acta la planificación inicial.
 \section{1. Descripción técnica-conceptual del proyecto a realizar}
 \label{sec:descripcion}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-El objetivo es que el lector, en una o dos páginas, exponga de qué se trata el proyecto y cuáles son sus desafíos, cuál es la motivación para realizarlo y su importancia.
+El presente proyecto surge en el marco de una iniciativa de modernización de los sistemas de localización y navegación autónoma para vehículos utilizados en operaciones mineras subterráneas. Se enmarca dentro de una línea de innovación tecnológica orientada a mejorar la seguridad y la eficiencia operativa de la actividad minera, particularmente en frentes de trabajo donde no existe cobertura de sistemas de posicionamiento satelital (GNSS).
 
-Se debe introducir el contexto del proyecto, el estado del arte en la temática, describir la propuesta de valor, cuál es el problema que atiende y cuál es la solución que se propone. Se debe dar una descripción funcional de la solución que incluya un diagrama en bloques.
+El proyecto tiene un fuerte componente de aplicación industrial: forma parte de un desarrollo realizado por el autor en el marco de su actividad profesional dentro de una empresa de tecnología minera, lo que permite validar el trabajo final con datos y ensayos de campo reales. Por razones de confidencialidad, en este documento se omiten los nombres propios de la organización, del personal involucrado y de las minas donde se realizan las pruebas de campo.
 
-Puede ser útil incluir en esta sección la respuesta a alguna de estas preguntas:
-
+En la actualidad existen diversas soluciones comerciales para la localización de vehículos en minería subterránea:
 \begin{itemize}
-	\item ¿Cuál es el contexto del proyecto, es un emprendimiento personal, un proyecto para una empresa, es parte del programa de vinculación con empresas del posgrado?
-	\item ¿Existen o aplican condiciones especiales al proyecto, financiamiento de algún programa público o privado, acuerdos de confidencialidad, acuerdos sobre la propiedad intelectual de los entregables u otros?
-	\item ¿Cómo se compara la solución propuesta con el estado del arte en el campo de aplicación? ¿En qué aspectos destaca?
-	\item ¿Ayuda a la explicación si se incluye un lienzo Canvas del Modelo de Negocio?
-	\item ¿En qué estado del ciclo de vida está la solución que se propone?
-	\item ¿Cuáles son las características del cliente (el adoptante de los entregables del proyecto) qué valora, qué necesita?
-	\item ¿Por dónde pasa la innovación?
+	\item Sistemas de posicionamiento basados en balizas UWB (\textit{Ultra-Wideband}) o WiFi, que requieren una infraestructura densa de anclas distribuidas a lo largo de todo el túnel para lograr una cobertura continua.
+	\item Sistemas de SLAM (\textit{Simultaneous Localization and Mapping}) basados en LiDAR 3D, de alto costo y elevada demanda de cómputo, orientados principalmente a vehículos autónomos de alta gama.
+	\item Sistemas de navegación inercial (INS) puros, que si bien no requieren infraestructura externa, acumulan deriva de forma progresiva al no contar con una fuente de corrección periódica.
 \end{itemize}
 
-La descripción técnica-conceptual \textbf{debe incluir al menos un diagrama en bloques del sistema} y descripción funcional de la solución propuesta.
+Estas alternativas suelen requerir infraestructura costosa o de difícil despliegue en la totalidad de una mina, y no siempre resultan viables económicamente para flotas medianas de vehículos mineros (tipo \textit{Scoop}/LHD).
 
-Las figuras se deben mencionar en el texto ANTES de que aparezcan con una frase como la siguiente: ``En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema. Se observa que...''.  La regla es que las figuras nunca pueden ir antes de ser mencionadas en el texto, porque sino el lector no entiende por qué de pronto aparece una figura.
+La propuesta de este proyecto consiste en un sistema de navegación híbrido, basado en un Sistema de Navegación Inercial (INS) de tipo \textit{strapdown}, que integra las mediciones de una unidad de medición inercial con estimación de actitud (IMU/AHRS), fusionadas con la información de velocidad y marcha del vehículo obtenida del bus de telemetría, y corregidas periódicamente mediante balizas de posicionamiento (\textit{iBeacons}) ubicadas en puntos conocidos del túnel. De esta forma se evita depender de una infraestructura densa de anclas, ya que las balizas se emplean únicamente como corrección puntual y no como fuente principal de posicionamiento.
+
+El problema central identificado es la falta de sistemas de navegación robustos, económicos y de bajo requerimiento de infraestructura para la localización continua de vehículos mineros en túneles sin GNSS. La ausencia de una localización confiable incrementa el riesgo de colisiones, dificulta la trazabilidad de la operación y limita la eficiencia de la gestión de flota.
+
+La solución propuesta consiste en el diseño e implementación de un algoritmo embebido que, a partir de las mediciones inerciales del vehículo, estima de forma continua su desplazamiento relativo (posición, velocidad y orientación), corrige la deriva acumulada mediante técnicas de \textit{Zero Velocity Update} (ZUPT) y restricciones no holonómicas (\textit{Non-Holonomic Constraints}, NHC), y referencia periódicamente esa estimación relativa a una posición absoluta mediante balizas de posicionamiento.
+
+En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema propuesto. Se observa que las señales del bus de telemetría del vehículo y de la unidad de navegación inercial confluyen en una unidad central de fusión, que también recibe de forma puntual la referencia absoluta de las balizas de posicionamiento para corregir la posición estimada, y entrega finalmente la orientación (\textit{roll}, \textit{pitch}, \textit{yaw}) y la posición absoluta del vehículo referida al mapa de la mina.
 
 \begin{figure}[htpb]
-\centering 
-\includegraphics[width=.65\textwidth]{./Figuras/diagBloques.png}
-\caption{Diagrama en bloques del sistema.}
+\centering
+\begin{tikzpicture}[
+  node distance=1.2cm and 1.6cm,
+  block/.style={rectangle, rounded corners, draw=black!60, thick, align=center,
+    minimum height=1.7cm, text width=3.6cm, font=\small, inner sep=6pt},
+  arrlabel/.style={font=\scriptsize, align=center},
+  >={Stealth}
+]
+\node[block, fill=blue!12]                       (tel) {Telemetría del vehículo\\(bus CAN)\\velocidad y marcha};
+\node[block, fill=green!15, right=of tel]        (ins) {Navegación inercial\\INS / IMU-AHRS\\cuaternión y aceleración};
+\node[block, fill=orange!15, right=of ins]       (bal) {Balizas de\\posicionamiento\\(referencia absoluta)};
+
+\node[block, fill=yellow!25, below=3.2cm of ins] (cb)  {Unidad central de fusión\\Integra deltas y corrige\\posición absoluta.};
+
+\node[block, fill=yellow!12, below=1.4cm of cb]  (out) {Salida:\\\textit{roll}, \textit{pitch}, \textit{yaw}\\posición UTM / mapa-mina};
+
+\draw[->] (tel) -- (cb) node[pos=0.22, left, arrlabel]  {velocidad,\\marcha};
+\draw[->] (ins) -- (cb) node[pos=0.5, right, arrlabel] {cuaternión,\\$\Delta$desplazamiento};
+\draw[->] (bal) -- (cb) node[pos=0.22, right, arrlabel] {posición y \textit{yaw}\\de referencia};
+\draw[->] (cb)  -- (out);
+\end{tikzpicture}
+\caption{Diagrama en bloques del sistema de navegación propuesto.}
 \label{fig:diagBloques}
 \end{figure}
 
-\vspace{25px}
+El sistema se compone de tres bloques principales:
+\begin{itemize}
+	\item Navegación inercial (INS): a partir de las mediciones de la IMU/AHRS, calcula la orientación (mediante cuaterniones) y la aceleración del vehículo, y estima el desplazamiento relativo desde la última actualización.
+	\item Telemetría del vehículo: aporta la velocidad y la marcha (incluyendo reversa) del vehículo, información que se fusiona con la estimación inercial para aplicar las restricciones no holonómicas y reducir la deriva.
+	\item Unidad central de fusión: acumula el estado absoluto de posición y orientación a partir de los desplazamientos relativos entregados por el INS, y lo corrige de forma puntual cada vez que el vehículo pasa frente a una baliza de posicionamiento, sin alterar el estado interno de integración del INS.
+\end{itemize}
 
-El tamaño del texto en TODAS las figuras debe ser adecuado \textbf{para que NO pase lo que ocurre en la figura \ref{fig:diagBloques}}, donde el lector debe esforzarse para poder leer el texto. 
-
-Los colores usados en el diagrama deben ser adecuados, tal que ayuden a comprender mejor el diagrama. Se recomienda evitar colores primarios (como rojo, verde o cyan) y usar la gama de colores pastel.
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
+La principal propuesta de valor radica en un sistema de navegación de bajo costo relativo y bajo requerimiento de infraestructura, capaz de operar en ausencia total de cobertura GNSS, con una precisión suficiente para la localización de vehículos mineros dentro del mapa de la mina, y con potencial de integración futura a sistemas de gestión de flota u operación autónoma.
 
 \section{2. Identificación y análisis de los interesados}
 \label{sec:interesados}
-
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-\textbf{Nota importante:} borrar esto y todas las consignas en color rojo antes de entregar este documento). Esto se hace eliminando el par de comandos que forman el bloque consigna, \verb!\begin{consigna}{red}! y \verb!\end{consigna}{red}! del código. 
- 
-Es inusual que una misma persona esté en más de un rol, incluso en proyectos chicos. Si se considera que una persona cumple dos o más roles, entonces \textbf{solo dejarla en el rol más importante}. 
-
-Por ejemplo, si una persona es Cliente pero también colabora u orienta, dejarla solo como Cliente. Si una persona es el Responsable, \textbf{no debe ser colocado también como miembro del equipo}.
-
 
 \begin{table}[ht]
 %\caption{Identificación de los interesados}
 %\label{tab:interesados}
 \begin{tabularx}{\linewidth}{@{}|l|X|X|l|@{}}
 \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 Rol           & Nombre y Apellido & Organización 	& Puesto 	\\ \hline
-Auspiciante   &                   &              	&        	\\ \hline
-Cliente       & \clientename      &\empclientename	&        	\\ \hline
-Impulsor      &                   &              	&        	\\ \hline
+Cliente       & \clientename      &\empclientename	& Jefe de ingeniería       	\\ \hline
 Responsable   & \authorname       & FIUBA        	& Alumno 	\\ \hline
-Colaboradores &                   &              	&        	\\ \hline
-Orientador    & \supname	      & \pertesupname 	& Director del Trabajo Final \\ \hline
-Equipo        & miembro1 \newline 
-				miembro2          &              	&        	\\ \hline
-Opositores    &                   &              	&        	\\ \hline
-Usuario final &                   &              	&        	\\ \hline
+Orientador    & \supname	      & \pertesupname 	& Director del trabajo final \\ \hline
+Equipo        & -                 & \empclientename 	& Soporte técnico (confidencial) \\ \hline
+Usuario final & -                 & \empclientename        & Operador de vehículo minero \\ \hline
 \end{tabularx}
 \end{table}
 
-El Director suele ser uno de los orientadores.
-
-No dejar celdas vacías; si no hay nada que poner en una celda colocar un signo ``-''.
-
-No dejar filas vacías; si no hay nada que poner en una fila entonces eliminarla.
-
-Es deseable listar a continuación las principales características de cada interesado.
- 
-Por ejemplo:
 \begin{itemize}
-	\item Orientador: la Dra. Ing. María Gómez es experta en la temática y va a ayudar con la definición de los requerimientos y el desarrollo del firmware del embebido.
-	\item Auspiciante: es riguroso y exigente con la rendición de gastos. Tener mucho cuidado con esto.
-	\item Equipo: Juan Perez, suele pedir licencia porque tiene un familiar con una enfermedad. Planificar considerando esto.
+	\item Cliente: representa al área técnica de la empresa que impulsa el desarrollo del sistema de navegación, y será quien apruebe los resultados del proyecto y coordine el acceso a datos y ensayos de campo.
+	\item Orientador: a designar; se prevé que sea un profesional con experiencia en sistemas embebidos, procesamiento de señales o navegación inercial, quien ayudará en la definición de requerimientos y en la revisión de los algoritmos desarrollados.
+	\item Equipo: personal técnico de la empresa involucrado en el desarrollo y las pruebas de campo del sistema de navegación, que brindará soporte para la validación del algoritmo con datos reales; se preserva la confidencialidad de su identidad en este documento.
+	\item Usuario final: el sistema está destinado a operar a bordo de vehículos mineros (tipo \textit{Scoop}/LHD) que circulan por túneles subterráneos, por lo que el operador de dicho vehículo es el usuario final indirecto del sistema.
 \end{itemize}
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
 
 
 \section{3. Propósito del proyecto}
 \label{sec:proposito}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-
-¿Por qué se hace el proyecto? ¿Qué se quiere lograr? 
-
-Se recomienda que sea solo un párrafo que continúe con la idea de la frase ``el propósito de este proyecto es...'' (omitir la frase, ya que está en el título de la sección).
-\end{consigna}
+El propósito de este proyecto es desarrollar un algoritmo de navegación inercial asistida, capaz de estimar de forma continua la posición, velocidad y orientación de vehículos mineros que operan en túneles subterráneos sin cobertura GNSS, mediante la integración de mediciones inerciales (IMU/AHRS), información de telemetría del vehículo y correcciones periódicas de posición absoluta provistas por balizas de posicionamiento. Se busca reducir la deriva acumulativa propia de los sistemas de navegación inercial mediante técnicas de ZUPT y NHC, mejorar la trazabilidad y la seguridad de la operación minera, y sentar las bases para una futura integración con sistemas de gestión de flota u operación autónoma.
 
 \section{4. Alcance del proyecto}
 \label{sec:alcance}
 
-\begin{consigna}{red}
-¿Qué se incluye y que no se incluye en este proyecto?
-
-Se refiere al trabajo que se va a hacer para entregar el producto o resultado especificado. 
-
-Explicitar todo lo quede comprendido dentro del alcance del proyecto. Por ejemplo:
-
 El proyecto incluye:
 \begin{itemize}
-	\item Ítem 1.
-	\item Ítem 2.
+	\item El desarrollo de un algoritmo de navegación inercial de tipo \textit{strapdown}, que a partir de las mediciones de una IMU/AHRS estime orientación, velocidad y posición relativa del vehículo.
 		\begin{itemize}
-		\item Subítem 1.
-		\item Subítem 2.
-		\item ...
+		\item Estimación de la orientación inicial (\textit{roll} y \textit{pitch}) y calibración del \textit{bias} del giroscopio en cada arranque del sistema.
+		\item Promediado robusto de cuaterniones durante la fase de inicialización (método de Markley), con detección de baja calidad ante movimiento del sensor durante dicha fase.
+		\item Compensación de la gravedad e integración numérica (trapezoidal) para obtener velocidad y posición.
 		\end{itemize}
-	\item ...
-	
+	\item La implementación de técnicas de reducción de deriva:
+		\begin{itemize}
+		\item ZUPT, mediante detección de reposo por umbrales de aceleración y velocidad angular.
+		\item NHC, que asume velocidad lateral y vertical nulas respecto al cuerpo del vehículo.
+		\end{itemize}
+	\item La fusión del desplazamiento relativo estimado por el INS con la velocidad y marcha del vehículo obtenidas de su bus de telemetría (CAN).
+	\item La corrección periódica del estado absoluto de posición y orientación mediante balizas de posicionamiento (\textit{iBeacons}), que reemplazan la referencia absoluta sin alterar el estado interno de integración del INS.
+	\item La proyección del desplazamiento estimado a un sistema de coordenadas geográfico (UTM) referido al mapa de la mina.
+	\item La validación del algoritmo mediante datos de campo (registros reales capturados en operación), con la comparación de la velocidad estimada contra la telemetría del vehículo como referencia externa.
+	\item La implementación del algoritmo en lenguaje C, con requisitos de tiempo real y aptitud para ejecución embebida: complejidad $O(1)$ por muestra, sin asignación dinámica de memoria y con comportamiento determinista.
 \end{itemize}
 
-Explicitar además todo lo que no quede incluido (``El presente proyecto no incluye...'')
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
+El presente proyecto no incluye:
+\begin{itemize}
+	\item El diseño ni la selección del hardware de adquisición (IMU/AHRS, módulo de telemetría CAN, balizas de posicionamiento). Se utilizan módulos ya integrados en el vehículo de prueba.
+	\item El desarrollo de un sistema completo de gestión de flota, mapeo de la mina o control autónomo del vehículo. Se validará únicamente la estimación de posición y orientación.
+	\item La instalación definitiva ni la homologación del sistema en la totalidad de la flota minera. El alcance se limita a la validación en un vehículo y tramo de prueba.
+\end{itemize}
 
 
 \section{5. Supuestos del proyecto}
 \label{sec:supuestos}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-``Para el desarrollo del presente proyecto se supone que: ...''
+Para el desarrollo del presente proyecto se supone que:
 
 \begin{itemize}
-	\item Supuesto 1.
-	\item Supuesto 2.
-	\item ...
+	\item Se dispone de acceso a datos y registros de campo (reales o simulados) capturados en operaciones mineras, incluyendo mediciones de la IMU/AHRS, telemetría del vehículo (velocidad y marcha) y eventos de balizas de posicionamiento.
+	\item El hardware de adquisición (IMU/AHRS, módulo de telemetría CAN y balizas de posicionamiento) se encuentra disponible e integrado en el vehículo de prueba, por lo que su diseño o selección queda fuera del alcance.
+	\item Se cuenta con el apoyo del equipo técnico de la empresa para la validación de resultados y, de ser necesario, la realización de ensayos de campo adicionales.
+	\item Las restricciones no holonómicas (velocidad lateral y vertical aproximadamente nulas) son válidas para el tipo de vehículo minero considerado, al tratarse de un vehículo terrestre sin capacidad de desplazamiento lateral.
+	\item El desarrollo y la validación del algoritmo podrán realizarse principalmente sobre datos ya registrados y mediante simulación en tiempo real, dado que no se garantiza disponibilidad de tiempo de mina para pruebas en vivo dentro del plazo del trabajo final.
 \end{itemize}
-
-Por ejemplo, se podrían incluir supuestos respecto a disponibilidad de tiempo y recursos humanos y materiales, sobre la factibilidad técnica de distintos aspectos del proyecto, sobre otras cuestiones que sean necesarias para el éxito del proyecto como condiciones macroeconómicas o reglamentarias.
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
 
 \section{6. Requerimientos}
 \label{sec:requerimientos}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-Los requerimientos deben enumerarse y de ser posible estar agrupados por afinidad, por ejemplo:
-
 \begin{enumerate}
 	\item Requerimientos funcionales:
 		\begin{enumerate}
-			\item El sistema debe...
-			\item Tal componente debe...
-			\item El usuario debe poder...
+			\item El sistema debe adquirir a 100 Hz los cuaterniones y la aceleración inercial provistos por la IMU/AHRS.
+			\item El sistema debe estimar la orientación inicial (\textit{roll} y \textit{pitch}) y calibrar el \textit{bias} del giroscopio en cada arranque, y descartar el resultado si la calidad del promedio de cuaterniones es insuficiente.
+			\item El algoritmo debe integrar la aceleración compensada por gravedad para obtener velocidad y posición relativas del vehículo.
+			\item El sistema debe aplicar ZUPT cuando detecte reposo del vehículo, y NHC durante el movimiento, para reducir la deriva acumulada.
+			\item El sistema debe fusionar el desplazamiento relativo del INS con la velocidad y marcha (incluyendo reversa) obtenidas del bus de telemetría del vehículo.
+			\item El sistema debe corregir la posición y orientación absolutas cada vez que se detecte una baliza de posicionamiento, sin reiniciar el estado interno de integración del INS.
+			\item El sistema debe entregar como salida \textit{roll}, \textit{pitch}, \textit{yaw} y la posición absoluta del vehículo en coordenadas UTM referidas al mapa de la mina.
+		\end{enumerate}
+	\item Requerimientos de interfaz y comunicaciones:
+		\begin{enumerate}
+			\item El algoritmo debe operar sobre los datos disponibles en el bus CAN del vehículo (telemetría, INS y balizas de posicionamiento).
+			\item Debe ser posible habilitar o deshabilitar de forma selectiva los flujos de datos del sensor inercial, para gestionar el ancho de banda disponible en zonas subterráneas sin GNSS.
+		\end{enumerate}
+	\item Requerimientos de desempeño y tiempo real:
+		\begin{enumerate}
+			\item El procesamiento de cada muestra debe tener complejidad $O(1)$ y tiempo de ejecución determinista, sin utilizar asignación dinámica de memoria.
+			\item El algoritmo debe poder ejecutarse a la tasa de muestreo nativa del sensor sin descartar muestras (10 Hz de fusión, 100 Hz de adquisición inercial).
+		\end{enumerate}
+	\item Requerimientos de precisión y calidad de la estimación:
+		\begin{enumerate}
+			\item El promedio de cuaterniones durante la calibración debe descartarse si el autovalor dominante normalizado es menor a 0,95, valor que evidencia movimiento del sensor durante la inicialización.
+			\item La precisión de la implementación en punto flotante (\textit{float}) debe validarse contra una referencia en punto flotante de doble precisión (\textit{double}), y se debe documentar el error introducido.
+		\end{enumerate}
+	\item Requerimiento de costo:
+		\begin{enumerate}
+			\item El desarrollo debe realizarse utilizando el hardware de adquisición ya disponible (IMU/AHRS, módulo de telemetría CAN, balizas de posicionamiento), sin incurrir en costos adicionales de sensores.
+		\end{enumerate}
+	\item Requerimientos de testing:
+		\begin{enumerate}
+			\item El algoritmo debe validarse con registros de campo reales, mediante la comparación de la velocidad y posición estimadas contra la telemetría del vehículo como referencia externa.
+			\item Debe evaluarse el comportamiento del algoritmo durante al menos un recorrido completo con tramos de detención, avance y reversa.
 		\end{enumerate}
 	\item Requerimientos de documentación:
 		\begin{enumerate}
-			\item Requerimiento 1.
-			\item Requerimiento 2 (prioridad menor)
+			\item El código fuente debe estar debidamente comentado y alojado en un repositorio Git.
+			\item Se debe entregar un informe técnico que describa el algoritmo, sus parámetros de configuración y los resultados de validación obtenidos.
 		\end{enumerate}
-	\item Requerimiento de testing...
-	\item Requerimientos de la interfaz...
-	\item Requerimientos interoperabilidad...
-	\item etc...
 \end{enumerate}
-
-Leyendo los requerimientos se debe poder interpretar cómo será el proyecto y su funcionalidad.
-
-Indicar claramente cuál es la prioridad entre los distintos requerimientos y si hay requerimientos opcionales. 
-
-\textbf{¡¡¡No olvidarse de que los requerimientos incluyen a las regulaciones y normas vigentes!!!}
-
-Y al escribirlos seguir las siguientes reglas:
-\begin{itemize}
-	\item Ser breve y conciso (nadie lee cosas largas). 
-	\item Ser específico: no dejar lugar a confusiones.
-	\item Expresar los requerimientos en términos que sean cuantificables y medibles.
-\end{itemize}
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
 
 \section{7. Historias de usuarios (\textit{Product backlog})}
 \label{sec:backlog}
 
-\begin{consigna}{red}
-Descripción: en esta sección se deben incluir las historias de usuarios y su ponderación (\textit{history points}). Recordar que las historias de usuarios son descripciones cortas y simples de una característica contada desde la perspectiva de la persona que desea la nueva capacidad, generalmente un usuario o cliente del sistema. La ponderación es un número entero que representa el tamaño de la historia comparada con otras historias de similar tipo.
+Los \textit{story points} de cada historia se calculan como la suma de tres factores, cada uno puntuado del 1 al 5: complejidad (cantidad de componentes o módulos involucrados), dificultad (nivel de conocimiento técnico requerido) e incertidumbre (grado de indefinición de la solución al momento de estimarla).
 
-Se debe indicar explícitamente el criterio para calcular los \textit{story points} de cada historia.
+Épica 1 - Localización en tiempo real del vehículo.
 
-El formato propuesto es: 
-\begin{enumerate}
-\item ``Como [rol] quiero [tal cosa] para [tal otra cosa]."
+\begin{itemize}
+    \item ``Como operador de vehículo minero quiero que el sistema conozca en todo momento la posición y orientación del vehículo dentro del túnel para poder coordinar de forma segura la circulación en la mina."
 
-\textit{Story points}: 8 (complejidad: 3, dificultad: 2, incertidumbre: 3)
-\end{enumerate}
-\end{consigna}
+    \textit{Story points}: 13 (complejidad: 4, dificultad: 5, incertidumbre: 4)
+
+    \item ``Como supervisor de mina quiero que la posición estimada del vehículo se corrija automáticamente al pasar frente a una baliza de posicionamiento para evitar que la deriva del sensor inercial degrade la localización durante recorridos largos."
+
+    \textit{Story points}: 13 (complejidad: 4, dificultad: 4, incertidumbre: 3)
+\end{itemize}
+
+Épica 2 - Reducción de deriva y confiabilidad de la estimación.
+
+\begin{itemize}
+    \item ``Como ingeniero de desarrollo quiero que el sistema detecte automáticamente cuándo el vehículo está detenido para reiniciar la velocidad estimada y reducir la deriva acumulada durante las paradas."
+
+    \textit{Story points}: 8 (complejidad: 3, dificultad: 3, incertidumbre: 2)
+
+    \item ``Como ingeniero de desarrollo quiero que el algoritmo aplique restricciones no holonómicas durante el movimiento del vehículo para evitar que se acumulen velocidades laterales o verticales espurias en la estimación."
+
+    \textit{Story points}: 13 (complejidad: 4, dificultad: 5, incertidumbre: 3)
+\end{itemize}
+
+Épica 3 - Trazabilidad y datos históricos.
+
+\begin{itemize}
+    \item ``Como supervisor de mina quiero acceder a los registros históricos de posición y orientación de los vehículos para analizar recorridos y detectar zonas con mayor error de localización."
+
+    \textit{Story points}: 8 (complejidad: 3, dificultad: 2, incertidumbre: 3)
+
+    \item ``Como ingeniero de desarrollo quiero poder exportar a un formato estándar (CSV) los datos decodificados del bus CAN para facilitar el análisis posterior de los resultados."
+
+    \textit{Story points}: 5 (complejidad: 2, dificultad: 2, incertidumbre: 1)
+\end{itemize}
+
+Épica 4 - Validación y comparación con datos de referencia.
+
+\begin{itemize}
+    \item ``Como ingeniero de desarrollo quiero comparar la velocidad estimada por el algoritmo con la velocidad reportada por la telemetría del vehículo para cuantificar el error de la estimación inercial."
+
+    \textit{Story points}: 8 (complejidad: 3, dificultad: 3, incertidumbre: 2)
+
+    \item ``Como ingeniero de desarrollo quiero validar la implementación en C embebido contra una referencia de doble precisión para asegurar que la pérdida de precisión numérica sea aceptable."
+
+    \textit{Story points}: 5 (complejidad: 2, dificultad: 3, incertidumbre: 2)
+\end{itemize}
 
 \section{8. Entregables principales del proyecto}
 \label{sec:entregables}
 
-\begin{consigna}{red}
-Los entregables del proyecto son (ejemplo):
+Los entregables del proyecto son:
 
 \begin{itemize}
-	\item Manual de usuario.
-	\item Diagrama de circuitos esquemáticos.
-	\item Código fuente del firmware.
-	\item Diagrama de instalación.
+	\item Código fuente del algoritmo de navegación inercial, implementado en C embebido.
+	\item Informe técnico del algoritmo: descripción del diseño, parámetros de configuración y justificación de las técnicas empleadas (Markley, ZUPT, NHC).
+	\item Registro y resultados de la validación con datos de campo (comparación contra telemetría de referencia).
+	\item Manual técnico de integración del algoritmo con el sistema embebido existente.
 	\item Memoria del trabajo final.
-	\item etc...
 \end{itemize}
-\end{consigna}
 
 \section{9. Desglose del trabajo en tareas}
 \label{sec:wbs}
 
-\begin{consigna}{red}
-El WBS debe tener relación directa o indirecta con los requerimientos.  Son todas las actividades que se harán en el proyecto para dar cumplimiento a los requerimientos. Se recomienda mostrar el WBS mediante una lista indexada:
-
 \begin{enumerate}
-\item Grupo de tareas 1 (suma h)
+\item Planificación (40 h)
 	\begin{enumerate}
-	\item Tarea 1 (tantas h)
-	\item Tarea 2 (tantas h)
-	\item Tarea 3 (tantas h)
+	\item Planificación de tiempos, recursos y alcance. (16 h)
+	\item Documentación del plan de trabajo. (14 h)
+	\item Revisión y validación con el director y el cliente. (10 h)
 	\end{enumerate}
-\item Grupo de tareas 2 (suma h)
+\item Investigación y estudio del estado del arte (60 h)
 	\begin{enumerate}
-	\item Tarea 1 (tantas h)
-	\item Tarea 2 (tantas h)
-	\item Tarea 3 (tantas h)
+	\item Revisión bibliográfica de sistemas de navegación inercial (\textit{Strapdown} INS, ZUPT, NHC). (20 h)
+	\item Estudio del SDK del sensor IMU/AHRS y del protocolo de comunicación CAN. (16 h)
+	\item Análisis de los registros de campo disponibles. (14 h)
+	\item Documentación de los resultados del estudio del estado del arte. (10 h)
 	\end{enumerate}
-\item Grupo de tareas 3 (suma h)
+\item Desarrollo del algoritmo de navegación inercial (140 h)
 	\begin{enumerate}
-	\item Tarea 1 (tantas h)
-	\item Tarea 2 (tantas h)
-	\item Tarea 3 (tantas h)
-	\item Tarea 4 (tantas h)
-	\item Tarea 5 (tantas h)
+	\item Diseño de la máquina de estados de calibración e integración. (16 h)
+	\item Implementación de la estimación de orientación inicial y calibración de \textit{bias}. (24 h)
+	\item Implementación del promedio robusto de cuaterniones (método de Markley). (28 h)
+	\item Implementación de la integración \textit{strapdown} (compensación de gravedad, integración trapezoidal). (32 h)
+	\item Pruebas unitarias del algoritmo con datos simulados. (24 h)
+	\item Ajustes y corrección de errores. (16 h)
+	\end{enumerate}
+\item Implementación de técnicas de reducción de deriva (100 h)
+	\begin{enumerate}
+	\item Implementación de la detección y corrección ZUPT. (28 h)
+	\item Implementación de NHC. (28 h)
+	\item Ajuste de umbrales y parámetros de detección. (24 h)
+	\item Evaluación comparativa de la deriva con y sin correcciones. (20 h)
+	\end{enumerate}
+\item Fusión con telemetría del vehículo y corrección por balizas (90 h)
+	\begin{enumerate}
+	\item Implementación de la fusión con la velocidad y marcha del bus de telemetría. (24 h)
+	\item Implementación de la corrección de posición absoluta mediante balizas de posicionamiento. (28 h)
+	\item Proyección del desplazamiento a coordenadas UTM / mapa de la mina. (22 h)
+	\item Pruebas de integración de la fusión completa. (16 h)
+	\end{enumerate}
+\item Port a C embebido y optimización (80 h)
+	\begin{enumerate}
+	\item Refactor del algoritmo a C apto para ejecución embebida (sin \textit{heap}, $O(1)$). (30 h)
+	\item Optimización de estructuras de datos y cómputo (matriz simétrica compacta, iteración de potencias). (24 h)
+	\item Pruebas de rendimiento y determinismo en tiempo de ejecución. (16 h)
+	\item Validación de precisión \textit{float} vs \textit{double} contra referencia. (10 h)
+	\end{enumerate}
+\item Validación y pruebas con datos de campo (90 h)
+	\begin{enumerate}
+	\item Preparación y limpieza de registros de campo (CSV/logs CAN). (16 h)
+	\item Ejecución del algoritmo sobre datos de campo reales. (20 h)
+	\item Comparación de la velocidad y posición estimadas contra la telemetría de referencia. (24 h)
+	\item Ajuste de parámetros a partir de los resultados obtenidos. (18 h)
+	\item Segunda ronda de validación. (12 h)
+	\end{enumerate}
+\item Documentación y presentación final (84 h)
+	\begin{enumerate}
+	\item Redacción del informe técnico del algoritmo. (14 h)
+	\item Documentación del código fuente y manual técnico. (10 h)
+	\item Elaboración de la memoria del trabajo final. (40 h)
+	\item Preparación de la presentación final. (20 h)
 	\end{enumerate}
 \end{enumerate}
 
-Cantidad total de horas: tantas.
-
-\textbf{¡Importante!:} la unidad de horas es h y va separada por espacio del número. Es incorrecto escribir ``23hs".
-
-\textbf{Se recomienda que no haya ninguna tarea que lleve más de 40 h.} De ser así se recomienda dividirla en tareas de menor duración.
-
-\end{consigna}
+Cantidad total de horas: 684.
 
 \section{10. Diagrama de Activity On Node}
 \label{sec:AoN}
 
-\begin{consigna}{red}
-Armar el AoN a partir del WBS definido en la etapa anterior.
+A continuación se presenta el diagrama de \textit{Activity On Node} construido a partir de las 34 tareas del WBS de la sección anterior. Los tiempos de cada tarea están expresados en horas y se indican entre paréntesis. Las tareas se agrupan por color según su naturaleza: planificación y documentación (amarillo), investigación (naranja), desarrollo de software (rojo), validación con datos de campo (verde) y presentación final (violeta).
 
-Una herramienta simple para desarrollar los diagramas es el Draw.io (\url{https://app.diagrams.net/}).
-\href{https://app.diagrams.net}{Draw.io}
+El diagrama contempla tres tramos con tareas que pueden ejecutarse en paralelo, dado que no existe dependencia técnica entre ellas:
 
+\begin{itemize}
+	\item el estudio del SDK de la IMU/AHRS y del bus CAN (2.2) y el análisis de los registros de campo disponibles (2.3);
+	\item la evaluación comparativa de la deriva con y sin correcciones (4.4) y la fusión con la velocidad y marcha del bus de telemetría (5.1);
+	\item la redacción del informe técnico del algoritmo (8.1) y la documentación del código fuente y el manual técnico (8.2).
+\end{itemize}
 
+Las tareas restantes conservan una dependencia estricta de precedencia. El camino crítico se representa con flechas rojas y las tareas y vínculos que no lo integran, en gris.
+
+\begin{landscape}
 \begin{figure}[htpb]
-\centering 
-\includegraphics[width=.8\textwidth]{./Figuras/AoN.png}
-\caption{Diagrama de \textit{Activity on Node}.}
+\centering
+\begin{tikzpicture}[
+  every node/.style={rectangle, draw=black!50, rounded corners, thick,
+    align=center, font=\tiny, text width=2.20cm, minimum height=1.40cm, inner sep=2pt},
+  >={Stealth}]
+\node[fill=aonHitoFill, draw=aonHitoDraw] (n0) at (0.00,0.00) {\textbf{Inicio}\\23/06/26};
+\node[fill=aonDocFill, draw=aonDocDraw] (n1) at (2.50,0.00) {\textbf{1.1} Planificación de tiempos,\\recursos y alcance (16 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n2) at (5.00,0.00) {\textbf{1.2} Documentación del\\plan de trabajo (14 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n3) at (7.50,0.00) {\textbf{1.3} Revisión y validación\\con director y cliente (10 h)};
+\node[fill=aonInvFill, draw=aonInvDraw] (n4) at (10.00,0.00) {\textbf{2.1} Revisión bibliográfica\\INS, ZUPT, NHC (20 h)};
+\node[fill=aonInvFill, draw=aonInvDraw] (n5) at (12.50,0.00) {\textbf{2.2} Estudio del SDK\\IMU/AHRS y bus CAN (16 h)};
+\node[fill=aonInvFill, draw=aonInvDraw] (n6) at (12.50,-1.70) {\textbf{2.3} Análisis de registros\\de campo (14 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n7) at (10.00,-1.70) {\textbf{2.4} Documentación del\\estado del arte (10 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n8) at (7.50,-1.70) {\textbf{3.1} Diseño de máquina de\\estados de calibración (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n9) at (5.00,-1.70) {\textbf{3.2} Estimación de orientación\\inicial y bias (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n10) at (2.50,-1.70) {\textbf{3.3} Promedio robusto de\\cuaterniones (Markley) (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n11) at (0.00,-1.70) {\textbf{3.4} Integración\\strapdown (32 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n12) at (0.00,-3.40) {\textbf{3.5} Pruebas unitarias con\\datos simulados (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n13) at (2.50,-3.40) {\textbf{3.6} Ajustes y corrección\\de errores (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n14) at (5.00,-3.40) {\textbf{4.1} Detección y corrección\\ZUPT (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n15) at (7.50,-3.40) {\textbf{4.2} Restricciones no\\holonómicas NHC (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n16) at (10.00,-3.40) {\textbf{4.3} Ajuste de umbrales\\y parámetros (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n17) at (12.50,-3.40) {\textbf{4.4} Evaluación comparativa\\de la deriva (20 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n18) at (12.50,-5.10) {\textbf{5.1} Fusión con velocidad\\y marcha (CAN) (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n19) at (10.00,-5.10) {\textbf{5.2} Corrección de posición\\absoluta por balizas (28 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n20) at (7.50,-5.10) {\textbf{5.3} Proyección a coordenadas\\UTM / mapa-mina (22 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n21) at (5.00,-5.10) {\textbf{5.4} Pruebas de integración\\de la fusión (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n22) at (2.50,-5.10) {\textbf{6.1} Refactor a C embebido\\(sin heap, $O(1)$) (30 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n23) at (0.00,-5.10) {\textbf{6.2} Optimización de\\estructuras y cómputo (24 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n24) at (0.00,-6.80) {\textbf{6.3} Pruebas de rendimiento\\y determinismo (16 h)};
+\node[fill=aonSwFill, draw=aonSwDraw] (n25) at (2.50,-6.80) {\textbf{6.4} Validación\\float vs.\ double (10 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n26) at (5.00,-6.80) {\textbf{7.1} Preparación y limpieza\\de registros de campo (16 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n27) at (7.50,-6.80) {\textbf{7.2} Ejecución del algoritmo\\sobre datos reales (20 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n28) at (10.00,-6.80) {\textbf{7.3} Comparación contra\\telemetría de referencia (24 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n29) at (12.50,-6.80) {\textbf{7.4} Ajuste de parámetros\\según resultados (18 h)};
+\node[fill=aonValFill, draw=aonValDraw] (n30) at (12.50,-8.50) {\textbf{7.5} Segunda ronda de\\validación (12 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n31) at (10.00,-8.50) {\textbf{8.1} Redacción del informe\\técnico (14 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n32) at (10.00,-10.20) {\textbf{8.2} Documentación del código\\y manual técnico (10 h)};
+\node[fill=aonDocFill, draw=aonDocDraw] (n33) at (7.50,-8.50) {\textbf{8.3} Elaboración de la memoria\\del trabajo final (40 h)};
+\node[fill=aonPresFill, draw=aonPresDraw] (n34) at (5.00,-8.50) {\textbf{8.4} Preparación de la\\presentación final (20 h)};
+\node[fill=aonHitoFill, draw=aonHitoDraw] (n35) at (2.50,-8.50) {\textbf{Fin}\\12/11/26};
+
+\draw[->, red, thick] (n0) -- (n1);
+\draw[->, red, thick] (n1) -- (n2);
+\draw[->, red, thick] (n2) -- (n3);
+\draw[->, red, thick] (n3) -- (n4);
+% Tramo paralelo: 2.2 (crítica) y 2.3 (no crítica)
+\draw[->, red, thick] (n4) -- (n5);
+\draw[->, black!55, thick] (n4) -- (n6);
+\draw[->, red, thick] (n5) -- (n7);
+\draw[->, black!55, thick] (n6) -- (n7);
+\draw[->, red, thick] (n7) -- (n8);
+\draw[->, red, thick] (n8) -- (n9);
+\draw[->, red, thick] (n9) -- (n10);
+\draw[->, red, thick] (n10) -- (n11);
+\draw[->, red, thick] (n11) -- (n12);
+\draw[->, red, thick] (n12) -- (n13);
+\draw[->, red, thick] (n13) -- (n14);
+\draw[->, red, thick] (n14) -- (n15);
+\draw[->, red, thick] (n15) -- (n16);
+% Tramo paralelo: 5.1 (crítica) y 4.4 (no crítica)
+\draw[->, black!55, thick] (n16) -- (n17);
+\draw[->, red, thick] (n16) -- (n18);
+\draw[->, black!55, thick] (n17) -- (n19);
+\draw[->, red, thick] (n18) -- (n19);
+\draw[->, red, thick] (n19) -- (n20);
+\draw[->, red, thick] (n20) -- (n21);
+\draw[->, red, thick] (n21) -- (n22);
+\draw[->, red, thick] (n22) -- (n23);
+\draw[->, red, thick] (n23) -- (n24);
+\draw[->, red, thick] (n24) -- (n25);
+\draw[->, red, thick] (n25) -- (n26);
+\draw[->, red, thick] (n26) -- (n27);
+\draw[->, red, thick] (n27) -- (n28);
+\draw[->, red, thick] (n28) -- (n29);
+\draw[->, red, thick] (n29) -- (n30);
+% Tramo paralelo: 8.1 (crítica) y 8.2 (no crítica)
+\draw[->, red, thick] (n30) -- (n31);
+\draw[->, black!55, thick] (n30) -- (n32);
+\draw[->, red, thick] (n31) -- (n33);
+\draw[->, black!55, thick] (n32) -- (n33);
+\draw[->, red, thick] (n33) -- (n34);
+\draw[->, red, thick] (n34) -- (n35);
+\end{tikzpicture}
+\caption{Diagrama de \textit{Activity on Node}. El camino crítico (640 h) se muestra en rojo y las tareas que pueden solaparse con él, en gris.}
 \label{fig:AoN}
 \end{figure}
+\end{landscape}
 
-Indicar claramente en qué unidades están expresados los tiempos.
-De ser necesario indicar los caminos semi críticos y analizar sus tiempos mediante un cuadro.
-Es recomendable usar colores y un cuadro indicativo describiendo qué representa cada color.
-
-\end{consigna}
+El camino crítico suma 640 h, mientras que el esfuerzo total del WBS es de 684 h; la diferencia de 44 h corresponde a las tareas 2.3, 4.4 y 8.2, que admiten solapamiento. Como el proyecto cuenta con un único responsable, el cronograma de la sección \ref{sec:gantt} se nivela sobre ese único recurso y las 684 h se ejecutan de forma consecutiva: a razón de 4,8 h de dedicación por día desde el inicio de la cursada (\fechaInicioName), el trabajo técnico finaliza el 12 de noviembre de 2026. La fecha de defensa pública queda sujeta al calendario institucional de la carrera: dado que debe transcurrir al menos un bimestre entre el fin de la cursada de gestión de proyectos y la defensa del trabajo final, no es posible defender en diciembre de 2026; se estima que la defensa se realizará en \fechaFinalName, aunque la fecha exacta solo se confirma unos 10 días antes del acto.
 
 \section{11. Diagrama de Gantt}
 \label{sec:gantt}
 
-\begin{consigna}{red}
-Existen muchos programas y recursos \textit{online} para hacer diagramas de Gantt, entre los cuales destacamos:
+En la tabla \ref{tab:gantt} se detalla el cronograma de tareas del proyecto, calculado a partir del WBS de la sección anterior a razón de aproximadamente 4,8 h de dedicación por día, a partir del \fechaInicioName. Al contar con un único responsable, las 684 h se programan de forma consecutiva, incluso en los tres tramos que el diagrama de \textit{Activity on Node} habilita a solapar. En la figura \ref{fig:diagGantt} se muestra el diagrama de Gantt a nivel de los ocho grupos de tareas del WBS.
 
-\begin{itemize}
-\item Planner
-\item GanttProject
-\item Trello + \textit{plugins}. En el siguiente link hay un tutorial oficial: \\ \url{https://blog.trello.com/es/diagrama-de-gantt-de-un-proyecto}
-\item Creately, herramienta online colaborativa. \\\url{https://creately.com/diagram/example/ieb3p3ml/LaTeX}
-\item Se puede hacer en latex con el paquete \textit{pgfgantt}\\ \url{http://ctan.dcc.uchile.cl/graphics/pgf/contrib/pgfgantt/pgfgantt.pdf}
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Cronograma de tareas del proyecto.}
+\label{tab:gantt}
+\begin{tabularx}{\linewidth}{@{}|X|l|l|l|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Tarea & Horas & Inicio & Fin \\ \hline
+1.1. Planificación de tiempos, recursos y alcance         & 16 h & 23/06/26 & 26/06/26 \\ \hline
+1.2. Documentación del plan de trabajo                    & 14 h & 26/06/26 & 29/06/26 \\ \hline
+1.3. Revisión y validación con el director y el cliente   & 10 h & 29/06/26 & 01/07/26 \\ \hline
+2.1. Revisión bibliográfica de INS, ZUPT y NHC            & 20 h & 01/07/26 & 05/07/26 \\ \hline
+2.2. Estudio del SDK de la IMU/AHRS y del bus CAN         & 16 h & 05/07/26 & 08/07/26 \\ \hline
+2.3. Análisis de los registros de campo disponibles       & 14 h & 08/07/26 & 11/07/26 \\ \hline
+2.4. Documentación del estado del arte                    & 10 h & 11/07/26 & 13/07/26 \\ \hline
+3.1. Diseño de la máquina de estados de calibración       & 16 h & 13/07/26 & 17/07/26 \\ \hline
+3.2. Estimación de orientación inicial y bias             & 24 h & 17/07/26 & 22/07/26 \\ \hline
+3.3. Promedio robusto de cuaterniones (Markley)           & 28 h & 22/07/26 & 28/07/26 \\ \hline
+3.4. Integración \textit{strapdown}                       & 32 h & 28/07/26 & 03/08/26 \\ \hline
+3.5. Pruebas unitarias con datos simulados                & 24 h & 03/08/26 & 08/08/26 \\ \hline
+3.6. Ajustes y corrección de errores                      & 16 h & 08/08/26 & 12/08/26 \\ \hline
+4.1. Detección y corrección ZUPT                          & 28 h & 12/08/26 & 17/08/26 \\ \hline
+4.2. Restricciones no holonómicas (NHC)                   & 28 h & 17/08/26 & 23/08/26 \\ \hline
+4.3. Ajuste de umbrales y parámetros                      & 24 h & 23/08/26 & 28/08/26 \\ \hline
+4.4. Evaluación comparativa de la deriva                  & 20 h & 28/08/26 & 01/09/26 \\ \hline
+5.1. Fusión con velocidad y marcha (telemetría)           & 24 h & 01/09/26 & 06/09/26 \\ \hline
+5.2. Corrección de posición absoluta por balizas          & 28 h & 06/09/26 & 12/09/26 \\ \hline
+5.3. Proyección a coordenadas UTM / mapa-mina             & 22 h & 12/09/26 & 17/09/26 \\ \hline
+5.4. Pruebas de integración de la fusión completa         & 16 h & 17/09/26 & 20/09/26 \\ \hline
+6.1. Refactor a C embebido (sin \textit{heap}, $O(1)$)    & 30 h & 20/09/26 & 26/09/26 \\ \hline
+6.2. Optimización de estructuras y cómputo                & 24 h & 26/09/26 & 01/10/26 \\ \hline
+6.3. Pruebas de rendimiento y determinismo                & 16 h & 01/10/26 & 05/10/26 \\ \hline
+6.4. Validación \textit{float} vs.\ \textit{double}       & 10 h & 05/10/26 & 07/10/26 \\ \hline
+7.1. Preparación y limpieza de registros de campo         & 16 h & 07/10/26 & 10/10/26 \\ \hline
+7.2. Ejecución del algoritmo sobre datos reales           & 20 h & 10/10/26 & 14/10/26 \\ \hline
+7.3. Comparación contra telemetría de referencia          & 24 h & 14/10/26 & 19/10/26 \\ \hline
+7.4. Ajuste de parámetros según resultados                & 18 h & 19/10/26 & 23/10/26 \\ \hline
+7.5. Segunda ronda de validación                          & 12 h & 23/10/26 & 26/10/26 \\ \hline
+8.1. Redacción del informe técnico del algoritmo          & 14 h & 26/10/26 & 28/10/26 \\ \hline
+8.2. Documentación del código y manual técnico            & 10 h & 28/10/26 & 31/10/26 \\ \hline
+8.3. Elaboración de la memoria del trabajo final          & 40 h & 31/10/26 & 08/11/26 \\ \hline
+8.4. Preparación de la presentación final                 & 20 h & 08/11/26 & 12/11/26 \\ \hline
+\end{tabularx}
+\end{table}
 
-Pegar acá una captura de pantalla del diagrama de Gantt, cuidando que la letra sea suficientemente grande como para ser legible. 
-Si el diagrama queda demasiado ancho, se puede pegar primero la ``tabla'' del Gantt y luego pegar la parte del diagrama de barras del diagrama de Gantt.
-
-Configurar el software para que en la parte de la tabla muestre los códigos del EDT (WBS).\\
-Configurar el software para que al lado de cada barra muestre el nombre de cada tarea.\\
-Revisar que la fecha de finalización coincida con lo indicado en el Acta Constitutiva.
-
-En la figura \ref{fig:gantt}, se muestra un ejemplo de diagrama de gantt realizado con el paquete de \textit{pgfgantt}. 
-En la plantilla pueden ver el código que lo genera y usarlo de base para construir el propio.
-
-Las fechas pueden ser calculadas utilizando alguna de las herramientas antes citadas. Sin embargo, el siguiente ejemplo
-fue elaborado utilizando 
-\href{https://docs.google.com/spreadsheets/d/1fBz8NhSpc4tkkhz3KjJCbh1nR_ltDkfEcZi4tZXduqs}{esta hoja de cálculo}.
-
-Es importante destacar que el ancho del diagrama estará dado por la longitud del texto utilizado para las tareas 
-(Ejemplo: tarea 1, tarea 2, etcétera) y el valor \textit{x unit}. Para mejorar la apariencia del diagrama, es necesario
-ajustar este valor y, quizás, acortar los nombres de las tareas.
-
+\begin{landscape}
 \begin{figure}[htpb]
   \begin{center}
     \begin{ganttchart}[
       time slot unit=day,
       time slot format=isodate,
-      x unit=0.038cm,
+      x unit=0.11cm,
       y unit title=0.7cm,
       y unit chart=0.6cm,
       milestone/.append style={xscale=4}
-      ]{2021-03-05}{2021-12-16}
-      \gantttitlecalendar*{2021-03-05}{2021-12-16}{year} \\
-      \gantttitlecalendar*{2021-03-05}{2021-12-16}{month} \\
-      \ganttgroup{Duración Total}{2021-03-05}{2021-12-16} \\
-      %%%%%%%%%%%%%%%%%Organización
-      \ganttgroup{Organización}{2021-03-05}{2021-04-16} \\
-      \ganttbar{Planificación del proyecto}{2021-03-05}{2021-04-15} \\
-      %%%%%%%%%%%%%%%%%Ejecución
-      \ganttgroup{Ejecución}{2021-04-16}{2021-10-21} \\
-      \ganttbar{Tarea 1}{2021-04-16}{2021-04-29} \\
-      \ganttbar{Tarea 2}{2021-04-30}{2021-05-13} \\
-      \ganttbar{Tarea 3}{2021-05-14}{2021-05-27} \\
-      \ganttbar{Tarea 4}{2021-05-28}{2021-07-12} \\
-      \ganttbar{Tarea 5}{2021-07-13}{2021-08-09} \\
-      \ganttbar{Tarea 6}{2021-08-10}{2021-09-23} \\
-      \ganttbar{Tarea 7}{2021-09-24}{2021-09-30} \\
-      \ganttbar{Tarea 8}{2021-10-01}{2021-10-14} \\
-      \ganttbar{Tarea 9}{2021-10-15}{2021-10-21} \\
-      % %%%%%%%%%%%%%%%%%Finalización
-      \ganttgroup{Finalización}{2021-10-22}{2021-12-16} \\
-      \ganttbar{Memoria v1}{2021-10-22}{2021-11-04} \\
-      \ganttbar{Memoria v2}{2021-11-05}{2021-11-18} \\
-      \ganttbar{Memoria final}{2021-11-19}{2021-12-02} \\
-      % La fecha del siguiente milestone es la fecha en que terminamos la memoria
-      \ganttmilestone{Enviar memoria al director}{2021-12-02} \\
-      \ganttbar{Elaborar la presentación}{2021-12-03}{2021-12-16} \\
-      \ganttmilestone{Ensayo de la presentación}{2021-12-16} \\
-      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      ]{2026-06-23}{2026-11-12}
+      \gantttitlecalendar*{2026-06-23}{2026-11-12}{year} \\
+      \gantttitlecalendar*{2026-06-23}{2026-11-12}{month} \\
+      \ganttgroup{Duración total}{2026-06-23}{2026-11-12} \\
+      \ganttbar{1. Planificación}{2026-06-23}{2026-07-01} \\
+      \ganttbar{2. Investigación y estado del arte}{2026-07-01}{2026-07-13} \\
+      \ganttbar{3. Desarrollo del algoritmo INS}{2026-07-13}{2026-08-12} \\
+      \ganttbar{4. Reducción de deriva (ZUPT/NHC)}{2026-08-12}{2026-09-01} \\
+      \ganttbar{5. Fusión telemetría y balizas}{2026-09-01}{2026-09-20} \\
+      \ganttbar{6. Port a C embebido}{2026-09-20}{2026-10-07} \\
+      \ganttbar{7. Validación con datos de campo}{2026-10-07}{2026-10-26} \\
+      \ganttbar{8. Documentación y presentación}{2026-10-26}{2026-11-12} \\
+      \ganttmilestone{Fin de la etapa técnica}{2026-11-12} \\
     \end{ganttchart}
   \end{center}
-  \caption{Diagrama de gantt de ejemplo}
-  \label{fig:gantt}
+  \caption{Diagrama de Gantt del proyecto (grupos de tareas del WBS). La defensa pública se realiza más adelante, en \fechaFinalName, conforme al calendario institucional.}
+  \label{fig:diagGantt}
 \end{figure}
-
-
-\begin{landscape}
-\begin{figure}[htpb]
-\centering 
-\includegraphics[height=.85\textheight]{./Figuras/Gantt-2.png}
-\caption{Ejemplo de diagrama de Gantt (apaisado).} %Modificar este título acorde.
-\label{fig:diagGantt}
-\end{figure}
-
 \end{landscape}
-
-\end{consigna}
 
 
 \section{12. Presupuesto detallado del proyecto}
 \label{sec:presupuesto}
 
-\begin{consigna}{red}
-Si el proyecto es complejo entonces separarlo en partes:
-\begin{itemize}
-	\item Un total global, indicando el subtotal acumulado por cada una de las áreas.
-	\item El desglose detallado del subtotal de cada una de las áreas.
-\end{itemize}
-
-IMPORTANTE: No olvidarse de considerar los COSTOS INDIRECTOS.
-
-Incluir la aclaración de si se emplea como moneda el peso argentino (ARS) o si se usa moneda extranjera (USD, EUR, etc). Si es en moneda extranjera se debe indicar la tasa de conversión respecto a la moneda local en una fecha dada.
-
-\end{consigna}
+Seguidamente se detallan todos los costos vinculados al proyecto, expresados en dólares estadounidenses (USD). No se requiere una tasa de conversión a moneda local, dado que el desarrollo se realiza en un contexto internacional (Perú/Argentina) en que el USD se utiliza como referencia común entre el autor, el director y el cliente. El proyecto no requiere la adquisición de nuevo hardware de adquisición, dado que utiliza sensores y módulos ya disponibles e integrados en el vehículo de prueba (ver alcance, sección \ref{sec:alcance}). Por este motivo, el principal costo directo corresponde a las horas-hombre de desarrollo, y los costos indirectos se asocian a la logística de las pruebas de campo.
 
 \begin{table}[htpb]
 \centering
 \begin{tabularx}{\linewidth}{@{}|X|c|r|r|@{}}
 \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 \multicolumn{4}{|c|}{\cellcolor[HTML]{C0C0C0}COSTOS DIRECTOS} \\ \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 Descripción &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Cantidad} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor unitario} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor total} \\ \hline
- &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} \\ \hline
- &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} &
-  \multicolumn{1}{c|}{} \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
+
+Horas-hombre &
+  \multicolumn{1}{c|}{684} &
+  \multicolumn{1}{c|}{10} &
+  \multicolumn{1}{c|}{6840} \\ \hline
+
+Coordinación y acceso a tiempo de mina para pruebas de campo &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{200} &
+  \multicolumn{1}{c|}{200} \\ \hline
+
+Cómputo en la nube para pruebas de validación &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{30} &
+  \multicolumn{1}{c|}{30} \\ \hline
+
+Almacenamiento y respaldo de registros de campo &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{20} &
+  \multicolumn{1}{c|}{20} \\ \hline
+
+Conectividad de datos para transmisión de \textit{logs} desde la mina &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{25} &
+  \multicolumn{1}{c|}{25} \\ \hline
+
 \multicolumn{3}{|c|}{SUBTOTAL} &
-  \multicolumn{1}{c|}{} \\ \hline
-\rowcolor[HTML]{C0C0C0} 
+  \multicolumn{1}{c|}{7115} \\ \hline
+\rowcolor[HTML]{C0C0C0}
 \multicolumn{4}{|c|}{\cellcolor[HTML]{C0C0C0}COSTOS INDIRECTOS} \\ \hline
-\rowcolor[HTML]{C0C0C0} 
+\rowcolor[HTML]{C0C0C0}
 Descripción &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Cantidad} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor unitario} &
   \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Valor total} \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
-\multicolumn{1}{|l|}{} &
-   &
-   &
-   \\ \hline
+
+Computadora de desarrollo &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{600} &
+  \multicolumn{1}{c|}{600} \\ \hline
+
+Conectividad y reuniones remotas con el equipo técnico &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{50} &
+  \multicolumn{1}{c|}{50} \\ \hline
+
+Impresión y encuadernación de la memoria del trabajo final &
+  \multicolumn{1}{c|}{1} &
+  \multicolumn{1}{c|}{40} &
+  \multicolumn{1}{c|}{40} \\ \hline
+
 \multicolumn{3}{|c|}{SUBTOTAL} &
-  \multicolumn{1}{c|}{} \\ \hline
+  \multicolumn{1}{c|}{690} \\ \hline
 \rowcolor[HTML]{C0C0C0}
 \multicolumn{3}{|c|}{TOTAL} &
-   \\ \hline
+  \multicolumn{1}{c|}{7805} \\ \hline
 \end{tabularx}%
 \end{table}
 
@@ -541,113 +698,209 @@ Descripción &
 \section{13. Gestión de riesgos}
 \label{sec:riesgos}
 
-\begin{consigna}{red}
-a) Identificación de los riesgos (al menos cinco) y estimación de sus consecuencias:
- 
-Riesgo 1: detallar el riesgo (riesgo es algo que si ocurre altera los planes previstos de forma negativa)
-\begin{itemize}
-	\item Severidad (S): mientras más severo, más alto es el número (usar números del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O): mientras más probable, más alto es el número (usar del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de (O). 
-\end{itemize}   
+Para evaluar la severidad (S) y la probabilidad de ocurrencia (O) de los riesgos, se empleó una escala del 1 al 10, siendo 10 el valor más alto. Los niveles se agrupan en tres categorías: bajo (1 a 4), medio (5 a 7) y alto (8 a 10).
 
-Riesgo 2:
+a) Identificación de los riesgos y estimación de sus consecuencias:
+
+Riesgo 1: retraso o restricción en el acceso a tiempo de mina para realizar o completar las pruebas de campo.
 \begin{itemize}
-	\item Severidad (S): X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 8.\\
+	La validación del algoritmo con datos reales depende directamente de estas pruebas. Sin ellas, no puede completarse la sección 7 del WBS.
+	\item Ocurrencia (O): 5.\\
+	El acceso a la mina depende de la planificación operativa de la empresa, ajena al cronograma académico del proyecto.
 \end{itemize}
 
-Riesgo 3:
+Riesgo 2: inestabilidad del \textit{yaw} estimado por el INS en determinadas condiciones de operación.
 \begin{itemize}
-	\item Severidad (S):  X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 7.\\
+	Un \textit{yaw} inestable degrada directamente la precisión de la posición absoluta reportada por el sistema.
+	\item Ocurrencia (O): 6.\\
+	Se trata de un problema ya identificado en pruebas de campo previas al inicio de este trabajo final.
 \end{itemize}
 
+Riesgo 3: registros de campo insuficientes o de baja calidad (ruido excesivo, discontinuidades, tramos muy cortos).
+\begin{itemize}
+	\item Severidad (S): 6.\\
+	Una validación basada en datos deficientes puede llevar a conclusiones erróneas sobre el desempeño del algoritmo.
+	\item Ocurrencia (O): 4.\\
+	Se cuenta con experiencia previa en la captura de estos registros, lo que reduce parcialmente esta posibilidad.
+\end{itemize}
 
-b) Tabla de gestión de riesgos:      (El RPN se calcula como RPN=SxO)
+Riesgo 4: reducción de la disponibilidad horaria del autor por prioridades de su actividad laboral.
+\begin{itemize}
+	\item Severidad (S): 7.\\
+	Al ser un proyecto desarrollado en paralelo al trabajo, una reasignación de prioridades afectaría directamente el cronograma.
+	\item Ocurrencia (O): 5.\\
+	Es una situación habitual en entornos industriales, especialmente ante contingencias operativas de la mina.
+\end{itemize}
 
-\begin{table}[htpb]
+Riesgo 5: errores de calibración del \textit{bias} del IMU por la vibración excesiva propia de un vehículo minero.
+\begin{itemize}
+	\item Severidad (S): 5.\\
+	Un \textit{bias} mal calibrado incrementa la deriva de la estimación, aunque es parcialmente corregible en la fase de integración.
+	\item Ocurrencia (O): 4.\\
+	El algoritmo ya contempla recalibración en cada arranque, lo que reduce la probabilidad de un error sostenido.
+\end{itemize}
+
+Riesgo 6: excesos en el tiempo planificado para el desarrollo del algoritmo.
+\begin{itemize}
+	\item Severidad (S): 6.\\
+	Un retraso general afectaría el cumplimiento de la fecha de defensa pública del trabajo final.
+	\item Ocurrencia (O): 5.\\
+	Existen tareas de investigación e integración cuyo esfuerzo real puede diferir de lo estimado inicialmente.
+\end{itemize}
+
+Riesgo 7: cancelación o repriorización del proyecto de navegación dentro de la empresa por causas externas.
+\begin{itemize}
+	\item Severidad (S): 9.\\
+	La cancelación obligaría a redefinir el alcance del trabajo final o buscar una fuente alternativa de datos de validación.
+	\item Ocurrencia (O): 2.\\
+	El proyecto cuenta con respaldo técnico dentro de la empresa y forma parte de una iniciativa activa, lo que reduce este riesgo.
+\end{itemize}
+
+b) Tabla de gestión de riesgos: (El RPN se calcula como RPN=SxO)
+
+\begin{table}[H]
 \centering
 \begin{tabularx}{\linewidth}{@{}|X|c|c|c|c|c|c|@{}}
 \hline
-\rowcolor[HTML]{C0C0C0} 
-Riesgo & S & O & RPN & S* & O* & RPN* \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
+\rowcolor[HTML]{C0C0C0}
+Riesgo                                          & S  & O & RPN                    & S* & O* & RPN* \\ \hline
+Retraso en el acceso a tiempo de mina           & 8  & 5 & 40                     & 5  & 4  & 20   \\ \hline
+Inestabilidad del \textit{yaw} del INS          & 7  & 6 & 42                     & 5  & 4  & 20   \\ \hline
+Registros de campo insuficientes o de baja calidad & 6 & 4 & 24                   & -  & -  & -    \\ \hline
+Reducción de disponibilidad horaria del autor   & 7  & 5 & 35                     & 5  & 3  & 15   \\ \hline
+Errores de calibración de \textit{bias} por vibración & 5 & 4 & 20                & -  & -  & -    \\ \hline
+Exceso en el tiempo planificado                 & 6  & 5 & 30                     & 4  & 3  & 12   \\ \hline
+Cancelación o repriorización del proyecto       & 9  & 2 & 18                     & -  & -  & -    \\ \hline
 \end{tabularx}%
 \end{table}
 
-Criterio adoptado: 
-
-Se tomarán medidas de mitigación en los riesgos cuyos números de RPN sean mayores a...
-
-Nota: los valores marcados con (*) en la tabla corresponden luego de haber aplicado la mitigación.
+Se adoptará como criterio que aquellos riesgos con RPN mayor a 25 requerirán un plan de mitigación. Los valores marcados con (*) corresponden a la reevaluación luego de aplicada la mitigación.
 
 c) Plan de mitigación de los riesgos que originalmente excedían el RPN máximo establecido:
- 
-Riesgo 1: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
-  Nueva asignación de S y O, con su respectiva justificación:
-  \begin{itemize}
-	\item Severidad (S*): mientras más severo, más alto es el número (usar números del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O*): mientras más probable, más alto es el número (usar del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de (O).
-	\end{itemize}
 
-Riesgo 2: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
- 
-Riesgo 3: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
+Riesgo 1: coordinar con antelación con el equipo técnico un cronograma tentativo de acceso a mina, con fechas alternativas, y preparar un conjunto de registros de campo ya capturados como respaldo para no depender exclusivamente de nuevas pruebas.
+\begin{itemize}
+	\item Severidad (S*): 5.\\
+	El impacto se reduce al contar con datos de respaldo para continuar con la validación.
+	\item Probabilidad (O*): 4.\\
+	Se mantiene cierta incertidumbre por depender de la planificación operativa de terceros.
+\end{itemize}
 
-\end{consigna}
+Riesgo 2: incorporar múltiples fuentes de corrección de \textit{yaw} (balizas y restricciones no holonómicas) en lugar de depender de una única referencia, y abordar este problema conocido como parte explícita de las tareas 4.2 y 4.3 del WBS.
+\begin{itemize}
+	\item Severidad (S*): 5.\\
+	El impacto se reduce al no depender de una sola fuente de corrección.
+	\item Probabilidad (O*): 4.\\
+	Se mantiene, dado que el problema de fondo del sensor no se elimina por completo.
+\end{itemize}
+
+Riesgo 4: reservar bloques de tiempo fijos semanales dedicados exclusivamente al trabajo final, independientes de la carga laboral, e informar tempranamente al director ante cualquier ajuste necesario en el cronograma.
+\begin{itemize}
+	\item Severidad (S*): 5.\\
+	La planificación flexible con bloques reservados amortigua el impacto de una reasignación de prioridades.
+	\item Probabilidad (O*): 3.\\
+	Se reduce al establecer un compromiso de tiempo fijo, aunque no se elimina completamente.
+\end{itemize}
+
+Riesgo 6: llevar un registro semanal de horas dedicadas comparado contra el WBS, y realizar revisiones periódicas con el director para detectar desvíos tempranamente.
+\begin{itemize}
+	\item Severidad (S*): 4.\\
+	La detección temprana de desvíos permite reordenar tareas antes de que el impacto sea crítico.
+	\item Probabilidad (O*): 3.\\
+	Se reduce al contar con una supervisión más cercana y datos concretos de avance.
+\end{itemize}
 
 
 \section{14. Gestión de la calidad}
 \label{sec:calidad}
 
-\begin{consigna}{red}
-Elija al menos diez requerimientos que a su criterio sean los más importantes/críticos/que aportan más valor y para cada uno de ellos indique las acciones de verificación y validación que permitan asegurar su cumplimiento.
-
-\begin{itemize} 
-\item Req \#1: copiar acá el requerimiento con su correspondiente número.
+Los requerimientos asociados al cumplimiento del proyecto son:
 
 \begin{itemize}
-	\item Verificación para confirmar si se cumplió con lo requerido antes de mostrar el sistema al cliente. Detallar.
-	\item Validación con el cliente para confirmar que está de acuerdo en que se cumplió con lo requerido. Detallar. 
+	\item Req \#1: el sistema debe adquirir a 100 Hz los cuaterniones y la aceleración inercial provistos por la IMU/AHRS.
+
+	\begin{itemize}
+		\item Verificación: captura del bus CAN (\textit{candump}) durante una sesión de prueba y análisis de los intervalos entre muestras recibidas.
+		\item Validación: comparación de la frecuencia efectiva medida en registros de campo reales contra la especificada en la hoja de datos del sensor, con conformidad del equipo técnico.
+	\end{itemize}
+
+	\item Req \#2: el sistema debe estimar la orientación inicial y calibrar el \textit{bias} del giroscopio en cada arranque, y descartar el resultado si la calidad es insuficiente.
+
+	\begin{itemize}
+		\item Verificación: pruebas unitarias que fuercen condiciones de movimiento durante la calibración y confirmen que el algoritmo descarta el resultado según el umbral establecido.
+		\item Validación: ejecución del procedimiento de arranque sobre registros de campo reales, con validación del director sobre el criterio de descarte aplicado.
+	\end{itemize}
+
+	\item Req \#3: el sistema debe aplicar ZUPT durante los períodos de reposo del vehículo.
+
+	\begin{itemize}
+		\item Verificación: pruebas unitarias con datos sintéticos de reposo que confirman el reinicio de la velocidad estimada.
+		\item Validación: pruebas de campo con el vehículo detenido, que comprueban la reducción de la deriva respecto a la ejecución sin ZUPT.
+	\end{itemize}
+
+	\item Req \#4: el sistema debe aplicar NHC durante el movimiento del vehículo.
+
+	\begin{itemize}
+		\item Verificación: revisión analítica de la formulación matemática y pruebas unitarias con trayectorias simuladas.
+		\item Validación: comparación de la trayectoria estimada contra un recorrido de referencia conocido en las pruebas de campo.
+	\end{itemize}
+
+	\item Req \#5: el sistema debe fusionar el desplazamiento relativo del INS con la velocidad y marcha del bus de telemetría.
+
+	\begin{itemize}
+		\item Verificación: pruebas de integración con datos simulados de velocidad y marcha, incluyendo tramos de reversa.
+		\item Validación: prueba de campo con tramos de avance y retroceso, en la que el equipo técnico confirma la consistencia de la fusión.
+	\end{itemize}
+
+	\item Req \#6: el sistema debe corregir la posición y orientación absolutas al detectar una baliza de posicionamiento.
+
+	\begin{itemize}
+		\item Verificación: pruebas unitarias con eventos de baliza simulados, que confirman que la corrección se aplica sin discontinuidades en el estado del INS.
+		\item Validación: pruebas de campo con paso por balizas reales, que evidencian la corrección de la posición estimada.
+	\end{itemize}
+
+	\item Req \#7: el procesamiento de cada muestra debe tener complejidad $O(1)$, tiempo determinista y sin asignación dinámica de memoria.
+
+	\begin{itemize}
+		\item Verificación: revisión de código (ausencia de \textit{malloc}/\textit{free}) y medición del tiempo de ejecución por muestra en el entorno embebido.
+		\item Validación: prueba de estrés de larga duración, sin degradación de tiempos ni fugas de memoria.
+	\end{itemize}
+
+	\item Req \#8: la precisión de la implementación en \textit{float} debe validarse contra una referencia en \textit{double}.
+
+	\begin{itemize}
+		\item Verificación: script de comparación numérica automatizada entre ambas implementaciones sobre el mismo conjunto de datos.
+		\item Validación: presentación del informe de error acumulado al director, quien confirma que el error se encuentra dentro de un margen aceptable.
+	\end{itemize}
+
+	\item Req \#9: el algoritmo debe validarse con registros de campo reales, mediante la comparación contra la telemetría del vehículo como referencia externa.
+
+	\begin{itemize}
+		\item Verificación: script de comparación automatizada del error de velocidad y posición estimadas contra la telemetría de referencia.
+		\item Validación: revisión conjunta de los resultados con el equipo técnico de la empresa, que confirma que el error es aceptable para el caso de uso.
+	\end{itemize}
+
+	\item Req \#10: el código fuente debe estar comentado y alojado en un repositorio Git, con un informe técnico del algoritmo.
+
+	\begin{itemize}
+		\item Verificación: revisión de código (\textit{code review}) interna previa a cada entrega parcial.
+		\item Validación: entrega del repositorio y del informe técnico al director y al cliente, y aceptación formal de ambos documentos.
+	\end{itemize}
 \end{itemize}
 
-\end{itemize}
-
-Tener en cuenta que en este contexto se pueden mencionar simulaciones, cálculos, revisión de hojas de datos, consulta con expertos, mediciones, etc.  
-
-Las acciones de verificación suelen considerar al entregable como ``caja blanca'', es decir se conoce en profundidad su funcionamiento interno.  
-
-En cambio, las acciones de validación suelen considerar al entregable como ``caja negra'', es decir, que no se conocen los detalles de su funcionamiento interno.
-
-\end{consigna}
-
-\section{15. Procesos de cierre}    
+\section{15. Procesos de cierre}
 \label{sec:cierre}
 
-\begin{consigna}{red}
-Establecer las pautas de trabajo para realizar una reunión final de evaluación del proyecto, tal que contemple las siguientes actividades:
+Para el cierre del proyecto se contemplan las siguientes actividades:
 
 \begin{itemize}
-	\item Pautas de trabajo que se seguirán para analizar si se respetó el Plan de Proyecto original:\\
-	 - Indicar quién se ocupará de hacer esto y cuál será el procedimiento a aplicar. 
-	\item Identificación de las técnicas y procedimientos útiles e inútiles que se emplearon, los problemas que surgieron y cómo se solucionaron:\\
-	 - Indicar quién se ocupará de hacer esto y cuál será el procedimiento para dejar registro.
-	\item Indicar quién organizará el acto de agradecimiento a todos los interesados, y en especial al equipo de trabajo y colaboradores:\\
-	  - Indicar esto y quién financiará los gastos correspondientes.
+	\item El responsable y el director del trabajo final revisarán si se cumplió con lo planificado, mediante la comparación del cronograma, el WBS y los requerimientos iniciales contra los resultados obtenidos, en una reunión final de evaluación.
+	\item El responsable recopilará las técnicas y procedimientos que resultaron útiles (por ejemplo, la calibración de \textit{bias} en cada arranque o la fusión por deltas relativos del INS), los problemas que se presentaron durante el desarrollo y las pruebas de campo, y cómo se resolvieron. Esta información quedará registrada en el informe final del proyecto.
+	\item Los gastos del proyecto serán asumidos por el responsable, con excepción de la logística de acceso a mina para las pruebas de campo, coordinada junto con el equipo técnico de la empresa.
 \end{itemize}
 
-\end{consigna}
+Una vez finalizado el proyecto se comunicará y agradecerá al director, al cliente y al equipo técnico que brindó soporte durante el desarrollo y las pruebas de campo. Se incluirá el agradecimiento correspondiente en la memoria del trabajo final.
 
 \end{document}
